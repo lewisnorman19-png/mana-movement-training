@@ -1,26 +1,35 @@
 
 /*
- MANA MOVEMENT — CLIENT EXERCISE CARDS
- COMPLETE REPLACEMENT:
+ MANA MOVEMENT
+ CLIENT EXERCISE CARDS — BUILD 100236
+
+ COMPLETE FILE REPLACEMENT:
  mana_exercise_demo_layer_fix_100228.js
 
- BUILD 100235
+ FIXES:
+ 1. Display exact exercise-library names
+ 2. Recognise DB / Dumbbell aliases
+ 3. Move coaching points into Demo / Form Guide
+ 4. Remove coaching points from workout cards
 
- Approved alternatives are read from Supabase
- exercise_alternatives.
+ PRESERVES:
+ - Approved Supabase alternatives
+ - Automated Mana Strength workouts
+ - Client-side Coach Programs
+ - Original muscle illustrations
+ - Sets, weights, reps and completion
+ - Visible timer removal
+ - Existing demo image system
 
- Only client-side automated and assigned
- Coach workout cards are changed.
-
- No demo images or Coach Builder records
- are edited.
+ Coach Builder remains unchanged.
 */
 
 (() => {
   "use strict";
 
-  const BUILD = "100235";
-  const STYLE = "mana-alternatives-css-100235";
+  const BUILD = "100236";
+  const STYLE_ID = "mana-alternatives-100236";
+  const GUIDE_ID = "manaV970FormGuide";
 
   if (
     window.MANA_EXERCISE_ALTERNATIVES?.build === BUILD
@@ -32,13 +41,13 @@
     ready: false
   };
 
-  const clean = x =>
-    String(x ?? "")
+  const clean = value =>
+    String(value ?? "")
       .replace(/\s+/g, " ")
       .trim();
 
-  const norm = x =>
-    clean(x)
+  const norm = value =>
+    clean(value)
       .toLowerCase()
       .replace(/\bdb\b/g, "dumbbell")
       .replace(/&/g, "and")
@@ -46,69 +55,94 @@
       .replace(/\s+/g, " ")
       .trim();
 
-  const reg = () =>
+  const registry = () =>
     window.MANA_EXERCISE_REGISTRY;
 
-  const vis = () =>
+  const visuals = () =>
     window.MANA_EXERCISE_VISUALS;
 
-  const records = () =>
-    reg()?.all?.() || [];
+  const library = () =>
+    registry()?.all?.() || [];
 
-  const exact = name =>
-    records().find(r =>
-      norm(r.name) === norm(name)
-    ) ||
-    reg()?.resolve?.(name) ||
-    null;
+  /*
+   Match exercise names using the actual library.
 
-  const original = card => {
+   The registry also handles established aliases,
+   including Incline DB Press.
+  */
+
+  function findExercise(name) {
+    const n = norm(name);
+
+    return library().find(record =>
+      norm(record.name) === n
+    ) || registry()?.resolve?.(name) || null;
+  }
+
+  function displayName(name) {
+    return findExercise(name)?.name ||
+      clean(name);
+  }
+
+  function isCoach(card) {
+    return card.hasAttribute("data-m1002-ex");
+  }
+
+  /*
+   Keep the prescribed exercise separate from
+   the exercise currently displayed.
+
+   This prevents changing the coach's program.
+  */
+
+  function originalName(card) {
     if (!card.dataset.manaOriginalExercise) {
-      card.dataset.manaOriginalExercise = clean(
-        card.hasAttribute("data-m1002-ex")
-          ? card.querySelector(".mana-v64-name")
-              ?.textContent
-          : card.dataset.exerciseName ||
-            card.querySelector(".mana-v64-name")
-              ?.textContent
-      );
+      const name = isCoach(card)
+        ? card.querySelector(".mana-v64-name")
+            ?.textContent
+        : card.dataset.exerciseName ||
+          card.querySelector(".mana-v64-name")
+            ?.textContent;
+
+      card.dataset.manaOriginalExercise =
+        clean(name);
     }
 
     return card.dataset.manaOriginalExercise;
-  };
+  }
 
-  const isCoach = card =>
-    card.hasAttribute("data-m1002-ex");
-
-  const selected = card =>
-    card.dataset.manaSelectedExercise ||
-    original(card);
+  function currentName(card) {
+    return card.dataset.manaSelectedExercise ||
+      originalName(card);
+  }
 
   /*
-   Read approved database links.
+   Approved alternatives come from Supabase.
 
-   These are actual exercise IDs, not guessed
-   names or inferred demo filenames.
+   No movement matching or demo filename
+   guessing is performed here.
   */
 
   async function loadLinks() {
     if (state.loading) return state.loading;
 
     state.loading = (async () => {
-      if (!reg()?.all?.()?.length) {
-        await reg()?.load?.();
+      if (!library().length) {
+        await registry()?.load?.();
       }
 
-      if (!records().length) {
+      if (!library().length) {
         throw new Error(
-          "Exercise library not loaded"
+          "Exercise library unavailable"
         );
       }
 
       if (
         typeof window.supabaseClient !== "function"
       ) {
-        throw new Error("Supabase unavailable");
+        throw new Error(
+          "Supabase client unavailable"
+        );
       }
 
       const db = await window.supabaseClient();
@@ -124,16 +158,16 @@
 
       if (error) throw error;
 
-      const map = new Map();
-
       const byId = new Map(
-        records().map(r => [
-          String(r.id),
-          r
+        library().map(record => [
+          String(record.id),
+          record
         ])
       );
 
-      (data || []).forEach(link => {
+      const links = new Map();
+
+      for (const link of data || []) {
         const from = byId.get(
           String(link.exercise_id)
         );
@@ -142,35 +176,32 @@
           String(link.alternative_exercise_id)
         );
 
-        if (
-          !from ||
-          !to ||
-          !from.name ||
-          !to.name
-        ) return;
+        if (!from || !to) continue;
 
-        if (!map.has(String(from.id))) {
-          map.set(String(from.id), []);
+        const id = String(from.id);
+
+        if (!links.has(id)) {
+          links.set(id, []);
         }
 
-        map.get(String(from.id)).push(to);
-      });
+        links.get(id).push(to);
+      }
 
-      state.links = map;
+      state.links = links;
       state.ready = true;
 
-      refresh();
-
-      return map;
+      scheduleRefresh();
+      return links;
 
     })()
-      .catch(err => {
+      .catch(error => {
+        state.ready = false;
+
         console.warn(
-          "[Mana Alternatives] Reading approved links:",
-          err
+          "[Mana Alternatives]",
+          error
         );
 
-        state.ready = false;
         return null;
       })
       .finally(() => {
@@ -180,163 +211,174 @@
     return state.loading;
   }
 
-  /*
-   Return exact library exercise names.
-
-   DB/Dumbbell and capitalisation differences
-   are recognised when looking up records.
-  */
-
   function alternatives(name) {
-    const first = exact(name);
+    const record = findExercise(name);
 
-    if (!first) {
-      return [clean(name)];
-    }
+    if (!record) return [clean(name)];
 
-    const choices =
-      state.links.get(String(first.id)) || [];
+    const choices = state.links.get(
+      String(record.id)
+    ) || [];
 
     const seen = new Set([
-      norm(first.name)
+      norm(record.name)
     ]);
 
-    return [
-      first.name,
-      ...choices
-        .filter(item => {
-          const k = norm(item.name);
+    const names = [record.name];
 
-          if (seen.has(k)) return false;
+    for (const choice of choices) {
+      const k = norm(choice.name);
 
-          seen.add(k);
-          return true;
-        })
-        .map(item => item.name)
-    ];
+      if (seen.has(k)) continue;
+
+      seen.add(k);
+      names.push(choice.name);
+    }
+
+    return names;
   }
 
   /*
-   Correct muscle information.
+   Correct exercise headings.
 
-   Existing Mana Movement muscle illustrations
-   remain the visual source.
+   Only the displayed text is normalised.
+   The original prescribed program name remains
+   available for workout tracking.
+  */
+
+  function updateHeading(card) {
+    const title = card.querySelector(
+      ".mana-v64-name"
+    );
+
+    if (!title) return;
+
+    const name = displayName(
+      currentName(card)
+    );
+
+    if (title.textContent.trim() !== name) {
+      title.textContent = name;
+    }
+  }
+
+  /*
+   Preserve existing muscle illustrations.
   */
 
   function muscleInfo(record) {
-    const name = norm(record?.name);
-    const m = norm(record?.primaryMuscle);
+    if (!record) return null;
+
+    const name = norm(record.name);
+    const muscle = norm(record.primaryMuscle);
 
     if (
-      /upper chest|chest/.test(m) ||
-      /bench press|chest press|chest fly/.test(name)
+      /chest/.test(muscle) ||
+      /bench press|chest press/.test(name)
     ) {
       return {
         muscle: "chest",
-        label:
-          /incline|upper chest/.test(name + " " + m)
+        target:
+          /incline|upper chest/.test(
+            name + " " + muscle
+          )
             ? "Upper Chest + Triceps"
             : "Chest + Triceps"
       };
     }
 
-    if (/shoulder|deltoid/.test(m)) {
+    if (/shoulder|deltoid/.test(muscle)) {
       return {
         muscle: "shoulders",
-        label: "Shoulders"
+        target: "Shoulders"
       };
     }
 
-    if (/back|lat/.test(m)) {
+    if (/back|lat/.test(muscle)) {
       return {
         muscle: "back",
-        label: "Back + Lats"
+        target: "Back + Lats"
       };
     }
 
-    if (/tricep/.test(m)) {
+    if (/tricep/.test(muscle)) {
       return {
         muscle: "triceps",
-        label: "Triceps"
+        target: "Triceps"
       };
     }
 
-    if (/quad/.test(m)) {
+    if (/quad/.test(muscle)) {
       return {
         muscle: "quads",
-        label: "Quads + Glutes"
+        target: "Quadriceps + Glutes"
       };
     }
 
-    if (/hamstring|glute|posterior/.test(m)) {
+    if (/hamstring|glute|posterior/.test(muscle)) {
       return {
         muscle: "posterior",
-        label: clean(record.primaryMuscle)
+        target: clean(record.primaryMuscle)
       };
     }
 
-    if (/calf/.test(m)) {
+    if (/calf/.test(muscle)) {
       return {
         muscle: "calves",
-        label: "Calves"
+        target: "Calves"
       };
     }
 
-    if (/bicep/.test(m)) {
+    if (/bicep/.test(muscle)) {
       return {
         muscle: "biceps",
-        label: "Biceps"
+        target: "Biceps"
       };
     }
 
     return null;
   }
 
-  function updateArtwork(card, record) {
+  function updateMuscle(card, record) {
     if (!record) return;
 
-    const resolved =
-      vis()?.resolve?.(record.name) || {};
+    const api = visuals();
 
-    const inferred = muscleInfo(record);
+    const info = muscleInfo(record) ||
+      api?.resolve?.(record.name);
 
-    const muscle =
-      inferred?.muscle ||
-      resolved.muscle;
+    if (!info) return;
 
-    const target =
-      inferred?.label ||
-      resolved.target ||
+    const label = info.target ||
       record.primaryMuscle ||
       "";
 
-    const picture =
-      vis()?.muscleAssets?.[muscle];
+    const image = api?.muscleAssets?.[
+      info.muscle
+    ];
 
     if (isCoach(card)) {
-      const label = card.querySelector(
+      const text = card.querySelector(
         ".m1002-muscle-copy strong"
       );
 
-      const image = card.querySelector(
+      const picture = card.querySelector(
         ".m1002-muscle-frame img"
       );
 
-      if (label) {
-        label.textContent = target;
+      if (text) text.textContent = label;
+
+      if (picture && image) {
+        picture.src = image;
+        picture.alt = label;
       }
 
-      if (image && picture) {
-        image.src = picture;
-        image.alt = target;
-      }
-
-      const demo = card.querySelector(
+      const button = card.querySelector(
         "[data-m1002-demo]"
       );
 
-      if (demo) {
-        demo.dataset.m1002Demo =
+      if (button) {
+        button.dataset.m1002Demo =
           record.name;
       }
 
@@ -345,119 +387,159 @@
         ".m10111-target"
       );
 
-      const label = area?.querySelector(
+      if (!area) return;
+
+      const text = area.querySelector(
         ".m10111-target-name"
       );
 
-      const image = area?.querySelector("img");
+      const picture = area.querySelector(
+        "img"
+      );
 
-      if (label) {
-        label.textContent = target;
+      if (text) text.textContent = label;
+
+      if (picture && image) {
+        picture.src = image;
+        picture.alt = label;
       }
 
-      if (image && picture) {
-        image.src = picture;
-        image.alt = target;
-      }
-
-      if (area) {
-        area.dataset.manaExercise =
-          record.name;
-      }
+      area.dataset.manaExercise =
+        record.name;
     }
   }
 
   /*
-   Key Coaching Points.
+   COACHING POINTS
 
-   Uses existing exercise_library coaching_cue
-   data, displayed as readable points.
+   These belong in the existing Demo / Form Guide,
+   never underneath the client exercise card.
   */
 
-  function updateCues(card, record) {
-    const area = card.querySelector(
-      "[data-mana-coaching]"
-    );
-
-    if (!area) return;
-
-    area.replaceChildren();
-
+  function coachingPoints(record) {
     const cue = clean(record?.coachingCue);
 
-    if (!cue) {
-      area.hidden = true;
+    if (!cue) return [];
+
+    return (cue.match(/[^.!?]+[.!?]?/g) || [])
+      .map(clean)
+      .filter(Boolean)
+      .slice(0, 5);
+  }
+
+  function updateGuide() {
+    const modal = document.getElementById(
+      GUIDE_ID
+    );
+
+    if (!modal?.classList.contains("open")) {
       return;
     }
 
-    area.hidden = false;
+    const title = modal.querySelector(
+      ".m10116-title"
+    );
 
-    const label =
-      document.createElement("strong");
+    const list = modal.querySelector(
+      ".m10116-coaching ul"
+    );
 
-    label.textContent =
-      "KEY COACHING POINTS";
+    if (!title || !list) return;
 
-    const list =
-      document.createElement("ul");
+    const record = findExercise(
+      title.textContent
+    );
 
-    cue
-      .match(/[^.!?]+[.!?]?/g)
-      ?.map(s => clean(s))
-      .filter(Boolean)
-      .slice(0, 4)
-      .forEach(point => {
-        const li =
-          document.createElement("li");
+    if (!record) return;
 
-        li.textContent = point;
+    const signature =
+      String(record.id) + ":" +
+      clean(record.coachingCue);
 
-        list.appendChild(li);
-      });
+    if (
+      list.dataset.manaCueSignature ===
+      signature
+    ) return;
 
-    area.append(label, list);
+    title.textContent = record.name;
+
+    const points = coachingPoints(record);
+
+    if (!points.length) return;
+
+    /*
+     Replace generic coaching cues with the
+     exercise-specific library information.
+
+     Leave demo image/player and Avoid section
+     intact.
+    */
+
+    list.replaceChildren();
+
+    for (const point of points) {
+      const item = document.createElement(
+        "li"
+      );
+
+      item.textContent = point;
+
+      list.appendChild(item);
+    }
+
+    list.dataset.manaCueSignature =
+      signature;
+
+    const section = list.closest(
+      ".m10116-coaching"
+    );
+
+    const heading = section?.querySelector(
+      "h3"
+    );
+
+    if (heading) {
+      heading.textContent =
+        "Key Coaching Points";
+    }
   }
 
   /*
-   Change exercise without rebuilding the
-   workout card or removing entered set data.
+   Select an alternative without rebuilding
+   the card or resetting set inputs.
   */
 
   function choose(card, name) {
-    const options = alternatives(
-      original(card)
+    const choices = alternatives(
+      originalName(card)
     );
 
-    const chosen = options.find(n =>
-      norm(n) === norm(name)
+    const chosen = choices.find(choice =>
+      norm(choice) === norm(name)
     );
 
     if (!chosen) return;
 
-    const title = card.querySelector(
-      ".mana-v64-name"
-    );
+    const record = findExercise(chosen);
 
-    if (!title) return;
-
-    const record = exact(chosen);
-
-    title.textContent = chosen;
+    if (!record) return;
 
     card.dataset.manaSelectedExercise =
-      chosen;
+      record.name;
 
     if (isCoach(card)) {
-      card.dataset.manaSwapName = chosen;
-      card.dataset.manaPrescribedName =
-        original(card);
+      card.dataset.manaSwapName =
+        record.name;
 
+      card.dataset.manaPrescribedName =
+        originalName(card);
     } else {
-      card.dataset.exerciseName = chosen;
+      card.dataset.exerciseName =
+        record.name;
     }
 
-    updateArtwork(card, record);
-    updateCues(card, record);
+    updateHeading(card);
+    updateMuscle(card, record);
 
     const status = card.querySelector(
       "[data-mana-swap-status]"
@@ -465,7 +547,9 @@
 
     if (status) {
       status.textContent =
-        norm(chosen) === norm(original(card))
+        norm(chosen) === norm(
+          originalName(card)
+        )
           ? "Original prescribed exercise"
           : "Alternative selected for this workout";
     }
@@ -475,8 +559,8 @@
         "mana:exercise-alternative-changed",
         {
           detail: {
-            original: original(card),
-            selected: chosen,
+            original: originalName(card),
+            selected: record.name,
             workoutType: isCoach(card)
               ? "coach"
               : "generated"
@@ -487,22 +571,33 @@
   }
 
   /*
-   Add a selector to each client workout card
-   with approved alternatives.
+   Create and update each exercise card.
 
-   Standalone exercises do not show the menu.
+   Existing coaching boxes are removed.
+   Only approved alternatives display a selector.
   */
 
-  function addCard(card) {
+  function updateCard(card) {
+    const name = originalName(card);
+
+    if (!name) return;
+
+    updateHeading(card);
+
+    /*
+     Remove the old coaching box introduced
+     by build 100235.
+    */
+
+    card.querySelectorAll(
+      "[data-mana-coaching],.mana-swap-coaching"
+    ).forEach(element => element.remove());
+
     const prescription = card.querySelector(
       ".mana-v64-target"
     );
 
     if (!prescription) return;
-
-    const name = original(card);
-
-    if (!name) return;
 
     const choices = alternatives(name);
 
@@ -511,19 +606,21 @@
     );
 
     if (!wrapper) {
-      wrapper =
-        document.createElement("div");
+      wrapper = document.createElement(
+        "div"
+      );
 
       wrapper.className =
         "mana-swap-wrapper";
 
-      wrapper.dataset.manaSwapWrapper = "1";
+      wrapper.dataset.manaSwapWrapper =
+        "1";
 
-      const button =
-        document.createElement("button");
+      const button = document.createElement(
+        "button"
+      );
 
       button.type = "button";
-
       button.className =
         "mana-swap-toggle";
 
@@ -535,34 +632,37 @@
         "false"
       );
 
-      const panel =
-        document.createElement("div");
+      const panel = document.createElement(
+        "div"
+      );
 
-      panel.className =
-        "mana-swap-panel";
-
+      panel.className = "mana-swap-panel";
       panel.hidden = true;
 
-      const label =
-        document.createElement("label");
+      const label = document.createElement(
+        "label"
+      );
 
       label.textContent =
         "Select available equipment";
 
-      const select =
-        document.createElement("select");
-
-      select.setAttribute(
-        "aria-label",
-        "Alternative exercise"
+      const select = document.createElement(
+        "select"
       );
 
       select.dataset.manaSwapSelect = "1";
 
-      const status =
-        document.createElement("small");
+      select.setAttribute(
+        "aria-label",
+        "Choose alternative exercise"
+      );
 
-      status.dataset.manaSwapStatus = "1";
+      const status = document.createElement(
+        "small"
+      );
+
+      status.dataset.manaSwapStatus =
+        "1";
 
       panel.append(
         label,
@@ -580,33 +680,41 @@
         wrapper
       );
 
-      button.addEventListener("click", () => {
-        panel.hidden = !panel.hidden;
+      button.addEventListener(
+        "click",
+        () => {
+          panel.hidden = !panel.hidden;
 
-        button.setAttribute(
-          "aria-expanded",
-          String(!panel.hidden)
-        );
-      });
+          button.setAttribute(
+            "aria-expanded",
+            String(!panel.hidden)
+          );
+        }
+      );
 
-      select.addEventListener("change", () => {
-        choose(card, select.value);
+      select.addEventListener(
+        "change",
+        () => {
+          choose(card, select.value);
 
-        panel.hidden = true;
+          panel.hidden = true;
 
-        button.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-      });
+          button.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+        }
+      );
     }
 
-    wrapper.hidden = choices.length < 2;
+    wrapper.hidden =
+      choices.length < 2;
 
-    const select =
-      wrapper.querySelector("select");
+    const select = wrapper.querySelector(
+      "select"
+    );
 
-    if (choices.length > 1 && select) {
+    if (select && choices.length > 1) {
       const signature =
         choices.join("|");
 
@@ -616,107 +724,54 @@
       ) {
         select.replaceChildren();
 
-        choices.forEach(n => {
+        for (const choice of choices) {
           const option =
             document.createElement("option");
 
-          option.value = n;
-          option.textContent = n;
+          option.value = choice;
+          option.textContent = choice;
 
           select.appendChild(option);
-        });
+        }
 
         select.dataset.optionsSignature =
           signature;
       }
 
       select.value =
-        choices.find(n =>
-          norm(n) === norm(selected(card))
-        ) ||
-        choices[0];
-    }
-
-    let cues = card.querySelector(
-      "[data-mana-coaching]"
-    );
-
-    if (!cues) {
-      cues =
-        document.createElement("div");
-
-      cues.className =
-        "mana-swap-coaching";
-
-      cues.dataset.manaCoaching = "1";
-
-      wrapper.insertAdjacentElement(
-        "afterend",
-        cues
-      );
-    }
-
-    updateCues(
-      card,
-      exact(selected(card))
-    );
-  }
-
-  /*
-   Hide visible elapsed-time panels.
-
-   Internal workout timing remains unchanged.
-  */
-
-  function hideTimers() {
-    const workout =
-      document.getElementById(
-        "manaStrengthV64Workout"
-      );
-
-    if (!workout) return;
-
-    workout.querySelectorAll(
-      ".mana-v64-stat,.mana-v64-summary > div"
-    ).forEach(panel => {
-      if (
-        panel.querySelector("#manaV64Timer") ||
-        /^(elapsed time|workout time|time elapsed)$/i
-          .test(
-            clean(
-              panel.querySelector(
-                "span,small,label"
-              )?.textContent
-            )
+        choices.find(choice =>
+          norm(choice) === norm(
+            currentName(card)
           )
-      ) {
-        panel.style.setProperty(
-          "display",
-          "none",
-          "important"
-        );
-      }
-    });
+        ) || choices[0];
+    }
+
+    const record = findExercise(
+      currentName(card)
+    );
+
+    if (record) {
+      updateMuscle(card, record);
+    }
   }
 
   /*
-   Coach Program workout log connection.
+   Preserve Coach Program workout logging.
 
-   Only completed/in-progress workout snapshots
-   are updated, not the prescribed program.
+   Store selected exercise and original prescribed
+   name in the workout snapshot, not the program.
   */
 
   function installCoachSaveBridge() {
-    const existing = window.supabaseClient;
+    const original = window.supabaseClient;
 
     if (
-      typeof existing !== "function" ||
-      existing.manaAlternatives235 ||
-      existing.manaSwapWrapped
+      typeof original !== "function" ||
+      original.manaSwap236
     ) return;
 
     const wrapped = async function(...args) {
-      const client = await existing.apply(
+      const client = await original.apply(
         this,
         args
       );
@@ -727,11 +782,11 @@
       ) return client;
 
       return new Proxy(client, {
-        get(target, prop) {
-          if (prop !== "from") {
+        get(target, property) {
+          if (property !== "from") {
             const value = Reflect.get(
               target,
-              prop,
+              property,
               target
             );
 
@@ -762,10 +817,12 @@
                 }
 
                 return (input, options) => {
-                  const update = item => {
+                  const update = snapshot => {
                     if (
-                      !Array.isArray(item?.exercises)
-                    ) return item;
+                      !Array.isArray(
+                        snapshot?.exercises
+                      )
+                    ) return snapshot;
 
                     const cards = [
                       ...document.querySelectorAll(
@@ -783,36 +840,44 @@
                     );
 
                     return {
-                      ...item,
+                      ...snapshot,
                       exercises:
-                        item.exercises.map(ex => {
-                          const card = byId.get(
-                            String(ex.id)
-                          );
+                        snapshot.exercises.map(
+                          exercise => {
+                            const card = byId.get(
+                              String(exercise.id)
+                            );
 
-                          if (
-                            !card ||
-                            !card.dataset.manaSelectedExercise
-                          ) return ex;
+                            if (!card) {
+                              return exercise;
+                            }
 
-                          return {
-                            ...ex,
-                            name:
-                              card.dataset.manaSelectedExercise,
-                            prescribedName:
-                              original(card),
-                            substituted:
-                              norm(selected(card)) !==
-                              norm(original(card))
-                          };
-                        })
+                            const performed =
+                              displayName(
+                                currentName(card)
+                              );
+
+                            return {
+                              ...exercise,
+                              name: performed,
+                              prescribedName:
+                                originalName(card),
+                              substituted:
+                                norm(performed) !==
+                                norm(originalName(card))
+                            };
+                          }
+                        )
                     };
                   };
 
-                  return q.upsert(
+                  const payload =
                     Array.isArray(input)
                       ? input.map(update)
-                      : update(input),
+                      : update(input);
+
+                  return q.upsert(
+                    payload,
                     options
                   );
                 };
@@ -823,20 +888,56 @@
       });
     };
 
-    wrapped.manaAlternatives235 = true;
-
+    wrapped.manaSwap236 = true;
     window.supabaseClient = wrapped;
+  }
+
+  /*
+   Keep original timer-hidden behaviour.
+  */
+
+  function hideTimers() {
+    const workout =
+      document.getElementById(
+        "manaStrengthV64Workout"
+      );
+
+    if (!workout) return;
+
+    workout.querySelectorAll(
+      ".mana-v64-stat,.mana-v64-summary > div"
+    ).forEach(panel => {
+      const label = clean(
+        panel.querySelector(
+          "span,small,label"
+        )?.textContent
+      );
+
+      if (
+        panel.querySelector(
+          "#manaV64Timer"
+        ) ||
+        /^(elapsed time|workout time|time elapsed)$/i
+          .test(label)
+      ) {
+        panel.style.setProperty(
+          "display",
+          "none",
+          "important"
+        );
+      }
+    });
   }
 
   function installStyles() {
     if (
-      document.getElementById(STYLE)
+      document.getElementById(STYLE_ID)
     ) return;
 
     const style =
       document.createElement("style");
 
-    style.id = STYLE;
+    style.id = STYLE_ID;
 
     style.textContent = `
       #manaStrengthV64Workout
@@ -904,44 +1005,24 @@
         font-size: 11px;
       }
 
-      .mana-swap-coaching {
-        border: 1px solid #3c3c3c;
-        border-radius: 12px;
-        padding: 12px;
-        margin: 10px 0;
-        color: #ddd;
-        background: #161616;
-      }
-
-      .mana-swap-coaching[hidden] {
-        display: none !important;
-      }
-
-      .mana-swap-coaching strong {
-        font-size: 11px;
-        color: #ff8925;
-        letter-spacing: .04em;
-      }
-
-      .mana-swap-coaching ul {
-        margin: 8px 0 0;
-        padding-left: 18px;
-      }
-
-      .mana-swap-coaching li {
-        font-size: 12px;
-        line-height: 1.5;
-        margin: 5px 0;
-      }
-
       #manaV970FormGuide.open {
         z-index: 2147483500 !important;
         pointer-events: auto !important;
+      }
+
+      /* Old card coaching box must not display */
+      .mana-swap-coaching,
+      [data-mana-coaching] {
+        display: none !important;
       }
     `;
 
     document.head.appendChild(style);
   }
+
+  /*
+   Refresh only client-side exercise cards.
+  */
 
   function refresh() {
     hideTimers();
@@ -950,12 +1031,14 @@
       "#manaV64Exercises .mana-v64-card," +
       "#manaV1002CustomProgramModal " +
       ".mana-v64-card[data-m1002-ex]"
-    ).forEach(addCard);
+    ).forEach(updateCard);
+
+    updateGuide();
   }
 
   let queued = false;
 
-  function schedule() {
+  function scheduleRefresh() {
     if (queued) return;
 
     queued = true;
@@ -970,30 +1053,34 @@
     installStyles();
     installCoachSaveBridge();
 
-    const observer =
-      new MutationObserver(mutations => {
-        if (
-          mutations.some(m =>
-            [...m.addedNodes].some(node =>
-              node.nodeType === 1 &&
-              (
-                node.matches?.(".mana-v64-card") ||
-                node.querySelector?.(
-                  ".mana-v64-card"
+    const observer = new MutationObserver(
+      mutations => {
+        const changed = mutations.some(
+          mutation =>
+            [...mutation.addedNodes].some(
+              node =>
+                node.nodeType === 1 &&
+                (
+                  node.matches?.(
+                    ".mana-v64-card,.m10116-guide"
+                  ) ||
+                  node.querySelector?.(
+                    ".mana-v64-card,.m10116-guide"
+                  )
                 )
-              )
             )
-          )
-        ) schedule();
-      });
+        );
 
-    observer.observe(
-      document.body,
-      {
-        childList: true,
-        subtree: true
+        if (changed) {
+          scheduleRefresh();
+        }
       }
     );
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
 
     [
       "mana:exercise-registry-ready",
@@ -1003,11 +1090,33 @@
       window.addEventListener(
         name,
         () => {
-          schedule();
+          scheduleRefresh();
           void loadLinks();
         }
       );
     });
+
+    /*
+     Refresh the Form Guide when the Demo
+     button opens its existing modal.
+    */
+
+    document.addEventListener(
+      "click",
+      event => {
+        if (
+          event.target.closest(
+            "[data-m1002-demo]," +
+            ".mana-v64-demo," +
+            "[data-mana-demo]"
+          )
+        ) {
+          requestAnimationFrame(
+            scheduleRefresh
+          );
+        }
+      }
+    );
 
     window.addEventListener(
       "mana:logout",
@@ -1018,7 +1127,6 @@
     );
 
     refresh();
-
     void loadLinks();
 
     window.MANA_EXERCISE_ALTERNATIVES = {
@@ -1032,12 +1140,14 @@
     };
 
     console.info(
-      "[Mana Movement] Approved alternatives",
+      "[Mana Movement] Exercise Cards",
       BUILD
     );
   }
 
-  if (document.readyState === "loading") {
+  if (
+    document.readyState === "loading"
+  ) {
     document.addEventListener(
       "DOMContentLoaded",
       init,
