@@ -1,7 +1,7 @@
 
 /* ============================================================
    MANA MOVEMENT — MOBILE HOME FINISH
-   BUILD 105050
+   BUILD 105055
 
    COMPLETE FILE REPLACEMENT:
    mana_home_mobile_finish_105031.js
@@ -26,7 +26,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105050";
+  const BUILD = "105055";
   const ID = "mana-home-css-" + BUILD;
 
   if (document.getElementById(ID)) return;
@@ -294,7 +294,8 @@
 
       html body #manaV80Home
       #manaV80Life > h2 {
-        top: 91px !important;
+        position: absolute !important;
+        top: 105px !important;
         font-size: 22px !important;
         line-height: 1.08 !important;
 
@@ -360,7 +361,8 @@
 
       html body #manaV80Home
       #manaV80Life > p {
-        top: 179px !important;
+        position: absolute !important;
+        top: 191px !important;
         font-size: 12px !important;
         line-height: 1.35 !important;
       }
@@ -515,7 +517,10 @@
       }
 
       html body #manaV80Home
-      #manaV80Life {
+      button#manaV80Life {
+        height: 294px !important;
+        min-height: 294px !important;
+        max-height: 294px !important;
         margin-bottom: 24px !important;
       }
     }
@@ -547,14 +552,19 @@
       }
 
       html body #manaV80Home
+      button#manaV80Life {
+        height: 300px !important;
+        min-height: 300px !important;
+        max-height: 300px !important;
+      }
+
+      html body #manaV80Home
       #manaV80Life > h2 {
-        top: 91px !important;
         font-size: 21px !important;
       }
 
       html body #manaV80Home
       #manaV80Life > p {
-        top: 177px !important;
         font-size: 11.5px !important;
       }
     }
