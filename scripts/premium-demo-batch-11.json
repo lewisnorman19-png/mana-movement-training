@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Assault Bike",
+    "equipment": "Bike",
+    "athlete": "male",
+    "review": {
+      "notes": "The visible pedal rises from its low position as the same-side handle moves forward.",
+      "sha256": "273d41865cdf9def5621d17efc5777e7f42adf0b459d8ba7cfab5ebec912c12f"
+    }
+  },
+  {
+    "name": "Assisted Pull Up",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "Knees rest on the assist pad throughout. Arms extend overhead, then the athlete pulls to the handles.",
+      "sha256": "f8b5a1857f7a07c48068af64d395e898a150ca39a26c6dacff4516d3e411b1e2"
+    }
+  },
+  {
+    "name": "Barbell Single Leg Romanian Deadlift",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Both hands stay on the bar. The standing leg remains planted as the torso hinges and the other leg extends.",
+      "sha256": "1eafbbf656b50c43f30ee6fe8f5b307be866d26241da0842c9fb244820f9637d"
+    }
+  },
+  {
+    "name": "Belt Squat",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The belt stays attached to the low chain. The hips descend between the knees.",
+      "sha256": "86e59fe7513981c5b8dbafee43dd8936d353c9a5a9713a4cf99305969930b555"
+    }
+  },
+  {
+    "name": "Breathing Reset",
+    "equipment": "Bodyweight",
+    "athlete": "male",
+    "review": {
+      "notes": "Supine with knees bent and hands on abdomen and chest. The panels show the small change in abdominal expansion.",
+      "sha256": "4cc0fd2143cd1249f1f31ca6a505f7befe2c7e49c6b82bb000641e39de16ee57"
+    }
+  },
+  {
+    "name": "Cable Hip Abduction",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "The outside ankle remains strapped as the athlete moves it laterally away from the pulley.",
+      "sha256": "9644c713ee6f52e4f65e8d40d88d6038464296bf97d3403e9fbd845a35b74920"
+    }
+  },
+  {
+    "name": "Cable Hip Adduction",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "The near ankle starts out toward the pulley, then draws inward across the standing leg.",
+      "sha256": "6fa356ceb813ab5467095c68dd7b3b58e94dd04d885057f22220d19b4ac164ce"
+    }
+  },
+  {
+    "name": "Cable Lateral Raise",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "The same hand holds the low cable at the thigh and raises it out to shoulder level.",
+      "sha256": "9ab0c9e3dbe5dfef1d284ae27350c9231cd42b4a00ef68e4f86a9574e1e4de28"
+    }
+  },
+  {
+    "name": "Decline Machine Chest Press",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The press moves out from bent elbows on a supported decline machine.",
+      "sha256": "92dc97d14ffa1b9573d286e1b9e7c7c0354bc9eaaefbb61dc8cb6a316656f687"
+    }
+  },
+  {
+    "name": "EZ Bar Preacher Curl",
+    "equipment": "EZ Bar",
+    "athlete": "female",
+    "review": {
+      "notes": "The upper arms stay on the pad while the athlete curls the EZ bar.",
+      "sha256": "609df91b11fd6caf5d6faaee6da4b8e1edc9abf4d923177b409c90730d8ae25f"
+    }
+  },
+  {
+    "name": "Glute Ham Raise",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The feet stay anchored as the athlete curls from near horizontal to upright.",
+      "sha256": "3b066caa9dc018236d8546a91a2304a0d5de306a8da59f3c1a626248393841f9"
+    }
+  },
+  {
+    "name": "High to Low Cable Fly",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "Both arms sweep in and down from high pulleys with a steady split stance.",
+      "sha256": "cc7bb6ef60760c2e0ddc75b5ace3da9fdf1e9683ae0ce6155d611a5cda967682"
+    }
+  },
+  {
+    "name": "Incline Machine Chest Fly",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The athlete keeps back support while the fly handles travel inward at chest level.",
+      "sha256": "42b1ac4815b9063eb47179641039fb23a961e9554a28d441e85affe4a87520b1"
+    }
+  },
+  {
+    "name": "Incline Treadmill Walk",
+    "equipment": "Treadmill",
+    "athlete": "female",
+    "review": {
+      "notes": "The inclined deck stays fixed while the legs alternate through heel contact and toe-off.",
+      "sha256": "e47566f01045f79e14d4cce760782214d1fbced89ddf96d8832bb62884b2e861"
+    }
+  },
+  {
+    "name": "Kettlebell High Pull",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "A hinge loads the bell between the legs before an upright high elbow pull.",
+      "sha256": "39ecc3eecf382eb3708800afb0eecc7d7d9ad2b89ebc13b49d6ad83567428c67"
+    }
+  },
+  {
+    "name": "Kettlebell Snatch",
+    "equipment": "Kettlebell",
+    "athlete": "female",
+    "review": {
+      "notes": "The same arm moves the bell from the hinge to overhead lockout.",
+      "sha256": "95be40c6d59e90c0ca5db528b65e97576efb062e84586098d1c032307b317ea8"
+    }
+  },
+  {
+    "name": "Kettlebell Turkish Get Up",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "The same arm supports the bell vertically in the floor and standing positions.",
+      "sha256": "1f574139386e32ebcf48eeb04b7689001ddd13b1f59a803cd42649a4be38e1fd"
+    }
+  },
+  {
+    "name": "Low to High Cable Fly",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "Both cables stay connected to low pulleys as hands sweep up and inward.",
+      "sha256": "3ceb5e7b7c018b8407c50fc5a15bcaad5c13cd48b74d7722f08f6720335aff7e"
+    }
+  },
+  {
+    "name": "Machine Chest Supported Row",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "Chest support stays in place while elbows move back and handles reach the torso.",
+      "sha256": "6cb8ba593f98295dc059be1d0e79632ccb528c377d327adc53450396d7e16580"
+    }
+  },
+  {
+    "name": "Machine Dip",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The seated athlete presses both handles down from bent to extended elbows.",
+      "sha256": "1da5ab7c7bbc54545e2d5d085ab3b5e92128d0762e2183f733ab0d364bebfe11"
+    }
+  }
+]
