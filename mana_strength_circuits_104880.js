@@ -34,7 +34,6 @@
 
   const $ = id => document.getElementById(id);
 
-  let mode = "circuits";
   let type = "emom";
 
   let duration = 15;
@@ -155,7 +154,7 @@
   }
 
   function circuitVisible() {
-    return learnSelected() && mode === "circuits";
+    return learnSelected() && !$(SHELL).hasAttribute("data-strength-learning");
   }
 
   function clockText(seconds) {
@@ -857,7 +856,7 @@
 
     stopTimer();
 
-    mode = "learning";
+    $(SHELL).setAttribute("data-strength-learning", "");
 
     const tab = learnTab();
 
@@ -905,18 +904,11 @@
 
     updateTabLabel();
 
-    if (learnSelected()) {
-      if (mode === "circuits") {
-        [0, 120, 330, 500].forEach(delay => {
-          setTimeout(() => {
-            if (circuitVisible()) render();
-          }, delay);
-        });
-      }
-
-    } else {
+    if (!learnSelected()) {
       stopTimer();
-      mode = "circuits";
+      $(SHELL).removeAttribute("data-strength-learning");
+    } else if (circuitVisible()) {
+      render();
     }
   }
 
@@ -924,23 +916,21 @@
      BUTTON ACTIONS
      ===================================================== */
 
+  function onCircuitTabClick(event) {
+    if (
+      !openingLearning &&
+      strengthOpen() &&
+      event.target.closest?.('#manaV83Tabs [data-v83-tab="learn"]')
+    ) {
+      $(SHELL).removeAttribute("data-strength-learning");
+      resetTimer();
+    }
+  }
+
   function onClick(event) {
     const target = event.target;
 
     if (!(target instanceof Element)) return;
-
-    if (
-      target.closest(
-        '#manaV83Tabs [data-v83-tab="learn"]'
-      )
-    ) {
-      if (!openingLearning) {
-        mode = "circuits";
-        resetTimer();
-      }
-
-      return;
-    }
 
     if (!strengthOpen()) return;
 
@@ -1001,6 +991,8 @@
      ===================================================== */
 
   installStyles();
+
+  document.addEventListener("click", onCircuitTabClick, true);
 
   document.addEventListener(
     "click",

@@ -9,7 +9,6 @@
    TARGET SCREENS:
    - Mana Lyfe Workouts
    - Mana 28 Workouts
-   - Mana Strength Learning
 
    PURPOSE:
    Prevent identical screen content from
@@ -19,7 +18,6 @@
    - All workout interactions
    - Completed workout ticks
    - Week navigation
-   - Learning card interactions
    - Coach and Support Chat
    - Fuel and Progress
    - Existing premium styling
@@ -101,19 +99,12 @@
     const program = currentProgram();
     const tab = currentTab();
 
-    const workout =
-      tab === "program" &&
+    return tab === "program" &&
       (
         program === "MANA LYFE" ||
         program === "MANA LIFE" ||
         program === "MANA 28"
       );
-
-    const learning =
-      tab === "learn" &&
-      program === "MANA STRENGTH";
-
-    return workout || learning;
   }
 
   /*
@@ -127,17 +118,6 @@
   function screenStillPresent(element) {
     const program = currentProgram();
     const tab = currentTab();
-
-    if (
-      tab === "learn" &&
-      program === "MANA STRENGTH"
-    ) {
-      return Boolean(
-        element.querySelector(
-          ".mana-v9120-root"
-        )
-      );
-    }
 
     if (
       tab === "program" &&
