@@ -12,3 +12,5 @@ cloudflare-trigger.txt
 
 scripts/premium_demos.py
 scripts/premium-demo-batch-*.json
+
+supabase/

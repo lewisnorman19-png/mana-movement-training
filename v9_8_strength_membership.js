@@ -32,6 +32,18 @@
     "manaV98PlanBar";
 
 
+  const testBilling = window.MANA_CONFIG?.billingTest === true;
+  let checkoutPending = false;
+
+  const mana28Plan = {
+    id: "mana28",
+    title: "Mana 28",
+    price: "$14.99",
+    description: "28 days of workouts, nutrition guidance and daily habits.",
+    features: ["Structured workouts", "Fuel guidance", "ManaLyfe included"],
+    button: "CHOOSE MANA 28 →"
+  };
+
   const PLANS = {
 
     self:{
@@ -80,7 +92,7 @@
     coaching:{
       id:"coaching",
       title:"Personal Coaching",
-      price:"$149.99",
+      price:"$169.99",
       description:
         "Higher-touch coaching, accountability and personalised support.",
 
@@ -774,8 +786,7 @@
     plan
   ) {
     const current =
-      getPlan() ===
-      plan.id;
+      !testBilling && getPlan() === plan.id;
 
 
     return `
@@ -848,7 +859,7 @@
           class="mana-v981-features"
         >
 
-          ${plan.features
+          ${(testBilling && plan.id !== "mana28" ? [...plan.features, "ManaLyfe included"] : plan.features)
             .map(
               feature => `
 
@@ -995,12 +1006,10 @@
         ></div>
 
 
-        <div
-          class="mana-v981-note"
-        >
-          Payment processing will be
-          connected before memberships
-          are made available publicly.
+        <div class="mana-v981-note" id="manaCheckoutNotice" role="status">
+          ${testBilling
+            ? "Stripe test checkout. Use a test card."
+            : "Payment processing will be connected before memberships are made available publicly."}
         </div>
 
       </div>
@@ -1039,10 +1048,7 @@
 
 
     holder.innerHTML =
-      Object
-        .values(
-          PLANS
-        )
+      (testBilling ? [mana28Plan, ...Object.values(PLANS)] : Object.values(PLANS))
         .map(
           planHTML
         )
@@ -1159,9 +1165,65 @@
   }
 
 
+  async function testCheckout(plan, action = "checkout") {
+    if (checkoutPending) return;
+    checkoutPending = true;
+    const notice = document.getElementById("manaCheckoutNotice");
+    const buttons = document.querySelectorAll("#manaV98Plans [data-plan]");
+    buttons.forEach(button => { button.disabled = true; });
+    notice.textContent = action === "status" ? "Checking your test membership…" : "Opening Stripe test checkout…";
+
+    try {
+      const client = await window.supabaseClient();
+      const { data: { session } } = await client.auth.getSession();
+      if (!session) {
+        notice.textContent = "Sign in with a test account and try again.";
+        return;
+      }
+
+      const { data, error } = await client.functions.invoke("mana-test-checkout", {
+        body: { plan, action }
+      });
+      if (error) {
+        const detail = await error.context?.json?.().catch(() => null);
+        notice.textContent = detail?.error || "Test checkout is unavailable. Try again.";
+        return;
+      }
+
+      if (data?.active) {
+        notice.textContent = "Test membership confirmed. Choose the plan to continue.";
+        if (action === "checkout") {
+          if (plan === "mana28") {
+            closeMembership();
+            window.openManaProgram("mana28");
+          } else {
+            savePlan(plan);
+            openStrength();
+          }
+        }
+      } else if (action === "status") {
+        notice.textContent = "Payment confirmation is pending. Choose the same plan to check again.";
+      } else if (typeof data?.url === "string" && new URL(data.url).origin === "https://checkout.stripe.com") {
+        window.location.assign(data.url);
+      } else {
+        notice.textContent = "Stripe test checkout did not return a valid link.";
+      }
+    } catch {
+      notice.textContent = "Test checkout is unavailable. Try again.";
+    } finally {
+      checkoutPending = false;
+      buttons.forEach(button => { button.disabled = false; });
+    }
+  }
+
   function choosePlan(
     plan
   ) {
+    if (testBilling) {
+      void testCheckout(plan);
+      return;
+    }
+
     if (
       !PLANS[plan]
     ) {
@@ -1191,7 +1253,7 @@
         const card =
           event.target
             ?.closest(
-              "#manaV80Strength"
+              testBilling ? "#manaV80Strength, #manaV80Mana28" : "#manaV80Strength"
             );
 
 
@@ -1487,6 +1549,23 @@
     ensureScreen();
 
     installStrengthIntercept();
+
+    if (testBilling) {
+      const url = new URL(window.location.href);
+      const payment = url.searchParams.get("payment");
+      const plan = url.searchParams.get("plan");
+      if (payment === "test-success" || payment === "test-cancelled") {
+        url.searchParams.delete("payment");
+        url.searchParams.delete("plan");
+        history.replaceState(history.state, "", url);
+        openMembership();
+        if (payment === "test-success" && (plan === "mana28" || Object.hasOwn(PLANS, plan))) {
+          void testCheckout(plan, "status");
+        } else {
+          document.getElementById("manaCheckoutNotice").textContent = "Test checkout cancelled. You can choose a plan when ready.";
+        }
+      }
+    }
 
     watch();
 

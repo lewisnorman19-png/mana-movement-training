@@ -1,0 +1,7 @@
+project_id = "mana-billing-test"
+
+[functions.mana-test-checkout]
+verify_jwt = false
+
+[functions.mana-test-stripe-webhook]
+verify_jwt = false
