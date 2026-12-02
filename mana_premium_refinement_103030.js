@@ -762,7 +762,7 @@
     svg.appendChild(svgElement("path",{
       d:path,
       fill:"none",
-      stroke:"#45c783",
+      stroke:"var(--mana-orange, #FF7927)",
       "stroke-width":3,
       "stroke-linejoin":"round",
       "stroke-linecap":"round"
@@ -771,8 +771,8 @@
     data.forEach((point,i)=>{
       const circle=svgElement("circle",{
         cx:x(i),cy:y(point.value),r:3.5,
-        fill:"var(--mana-silver, #C1C6CE)",
-        stroke:"#45c783",
+        fill:"var(--mana-orange, #FF7927)",
+        stroke:"var(--mana-orange, #FF7927)",
         "stroke-width":1.5
       });
 
@@ -888,8 +888,7 @@
     chart.querySelector(
       ".mp-history-caption"
     ).textContent=
-      "Recorded history • green trend line • " +
-      "gold data points";
+      "Recorded history • orange trend line";
 
     renderGraph(
       chart.querySelector(".mp-history-plot"),

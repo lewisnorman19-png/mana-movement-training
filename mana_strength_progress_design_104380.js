@@ -283,7 +283,7 @@
       }
 
       html body #${SHELL} #${ROOT}
-        .mana-v993-metrics .mana-v993-fill,
+        .mana-v993-fill,
       html body #${SHELL} #${ROOT}
         .mana-v993-metrics .mp-water-fill {
         background:#FF7927!important;

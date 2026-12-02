@@ -568,16 +568,16 @@
 
         border:
           1px solid
-          #50451d;
+          var(--mana-border, #4A4E55);
 
         border-radius:
           12px;
 
         background:
-          #11100b;
+          var(--mana-surface, #15171B);
 
         color:
-          #f3d875;
+          var(--mana-orange, #FF7927);
 
         font-size:
           10px;
