@@ -1131,19 +1131,12 @@
       <p class="muted">Programs, coaching, nutrition, habits and progress — all inside Mana Movement Training.</p>
     </div>
     <div class="card">
-      <div class="tabs"><button id="loginTab" class="active">Log in</button><button id="signupTab">Create account</button></div>
+      <p class="tiny muted" id="manaInviteOnlyNotice">Invite-only access. Contact Mana Movement for an invitation.</p>
       <form id="loginForm" autocomplete="on">
         <label>Email</label><input id="loginEmail" name="email" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required placeholder="you@example.com">
         <label>Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
         <button class="btn primary">Log in to Mana Movement</button>
         <p class="tiny muted" style="margin-top:10px">This device can keep you signed in securely. Passwords stay with your browser/password manager.</p>
-      </form>
-      <form id="signupForm" class="hide" autocomplete="on">
-        <label>First name</label><input id="firstName" name="given-name" autocomplete="given-name" required placeholder="First name">
-        <label>Email</label><input id="signupEmail" name="signup-email" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" required placeholder="you@example.com">
-        <label>Password</label><input id="signupPassword" name="new-password" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters">
-        <label>Program start date</label><input id="startDate" type="date" required>
-        <button class="btn primary">Create my account</button>
       </form>
       <p id="authMsg" class="tiny muted"></p>
       <button id="forgotPasswordBtn" type="button" class="linkbtn">Forgot password?</button>
@@ -1729,8 +1722,6 @@ function storageSave(){ localStorage.setItem("mana28v2demo",JSON.stringify(state
 function todayISO(){return new Date().toISOString().slice(0,10)}
 function esc(s){return String(s||"").replace(/[&<>\"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;","'":"&#039;"}[m]))}
 
-$("loginTab").onclick=()=>{$("loginTab").classList.add("active");$("signupTab").classList.remove("active");$("loginForm").classList.remove("hide");$("signupForm").classList.add("hide")};
-$("signupTab").onclick=()=>{$("signupTab").classList.add("active");$("loginTab").classList.remove("active");$("signupForm").classList.remove("hide");$("loginForm").classList.add("hide")};
 
 function openDemoClient(name){currentUser=null;storageLoad();mode="client";state.name=name||state.name||"Client";auth.classList.add("hide");coach.classList.add("hide");client.classList.remove("hide");nav.classList.remove("hide");renderClient()}
 function openDemoCoach(){currentUser=null;mode="coach";auth.classList.add("hide");client.classList.add("hide");coach.classList.remove("hide");nav.classList.remove("hide")}
@@ -2100,7 +2091,6 @@ async function loadCoachDashboard(){
 $("completeToday").onclick=async()=>{const d=state.day;if(currentUser){try{await markDayCloud(d);await loadClientCloud()}catch(e){alert('Could not save progress: '+e.message)}}else{if(!state.completed.includes(d))state.completed.push(d);if(state.day<28)state.day++;storageSave();renderClient()}};
 $("saveCheckin").onclick=async()=>{if(currentUser){try{await saveCheckinCloud();$("saveCheckin").textContent='Saved ✓';$("weightInput").value='';$("energyInput").value='';$("noteInput").value='';setTimeout(()=>$("saveCheckin").textContent='Save check-in',1200)}catch(e){alert('Could not save check-in: '+e.message)}}else{state.checkins.push({date:new Date().toISOString(),weight:$("weightInput").value,energy:$("energyInput").value,note:$("noteInput").value});storageSave()}};
 
-$("signupForm").onsubmit=async e=>{e.preventDefault();const c=await supabaseClient(),email=$("signupEmail").value.trim(),password=$("signupPassword").value,name=$("firstName").value.trim(),start_date=$("startDate").value;$("authMsg").textContent='Creating account…';const {error}=await c.auth.signUp({email,password,options:{data:{name,start_date,role:'client'}}});$("authMsg").textContent=error?error.message:'Account created. Check your email to confirm, then log in.'};
 $("loginForm").onsubmit=async e=>{
   e.preventDefault();
   const c=await supabaseClient();
@@ -3507,7 +3497,7 @@ if(clientLogoutBtn){
 const forgotPasswordBtn=document.getElementById("forgotPasswordBtn");
 if(forgotPasswordBtn){
   forgotPasswordBtn.onclick=async function(){
-    const email=(document.getElementById("email")?.value||"").trim();
+    const email=(document.getElementById("loginEmail")?.value||"").trim();
     const msg=document.getElementById("authMsg");
     if(!email){
       msg.textContent="Enter your email above first.";
@@ -3517,7 +3507,7 @@ if(forgotPasswordBtn){
     try{
       const c=await supabaseClient();
       const {error}=await c.auth.resetPasswordForEmail(email,{
-        redirectTo:window.location.origin
+        redirectTo:window.location.origin + window.location.pathname
       });
       if(error) throw error;
       msg.textContent="Password reset email sent ✓";
@@ -4247,7 +4237,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="mana_lyfe_cleanup_103710.js?v=103710"></script>
   <script src="mana_equipment_selection_fix_103730.js?v=103730"></script>
   <script src="mana_coach_hub_clean_103760.js?v=104730"></script>
-  <script src="mana_login_runner_103880.js?v=103880"></script>
+  <script src="mana_login_runner_103880.js?v=105074"></script>
   <script src="mana_design_system_103830.js?v=103830"></script>
   <script src="mana_program_selection_103980.js?v=105069"></script>
   <script src="mana_home_nav_103980.js?v=103980"></script>
