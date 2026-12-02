@@ -893,20 +893,10 @@
     back.addEventListener("click", () => show("menu",true));
     // Repeat-login review must use the same section menu as ordinary Profile.
     // Keep the existing Save & Continue action; do not use its label to expose the legacy form.
-    const continuation = () => false;
     menuView = {
-      reset: () => show(continuation() ? "all" : "menu"),
+      reset: () => show("menu"),
       clear: () => info.replaceChildren()
     };
-    const save = $("manaProfileSave");
-    if (save) {
-      new MutationObserver(() => {
-        if (!profileOpen()) return;
-        const continuing = continuation();
-        if (continuing && current !== "all") show("all");
-        if (!continuing && current === "all") show("menu");
-      }).observe(save, { childList:true, characterData:true, subtree:true });
-    }
     menuView.reset();
   }
 
@@ -1369,6 +1359,19 @@
       watchMount();
       schedule();
     }
+
+    // Explicit repeat-login entry must reset the section menu even when
+    // Safari coalesces close/open class mutations into one observer delivery.
+    window.addEventListener("mana:profile-review-open", () => {
+      if (!profileOpen()) return;
+      watch();
+      if (complete && $("manaProfileMenu105075")) {
+        menuView?.reset();
+      } else {
+        watchMount();
+        schedule();
+      }
+    });
 
     window.addEventListener("mana:profile-synced", () => {
       if (!complete && profileOpen()) {
