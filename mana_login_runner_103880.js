@@ -229,9 +229,8 @@
   function install() {
     const auth = $("authView");
     const loginForm = $("loginForm");
-    const signupForm = $("signupForm");
     const card = loginForm?.closest(".card");
-    if (!auth || !loginForm || !signupForm || !card) return;
+    if (!auth || !loginForm || !card) return;
     installStyles();
 
     let shell = $(SHELL_ID);
@@ -253,23 +252,9 @@
       auth.insertBefore(header, shell);
     }
 
-    const loginTab = $("loginTab");
-    const signupTab = $("signupTab");
-    if (loginTab) {
-      loginTab.textContent = "Log in";
-      loginTab.type = "button";
-    }
-    if (signupTab) {
-      signupTab.textContent = "Sign up";
-      signupTab.type = "button";
-    }
     const loginButton = loginForm.querySelector(".btn.primary");
-    const signupButton = signupForm.querySelector(".btn.primary");
     if (loginButton) loginButton.textContent = "Log in";
-    if (signupButton) signupButton.textContent = "Create account";
 
-    // Original form submit handlers and password-recovery events are
-    // left entirely untouched. Tabs only switch the existing forms.
     let roles = $(ROLES_ID);
     if (!roles) {
       roles = document.createElement("div");
