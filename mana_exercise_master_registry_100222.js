@@ -23,6 +23,10 @@
   // Historical generator names that have an established database equivalent.
   // Do not map other names by guessing: unresolved names must remain visible.
   const ALIASES = Object.freeze({
+    "90 90": "90 Hip Rotation",
+    "90 90 hip rotation": "90 Hip Rotation",
+    "90 90 hip switch": "90 Hip Rotation",
+    "90 90 hip switches": "90 Hip Rotation",
     "deadlift": "Conventional Deadlift",
     "incline db press": "Incline Dumbbell Press",
     "shoulder press": "Dumbbell Shoulder Press",

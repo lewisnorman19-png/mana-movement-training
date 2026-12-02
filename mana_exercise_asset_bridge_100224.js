@@ -23,7 +23,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "100242";
+  const BUILD = "105082";
 
   if (window.MANA_EXERCISE_ASSETS?.build === BUILD) {
     return;
@@ -171,8 +171,7 @@ wide-grip-seated-row`.trim().split(/\s+/));
     "incline-dumbbell-bench-press": "incline-dumbbell-press"
   });
 
-  // Premium-only runtime packages keyed by immutable exercise ID.
-  // Legacy index remains for offline inventory only; never use it for playback.
+  // Premium packages take precedence. The general legacy index is for inventory.
   const PREMIUM_PACKAGES = Object.freeze(Object.fromEntries([
     "Dumbbell Bench Press",
     "Incline Dumbbell Press",
@@ -422,8 +421,25 @@ wide-grip-seated-row`.trim().split(/\s+/));
     "Smith Machine Decline Press",
     "Stationary Bike",
     "T Bar Row",
-    "Treadmill Walk"
+    "Treadmill Walk",
+    "90 Hip Rotation"
 ].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
+
+  // These generator exercises can appear in saved workouts without a catalog ID.
+  // Each existing two-panel asset was checked against its exact exercise.
+  const WORKOUT_KETTLEBELL_DEMOS = new Set([
+    "kettlebell-romanian-deadlift",
+    "single-arm-kettlebell-floor-press",
+    "single-arm-kettlebell-press",
+    "single-arm-kettlebell-row",
+    "kettlebell-reverse-lunge",
+    "kettlebell-split-squat",
+    "kettlebell-glute-bridge",
+    "kettlebell-standing-calf-raise",
+    "kettlebell-overhead-triceps-extension",
+    "kettlebell-farmer-carry",
+    "kettlebell-suitcase-carry"
+  ]);
 
   const clean = value =>
     String(value ?? "")
@@ -510,6 +526,10 @@ wide-grip-seated-row`.trim().split(/\s+/));
     const premium = record ? PREMIUM_PACKAGES[String(record.id)] : null;
     if (premium?.start && premium?.finish) {
       return { format: "separate", start: premium.start, finish: premium.finish, status: "reviewed" };
+    }
+    const workoutSlug = slug(record?.name ?? value);
+    if (WORKOUT_KETTLEBELL_DEMOS.has(workoutSlug)) {
+      return { format: "paired", path: ROOT + workoutSlug + "-demo.png", status: "reviewed" };
     }
     return null;
   }
