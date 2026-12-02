@@ -987,6 +987,8 @@
 
   function addProfileLoginNote() {
 
+    if (!profileGateOpen() || !document.getElementById("manaProfileScreen")?.classList.contains("open")) return;
+
     const screen =
       document.getElementById(
         "manaProfileScreen"
@@ -1248,13 +1250,9 @@
 
 
     clearLoginGate();
-
-
-    document
-      .getElementById(
-        "manaV987LoginNote"
-      )
-      ?.remove();
+    document.getElementById("manaV987LoginNote")?.remove();
+    const save = document.getElementById("manaProfileSave");
+    if (save) save.textContent = "SAVE PROFILE";
   }
 
 
