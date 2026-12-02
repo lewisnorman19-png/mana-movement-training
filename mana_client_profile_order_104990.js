@@ -654,6 +654,9 @@
       #manaProfileScreen #manaProfileMenu105075 .mana-menu-arrow {color:#ff7927;font-size:24px;}
       #manaProfileScreen #manaProfileMenuBack105075 {padding:10px 15px;margin:6px 0;color:#ff7927;min-height:44px;}
       #manaProfileScreen #manaProfileMenu105075 .mana-menu-intro {color:#b9bec5;font-size:13px;margin:0 0 4px;}
+      #manaProfileScreen #manaProfileHealthInfo105076 .mana-health-copy {color:#d6d9de;line-height:1.65;font-size:15px;}
+      #manaProfileScreen #manaProfileHealthInfo105076 a {color:#ff9b58;text-decoration:underline;}
+      #manaProfileScreen #manaProfileHealthInfo105076 li {margin:8px 0;}
       #manaProfileScreen #manaProfileMenuStatus105075 {font-size:13px;text-align:center;color:#ddd;overflow-wrap:anywhere;}
     `;
     document.head.appendChild(style);
@@ -674,8 +677,34 @@
       ["personal","◇","Personal Details","Contact details, measurements and emergency contacts"],
       ["fitness","◎","Fitness Goals","Training goals, experience and preferences"],
       ["nutrition","◈","Nutrition Goals","Fuel targets and dietary preferences"],
-      ["photos","▧","Progression Photos","Starting and progress check-in photographs"]
+      ["health","♡","Health & Medical Questionnaire","Pre-exercise screening and health history"],
+      ["photos","▧","Progression Photos","Starting and progress check-in photographs"],
+      ["safety","◇","Health & Safety Guidelines","Read our safe training guidance"],
+      ["consent","✓","Consent & Agreements","Privacy and participation information"]
     ];
+    // Draft information screens only: no sensitive inputs, local storage or database writes.
+    const info = document.createElement("section");
+    info.className = "mana-profile-card";
+    info.id = "manaProfileHealthInfo105076";
+    info.setAttribute("aria-labelledby","manaProfileHealthTitle105076");
+    personal.before(info);
+    const content = {
+      health: {title:"Health & Medical Questionnaire", html:`<p>Before starting a training program, complete the appropriate pre-exercise screening with your coach.</p>
+        <p>For adults aged 18 and over, Mana Movement plans to use the official Australian Adult Pre-Exercise Screening System (APSS), including its referral pathway and activity assessment.</p>
+        <p><a href="https://ausactive.org.au/policies-guidelines/adult-pre-exercise-screening-system/" target="_blank" rel="noopener noreferrer">Official APSS screening and guidance</a></p>
+        <h4>Additional coaching information</h4><ul><li>Relevant diagnosed conditions and symptoms</li><li>Medication affecting exercise</li><li>Previous surgery, injuries, pain and mobility restrictions</li><li>Current activity, exercise experience and limitations</li><li>Relevant professional advice and exercise restrictions</li><li>Recovery, sleep and other relevant lifestyle factors</li></ul>
+        <p>If screening indicates a need for professional advice, do not start a new training program until appropriate guidance is obtained. Screening is not medical clearance.</p>
+        <p><strong>Preview only:</strong> online health information collection is not enabled. Please do not enter or send medical information through this screen.</p>`},
+      safety: {title:"Health & Safety Guidelines", html:`<p>Train within your current abilities and follow any restrictions advised by your health professional.</p><ul>
+        <li>Warm up gradually and cool down after training.</li><li>Use controlled technique, suitable resistance and gradual progression. Do not continue through sharp or unusual pain.</li>
+        <li>Check equipment, floor space and stability. Use a spotter or safety supports where appropriate.</li><li>Allow adequate recovery, drink water and adjust exercise for heat, illness or fatigue.</li>
+        <li>Stop if you experience dizziness, faintness, unusual breathlessness, chest discomfort or an injury. Seek appropriate medical advice before resuming.</li>
+        <li>For suspected heart attack, severe breathing difficulty, collapse or another emergency, call emergency services immediately (000 in Australia).</li>
+        <li>Tell your coach about relevant changes in health, injuries or medication before continuing.</li></ul>
+        <p>Remote coaching cannot provide continuous supervision or emergency monitoring. These guidelines do not replace individual medical advice.</p>
+        <p><a href="https://www.betterhealth.vic.gov.au/health/HealthyLiving/exercise-safety" target="_blank" rel="noopener noreferrer">Further exercise safety guidance</a></p>`},
+      consent: {title:"Consent & Agreements", html:`<p>Before launch, Mana Movement will provide separate information and acknowledgements for:</p><ul><li>Collection and use of necessary health information</li><li>Sharing relevant information with an assigned coach, where authorised</li><li>Exercise participation and remote coaching risks</li><li>Safety guidelines and privacy policy</li></ul><p>Health information consent is separate from participation acknowledgement. Clients must be informed about access, correction, withdrawal of consent and relevant limitations.</p><p><strong>Preview only:</strong> no consent is requested or recorded here. Final agreements and privacy notices require review before activation.</p>`}
+    };
     const title = personal.querySelector("h3");
     const originalTitle = title?.textContent || "Personal Details";
     const buttons = new Map();
@@ -706,6 +735,13 @@
       hidden(training, !all && view !== "fitness");
       hidden(nutrition, !all && view !== "nutrition");
       hidden(photos, !all && view !== "photos");
+      hidden(info, !content[view]);
+      if (content[view]) {
+        info.innerHTML = '<h3 id="manaProfileHealthTitle105076"></h3><div class="mana-health-copy"></div>';
+        info.querySelector("h3").textContent = content[view].title;
+        info.querySelector(".mana-health-copy").innerHTML = content[view].html;
+      }
+      hidden($("manaProfileSave"), !!content[view]);
       for (const child of personal.children) {
         if (child === title) continue;
         hidden(child, !all && ((view === "photo" && child !== avatar) || (view === "personal" && child === avatar)));
