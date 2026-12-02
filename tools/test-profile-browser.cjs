@@ -73,6 +73,18 @@ const path = require('node:path');
    const close = header.getByRole('button',{name:'Close profile'});
    const bounds = await close.boundingBox();
    assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44);
+   assert.equal(await close.evaluate(el => getComputedStyle(el).fontSize),'13px');
+   const screen = page.locator('#manaProfileScreen');
+   assert.equal(await screen.evaluate(el => getComputedStyle(el).overflowX),'hidden');
+   assert.equal(await screen.evaluate(el => getComputedStyle(el).overscrollBehavior),'none');
+   assert.equal(await screen.evaluate(el => el.scrollWidth),await screen.evaluate(el => el.clientWidth));
+   if (viewport.width === 390) {
+    assert.ok(await screen.evaluate(el => el.scrollHeight > el.clientHeight));
+    await screen.evaluate(el => { el.scrollTop = 100; });
+    assert.equal(await screen.evaluate(el => el.scrollTop),100);
+    await screen.evaluate(el => { el.scrollTop = 0; });
+   }
+
 
    const back = page.locator('#manaProfileMenuBack105075');
    for (let i=0; i<8; i++) {
