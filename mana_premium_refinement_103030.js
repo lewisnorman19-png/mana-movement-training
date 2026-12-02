@@ -309,7 +309,7 @@
     }
 
     .mp-history-caption {
-      color: var(--mp-grey);
+      color: var(--mp-text);
       font-size: 11px;
       margin-bottom: 12px;
       line-height: 1.5;
@@ -747,7 +747,7 @@
 
       const label=svgElement("text",{
         x:left-7,y:yy+4,
-        fill:"#aaa",
+        fill:"var(--mana-silver, #C1C6CE)",
         "font-size":11,
         "text-anchor":"end"
       });
@@ -794,7 +794,7 @@
       const text=svgElement("text",{
         x:x(i),
         y:height-12,
-        fill:"#aaa",
+        fill:"var(--mana-silver, #C1C6CE)",
         "font-size":11,
         "text-anchor":
           i===0?"start":"end"
