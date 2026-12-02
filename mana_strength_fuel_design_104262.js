@@ -52,7 +52,7 @@
       }
       /* Hide the obsolete gold header and PROFILE shortcut.
          Preserve their DOM state and the existing tab handlers. */
-      html body #${SHELL_ID}:has(#${ROOT_ID}) .mana-v83-head {
+      html body #${SHELL_ID}:has(#${HEADER_ID}) .mana-v83-head {
         display:none!important;
       }
 
