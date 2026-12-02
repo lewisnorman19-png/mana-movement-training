@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Band Chest Press",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "Chest-height anchor stays fixed behind the athlete while both handles press forward from the chest.",
+      "sha256": "25304c6ff9c26c9ac9e19be0de4cbe940ba4ed2e6483d92f0afa719ecbf88214"
+    }
+  },
+  {
+    "name": "Smith Machine Incline Press",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "Bar travels up the fixed rails from the upper chest while the back stays supported on an incline bench.",
+      "sha256": "8d95da468d69b57565047076d14e78138768db6c81a7be29f21728962a910721"
+    }
+  },
+  {
+    "name": "Band Triceps Pressdown",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "Upper arms stay beside the torso as the handles press down against the high anchored band.",
+      "sha256": "c79206986a8f2471e369b409670d66ae72d87266c8c76f373c2261edde33ba87"
+    }
+  },
+  {
+    "name": "Smith Machine Romanian Deadlift",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The bar follows the rails near the legs as the athlete hinges with a softly bent knee.",
+      "sha256": "50cf62e9a4d46f5441669e109c239f8305604c0548a8dd191936df1c934c9f31"
+    }
+  },
+  {
+    "name": "Safety Bar Squat",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Padded safety bar stays on the shoulders with hands holding the forward handles and heels grounded.",
+      "sha256": "7b0d6d7b5e8f712109537da479e907c21e3915a0cbf32aa32ca4c07ac2b705c8"
+    }
+  },
+  {
+    "name": "Smith Machine Split Squat",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "Feet stay in a staggered stance while the rail-guided bar descends and the rear knee approaches the floor.",
+      "sha256": "0b0ad3e71178dfd0091c1e25594b05437f83c680ef0c3261fd7d875e696c7dbc"
+    }
+  },
+  {
+    "name": "Cable Front Raise",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "Low cable remains connected as the nearly straight arms lift the bar forward to shoulder height.",
+      "sha256": "7353fdf3c2081b1155cff15593ddb183f7d61b5a3dea0aa2acac68b413c5c9b0"
+    }
+  },
+  {
+    "name": "Smith Machine Standing Calf Raise",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The bar remains guided as both heels lift with knees straight and forefeet supported.",
+      "sha256": "0859282be501e8421c756cbe1dee26ff56d7edc3535a6672f571a7cf31246694"
+    }
+  },
+  {
+    "name": "Single Arm Band Row",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "The same hand draws a waist-height band handle to the ribs with shoulders level.",
+      "sha256": "5fd85b0405e8dbadf6408ccb6265e0bf97590255cfa25f1bec59b2b4e2641fa2"
+    }
+  },
+  {
+    "name": "Single Arm Cable Lateral Raise",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "The same hand raises the taut low cable out to shoulder level while the other arm stays relaxed.",
+      "sha256": "52480fe3a0feb85e9d29f8aabc3d5f8682c9e9561727db46f018f434399d6bde"
+    }
+  },
+  {
+    "name": "Band Pulldown",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "Both handles move from overhead to shoulder level against bands anchored above the athlete.",
+      "sha256": "6b1d2830f3a77c36c6adfd09dfea501eb76cdedf27da63e3be0c44ba89c46c87"
+    }
+  },
+  {
+    "name": "Cable Kickback",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "The ankle cuff stays on the same leg as it extends behind the body while the standing foot stays planted.",
+      "sha256": "96c7bf3adb0dfb1065dfc3cfc9a8e7053571c1d712f2619bcae66fc9c1efc39f"
+    }
+  },
+  {
+    "name": "Machine Hip Thrust",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The padded machine lever stays across the hips while the pelvis rises and feet stay planted.",
+      "sha256": "3f442d5d28133156420d9d9369ce95b2ea38a5739f69b85a78e50a454bc3de78"
+    }
+  },
+  {
+    "name": "Single Leg Leg Press",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The same foot presses the sled from a bent knee to near extension while the other foot rests on the stationary support.",
+      "sha256": "b01fb2ddd9ebfa87fb92d6e2d36da1c976a0dd4c24b75d42c74d719d89d59c41"
+    }
+  },
+  {
+    "name": "Cable Crunch",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "With rope held near the head, the ribcage curls down from tall kneeling against the high pulley.",
+      "sha256": "977648e8cd01cbb76c3d3b6abfc4a30f78833e3db7b765b80275b9695b4d7ac2"
+    }
+  },
+  {
+    "name": "Single Arm Cable Chest Press",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "The same hand presses from chest level to arm extension against the taut cable.",
+      "sha256": "ee926d70d91b840f1f2e9c62dee727a90cd1ccaffaa98ae05bb50ee24cf70c28"
+    }
+  },
+  {
+    "name": "DB Pullover",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "A single dumbbell arcs behind the head in both hands with the athlete supported on the bench.",
+      "sha256": "4c9ad5b23c0b1d3f3962bd41324df70257082859926fa115cf25c6d1a93fca98"
+    }
+  },
+  {
+    "name": "Decline Barbell Bench Press",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Feet remain secured on the decline bench as the bar presses upward from the chest.",
+      "sha256": "b10372522126fc81313b9afdbae17bc3b9fea38e180e87a7e928c9463603f611"
+    }
+  },
+  {
+    "name": "Barbell Reverse Curl",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Palms-down grip stays fixed as the elbows bend to raise the bar.",
+      "sha256": "a83a9f690279ed1bddbff28cda9744b63f5924a15af85b74542ff7fccf662e7e"
+    }
+  },
+  {
+    "name": "Russian twist",
+    "equipment": null,
+    "athlete": "female",
+    "review": {
+      "notes": "Shoulders rotate from one side to the other while the athlete stays seated with heels grounded.",
+      "sha256": "26330a16663bc907a77cd0eb31dcc4975d33935075b2c16913d09bb25162ac89"
+    }
+  }
+]
