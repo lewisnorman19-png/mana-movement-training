@@ -492,7 +492,14 @@
       /^(\d{4})-(\d{2})-(\d{2})$/
     );
 
-    if (!match) return;
+    if (!match) {
+      if (age.dataset.manaAgeFromDob) {
+        delete age.dataset.manaAgeFromDob;
+        age.value = "";
+        age.dispatchEvent(new Event("change", { bubbles:true }));
+      }
+      return;
+    }
 
     const year = Number(match[1]);
     const month = Number(match[2]);
@@ -523,6 +530,8 @@
       );
 
     if (!birthdayPassed) years--;
+
+    age.dataset.manaAgeFromDob = "true";
 
     if (
       years >= 0 &&
@@ -769,7 +778,7 @@
       ["safety","◇","Health & Safety Guidelines","Read our safe training guidance"],
       ["consent","✓","Consent & Agreements","Privacy and participation information"]
     ];
-    // Draft information screens only: no sensitive inputs, local storage or database writes.
+    // The draft screens never store or transmit screening information.
     const info = document.createElement("section");
     info.className = "mana-profile-card";
     info.id = "manaProfileHealthInfo105076";
@@ -782,7 +791,7 @@
         <p>APSS V2 (2019) — Exercise &amp; Sports Science Australia, AUSactive, Sports Medicine Australia and Exercise is Medicine Australia. This is an independent screening tool, not Mana Movement intellectual property.</p>
         <p><a href="https://ausactive.org.au/policies-guidelines/adult-pre-exercise-screening-system/" target="_blank" rel="noopener noreferrer">Open the official APSS tool and user guide</a></p>
         <ol><li>Complete compulsory Stage 1 using the original tool.</li><li>Follow the referral and activity guidance in the official tool; do not treat completion as medical clearance.</li><li>Arrange Stage 2 assessment with a qualified exercise professional where appropriate.</li></ol>
-        <p>Under 18? The adult tool is not applicable. <a href="https://ausactive.org.au/pss-yp" target="_blank" rel="noopener noreferrer">See the separate young-person screening guidance.</a></p>
+        <p>For ages 5–15, use the parent or guardian pathway. For ages 16–17, use the young-person form. <a href="https://www.essa.org.au/Public/ABOUT_ESSA/Pre-Exercise_Screening_Systems.aspx" target="_blank" rel="noopener noreferrer">Find the official youth forms and guide</a>.</p>
         <p>The supplementary preview below does not record completion of the official tool or authorise exercise.</p>
         <h4>Additional coaching information</h4><ul><li>Relevant diagnosed conditions and symptoms</li><li>Medication affecting exercise</li><li>Previous surgery, injuries, pain and mobility restrictions</li><li>Current activity, exercise experience and limitations</li><li>Relevant professional advice and exercise restrictions</li><li>Recovery, sleep and other relevant lifestyle factors</li></ul>
         <p>If screening indicates a need for professional advice, do not start a new training program until appropriate guidance is obtained. Screening is not medical clearance.</p>
@@ -828,6 +837,7 @@
       hidden(nutrition, !all && view !== "nutrition");
       hidden(photos, !all && view !== "photos");
       hidden(info, !content[view]);
+      info.replaceChildren();
       if (content[view]) {
         info.innerHTML = '<h3 id="manaProfileHealthTitle105076"></h3><div class="mana-health-copy"></div>';
         info.querySelector("h3").textContent = content[view].title;
@@ -859,7 +869,22 @@
       buttons.set(key,button);
     }
     back.addEventListener("click", () => show("menu",true));
-    menuView = { reset: () => show($("manaV987LoginNote") || /continue/i.test($("manaProfileSave")?.textContent || "") ? "all" : "menu") };
+    const continuation = () => Boolean(
+      $("manaV987LoginNote") || /continue/i.test($("manaProfileSave")?.textContent || "")
+    );
+    menuView = {
+      reset: () => show(continuation() ? "all" : "menu"),
+      clear: () => info.replaceChildren()
+    };
+    const save = $("manaProfileSave");
+    if (save) {
+      new MutationObserver(() => {
+        if (!profileOpen()) return;
+        const continuing = continuation();
+        if (continuing && current !== "all") show("all");
+        if (!continuing && current === "all") show("menu");
+      }).observe(save, { childList:true, characterData:true, subtree:true });
+    }
     menuView.reset();
   }
 
@@ -1254,6 +1279,7 @@
       schedule();
     } else if (!open && wasOpen) {
       wasOpen = false;
+      menuView?.clear();
       stopJobs();
     }
   }

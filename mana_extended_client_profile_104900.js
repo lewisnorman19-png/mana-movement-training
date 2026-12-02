@@ -64,6 +64,7 @@
   let loading = false;
   let saving = false;
   let loadTicket = 0;
+  let profileOwner = null;
 
   const fields = [
     ["first_name", "First name", "text"],
@@ -779,8 +780,6 @@
      ============================================================ */
 
   async function loadExtra() {
-    if (loading) return;
-
     if (!mount()) return;
 
     loading = true;
@@ -789,6 +788,19 @@
     try {
       const { client, user } =
         await connection();
+
+      if (ticket !== loadTicket) return;
+      if (profileOwner !== user.id) {
+        profileOwner = user.id;
+        for (const [key] of fields) $("me-" + key).value = "";
+        $("me-dob").dispatchEvent(new Event("change", { bubbles:true }));
+        $("me-share-coach").checked = false;
+        for (const [key] of photoTypes) {
+          $("me-file-" + key).value = "";
+          $("me-preview-" + key).replaceChildren();
+        }
+        status("");
+      }
 
       const email = $("me-account-email");
 
@@ -855,31 +867,17 @@
               localStorage.getItem(localKey) || "";
           } catch (_) {}
 
-          const value =
-            valid(details.dob)
-              ? details.dob
-              : valid(local)
-                ? local
-                : valid(input.value)
-                  ? input.value
-                  : "";
+          const value = valid(details.dob)
+            ? details.dob
+            : valid(local) ? local : input.value;
 
+          input.value = value;
           if (value) {
-            input.value = value;
-
             try {
-              localStorage.setItem(
-                localKey,
-                value
-              );
+              localStorage.setItem(localKey, value);
             } catch (_) {}
-
-            input.dispatchEvent(
-              new Event("change", {
-                bubbles: true
-              })
-            );
           }
+          input.dispatchEvent(new Event("change", { bubbles: true }));
 
           return;
         }
@@ -962,16 +960,17 @@
         }
       }
 
-      status("");
+      if (ticket === loadTicket) status("");
 
     } catch (error) {
+      if (ticket !== loadTicket) return;
       status(
         "Could not load additional details: " +
         (error.message || error),
         true
       );
     } finally {
-      loading = false;
+      if (ticket === loadTicket) loading = false;
     }
   }
 
@@ -1078,6 +1077,10 @@
       const { client, user } =
         await connection();
 
+      if (loading || profileOwner !== user.id) {
+        throw Error("Wait for your profile to load before saving");
+      }
+
       const existing = await client
         .from(TABLE)
         .select("details,share_with_coach")
@@ -1087,6 +1090,7 @@
       if (existing.error) {
         throw existing.error;
       }
+      if (profileOwner !== user.id) return;
 
       const oldDetails =
         existing.data?.details || {};
@@ -1186,9 +1190,10 @@
           angle
         );
 
-        input.value = "";
+        if (input.files?.[0] === file) input.value = "";
       }
 
+      if (profileOwner !== user.id) return;
       status(
         "Contact details and photographs saved ✓"
       );

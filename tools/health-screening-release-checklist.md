@@ -25,3 +25,24 @@ The current extended-profile SELECT policy uses share_with_coach, a matching cli
 - Test login, account switching, all profile sections, DOB, photo upload, save, mobile and laptop; no regression in Coach Hub or payments.
 
 No production database migration, client health collection, or medical coach access has been enabled by this draft.
+
+
+## Isolated implementation and remaining approvals
+
+- The SQL files create private functions with no API grants. The synthetic test temporarily grants execution in its in-memory database. No application client calls these functions.
+- The reviewed [AUSactive APSS FAQ](https://ausactive.org.au/faqs_category/pre-exercise-screening/) calls for reproducing the questions and process in full and crediting the copyright owners. The app links to the original APSS and ESSA youth resources. Confirm rights and attribution for the proposed interactive use before copying or adapting the tool.
+- The official guide directs adults who answer yes to any of the first six Stage 1 questions to seek guidance from an appropriate allied health professional or medical practitioner before exercising. The activity guidance for other adults depends on their existing activity and concerns. Confirm Stage 2, pregnancy, youth (parent pathway for 5–15 and young-person pathway for 16–17), reassessment and exercise entry rules with a qualified professional. Profile DOB is self-reported and can only route the adult draft.
+- The synthetic payload represents structured screening responses. It does not implement the published APSS questionnaire, Stage 2, authenticated client onboarding or any exercise access decision.
+- Before enabling collection, approve the final notices and participation terms, verify the auth/session and assignment schema in a local Supabase stack, implement an authenticated API adapter and client and coach screens, and test from the browser through the API. Verify that the adapter, observability and gateway do not record health request bodies or responses.
+
+## Local test commands
+
+With Node and Chromium installed, install the pinned harness dependencies in a temporary directory and run from the repository root.
+
+```sh
+npm install --prefix /tmp/mana-test @electric-sql/pglite@0.3.14 playwright-core@1.58.2
+NODE_PATH=/tmp/mana-test/node_modules node tools/test-health-screening.cjs
+NODE_PATH=/tmp/mana-test/node_modules node tools/test-profile-browser.cjs
+```
+
+The SQL harness uses PostgreSQL via PGlite and models Supabase roles and session claims. The browser harness blocks external traffic and uses synthetic Supabase responses. Set `MANA_CHROMIUM` if Chromium is installed outside `/usr/bin/chromium`.
