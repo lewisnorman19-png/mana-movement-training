@@ -447,6 +447,10 @@
   }
 
   function renderTabs() {
+    $(SHELL_ID)?.toggleAttribute(
+      "data-strength-overview",
+      activeProgram === "strength" && activeTab === "overview"
+    );
     const config = PROGRAMS[activeProgram];
     const holder = $("manaV83Tabs");
 

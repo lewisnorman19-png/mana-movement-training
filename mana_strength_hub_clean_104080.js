@@ -146,10 +146,8 @@
         font-weight:850!important;
         white-space:nowrap!important;
       }
-      /* The other obsolete PROFILE shortcut is hidden only here.
-         Profile / Goals inside the main grid remains fully functional. */
-      html body #${SHELL_ID}:has(#${LAUNCH_ID})
-        button[data-mana-obsolete-profile="104080"] {
+      /* Hide the legacy header shortcut as soon as Overview is selected. */
+      html body #${SHELL_ID}[data-strength-overview] #manaV989ProfileButton {
         display:none!important;
       }
 
@@ -565,24 +563,8 @@
       // Return the ORIGINAL button when the user opens another tab.
       // This preserves Back-to-Overview and Back-to-Home navigation.
       if (home.parentElement !== header) header.appendChild(home);
-      shell.querySelectorAll('[data-mana-obsolete-profile="104080"]')
-        .forEach(button => {
-          button.style.removeProperty("display");
-          button.removeAttribute("data-mana-obsolete-profile");
-        });
       return;
     }
-
-    // Remove the redundant yellow PROFILE shortcut at the top right,
-    // not the Profile / Goals launch card in the main grid.
-    shell.querySelectorAll("button").forEach(button => {
-      if (button === home || launch.contains(button) ||
-          $("manaV83Tabs")?.contains(button)) return;
-      if (button.textContent.trim().toUpperCase() === "PROFILE") {
-        button.setAttribute("data-mana-obsolete-profile", "104080");
-        button.style.setProperty("display", "none", "important");
-      }
-    });
 
     let row = launch.querySelector(".mana-hub-home-row");
     if (!row) {
