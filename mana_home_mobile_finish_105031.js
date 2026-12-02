@@ -1,7 +1,7 @@
 
 /* ============================================================
    MANA MOVEMENT — MOBILE HOME FINISH
-   BUILD 105055
+   BUILD 105056
 
    COMPLETE FILE REPLACEMENT:
    mana_home_mobile_finish_105031.js
@@ -26,12 +26,18 @@
 (() => {
   "use strict";
 
-  const BUILD = "105055";
+  const BUILD = "105056";
   const ID = "mana-home-css-" + BUILD;
 
   if (document.getElementById(ID)) return;
 
   const css = `
+    /* Remove the legacy gold stripe from the Strength banner. */
+    html body #manaV80Home
+    button#manaV80Strength::before {
+      content: none !important;
+      display: none !important;
+    }
 
     @media (max-width:600px) {
 
@@ -381,12 +387,6 @@
       }
 
       /* ONE STRENGTH PRICE */
-
-      html body #manaV80Home
-      #manaV80Strength::before {
-        content: none !important;
-        display: none !important;
-      }
 
       html body #manaV80Home
       #manaV80Strength .mana-v8013-price {
