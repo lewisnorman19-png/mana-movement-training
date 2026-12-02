@@ -654,7 +654,7 @@
       );
 
 
-    if (!holder) {
+    if (!holder || holder.querySelector(".mana-v9120-root")) {
       return;
     }
 
@@ -721,10 +721,7 @@
                         category
                     )
                     .map(
-                      (
-                        lesson,
-                        index
-                      ) => `
+                      lesson => `
 
                         <div
                           class="mana-v9120-card"
@@ -735,6 +732,7 @@
                             type="button"
                             class="mana-v9120-open"
                             data-v9120-open
+                            aria-expanded="false"
                           >
 
                             <div>
@@ -761,6 +759,7 @@
 
                             <div
                               class="mana-v9120-arrow"
+                              aria-hidden="true"
                             >
                               ›
                             </div>
@@ -815,38 +814,15 @@
 
     `;
 
+  }
 
-    holder
-      .querySelectorAll(
-        "[data-v9120-open]"
-      )
-      .forEach(
-        button => {
+  function toggleLesson(event) {
+    const button = event.target.closest?.("[data-v9120-open]");
+    if (!button) return;
 
-          button.addEventListener(
-            "click",
-            () => {
-
-              const card =
-                button.closest(
-                  "[data-v9120-card]"
-                );
-
-
-              if (!card) {
-                return;
-              }
-
-
-              card.classList.toggle(
-                "open"
-              );
-
-            }
-          );
-
-        }
-      );
+    const card = button.closest("[data-v9120-card]");
+    const expanded = card.classList.toggle("open");
+    button.setAttribute("aria-expanded", String(expanded));
   }
 
 
@@ -950,6 +926,7 @@
 
   function init() {
     injectStyles();
+    document.getElementById("manaV83Content")?.addEventListener("click", toggleLesson);
 
     watch();
 
