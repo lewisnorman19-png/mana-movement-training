@@ -3588,37 +3588,15 @@
      REFRESH
      ========================================= */
 
-  function scheduleRender(
-    delay = 90
-  ) {
-
-    clearTimeout(
-      renderTimer
-    );
-
-
-    renderTimer =
-      setTimeout(
-        render,
-        delay
-      );
-
+  function scheduleRender(delay = 90) {
+    clearTimeout(renderTimer);
+    if (progressOpen()) {
+      renderTimer = setTimeout(render, delay);
+    }
   }
 
-
   function wireEvents() {
-
-    window.addEventListener(
-      "mana:program-tab-change",
-      () => {
-
-        scheduleRender(
-          90
-        );
-
-      }
-    );
-
+    window.addEventListener("mana:program-tab-change", () => scheduleRender());
 
     [
       "mana:workout-progress-change",
@@ -3628,52 +3606,9 @@
       "mana:recovery-updated",
       "mana:body-weight-updated",
       "mana:profile-synced"
-    ]
-      .forEach(
-        name => {
-
-          window.addEventListener(
-            name,
-            () => {
-
-              if (
-                progressOpen()
-              ) {
-
-                scheduleRender(
-                  100
-                );
-
-              }
-
-            }
-          );
-
-        }
-      );
-
-
-    document.addEventListener(
-      "click",
-      event => {
-
-        if (
-          event.target.closest(
-            '#manaV83Tabs [data-v83-tab="progress"]'
-          )
-        ) {
-
-          setTimeout(
-            render,
-            120
-          );
-
-        }
-
-      },
-      true
-    );
-
+    ].forEach(name => {
+      window.addEventListener(name, () => scheduleRender(100));
+    });
   }
 
 
@@ -3688,16 +3623,7 @@
     wireEvents();
 
 
-    if (
-      progressOpen()
-    ) {
-
-      scheduleRender(
-        200
-      );
-
-    }
-
+    scheduleRender(200);
 
     window.MANA_STRENGTH_SIMPLE_PROGRESS_BUILD =
       BUILD;
