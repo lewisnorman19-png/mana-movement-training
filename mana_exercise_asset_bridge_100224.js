@@ -23,7 +23,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105082";
+  const BUILD = "105084";
 
   if (window.MANA_EXERCISE_ASSETS?.build === BUILD) {
     return;
@@ -426,7 +426,7 @@ wide-grip-seated-row`.trim().split(/\s+/));
 ].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
 
   // These generator exercises can appear in saved workouts without a catalog ID.
-  // Each existing two-panel asset was checked against its exact exercise.
+  // Their premium artwork is stored separately from the active catalog pack.
   const WORKOUT_KETTLEBELL_DEMOS = new Set([
     "kettlebell-romanian-deadlift",
     "single-arm-kettlebell-floor-press",
@@ -529,7 +529,7 @@ wide-grip-seated-row`.trim().split(/\s+/));
     }
     const workoutSlug = slug(record?.name ?? value);
     if (WORKOUT_KETTLEBELL_DEMOS.has(workoutSlug)) {
-      return { format: "paired", path: ROOT + workoutSlug + "-demo.png", status: "reviewed" };
+      return { format: "paired", path: ROOT + "premium/workouts/" + workoutSlug + ".png", status: "reviewed" };
     }
     return null;
   }
