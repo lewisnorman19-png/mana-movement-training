@@ -1698,16 +1698,37 @@
     root.appendChild(createFallbackWhakatauki());
   }
 
-  ensureWorkoutWhakatauki();
+  // Build 105096: observe only the program content, not the entire app.
+  // The program shell is created lazily; tab-change events reconnect if needed.
+  let observedWorkoutContent = null;
+  let workoutFooterQueued = false;
+  const observer = new MutationObserver(scheduleWorkoutFooter);
 
-  const observer = new MutationObserver(() => {
-    ensureWorkoutWhakatauki();
-  });
+  function scheduleWorkoutFooter() {
+    if (workoutFooterQueued) return;
+    workoutFooterQueued = true;
+    requestAnimationFrame(() => {
+      workoutFooterQueued = false;
+      ensureWorkoutWhakatauki();
+    });
+  }
 
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
+  function connectWorkoutFooter() {
+    const content = document.getElementById("manaV83Content");
+    if (content !== observedWorkoutContent) {
+      observer.disconnect();
+      observedWorkoutContent = content;
+      if (content) observer.observe(content, {
+        childList: true,
+        subtree: true
+      });
+    }
+    scheduleWorkoutFooter();
+  }
+
+  window.addEventListener("mana:program-tab-change", connectWorkoutFooter);
+  window.addEventListener("pageshow", connectWorkoutFooter);
+  connectWorkoutFooter();
 
   console.log(
     "[ManaLyfe] Workouts polish " + BUILD
