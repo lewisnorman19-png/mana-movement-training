@@ -36,8 +36,8 @@
   const CSS = `
 
     :root {
-      --mm80-gold: #e6bd48;
-      --mm80-border: rgba(230,189,72,.68);
+      --mm80-accent: var(--mana-orange, #FF7927);
+      --mm80-border: var(--mana-border, #4A4E55);
       --mm80-white: #f4f4f4;
       --mm80-grey: #a6a6a6;
       --mm80-green: #45c783;
@@ -83,7 +83,7 @@
     .mana-v981-root
     .mana-v981-period.active {
 
-      color: var(--mm80-gold) !important;
+      color: var(--mm80-accent) !important;
 
       background: #17140b !important;
 
@@ -111,7 +111,7 @@
     .mana-v981-root
     .mana-v981-icon {
 
-      color: #f3d875 !important;
+      color: var(--mana-silver, #C1C6CE) !important;
 
     }
 
@@ -160,7 +160,7 @@
       background: linear-gradient(
         90deg,
         transparent,
-        var(--mm80-gold),
+        var(--mm80-accent),
         transparent
       ) !important;
 
@@ -254,7 +254,7 @@
     .mana-v933-learn-button
     > span:last-child {
 
-      color: #f3d875 !important;
+      color: var(--mana-silver, #C1C6CE) !important;
 
     }
 
@@ -270,7 +270,7 @@
     .mana-v984-accordion
     > button span {
 
-      color: #f3d875 !important;
+      color: var(--mana-silver, #C1C6CE) !important;
 
     }
 

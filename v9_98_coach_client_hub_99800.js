@@ -593,7 +593,7 @@
           );
 
         color:
-          #d8be5c;
+          var(--mana-silver, #C1C6CE);
 
         font-size:
           10px;

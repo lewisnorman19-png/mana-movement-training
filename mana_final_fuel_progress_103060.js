@@ -40,7 +40,7 @@
   const CSS = `
 
     :root {
-      --mana-premium-yellow: #e6bd48;
+      --mf60-border: var(--mana-border, #4A4E55);
       --mana-progress-green: #45c783;
       --mana-progress-blue: #42b8ff;
       --mana-progress-purple: #a77bff;
@@ -66,7 +66,7 @@
     html body #manaV80Home
     .mana-v8013-program.current {
       border: 2px solid
-        var(--mana-premium-yellow) !important;
+        var(--mf60-border) !important;
     }
 
     /* =====================================
@@ -137,7 +137,7 @@
     #manaV993StrengthProgress
     .mp-recovery-card {
       border: 1px solid
-        rgba(230,189,72,.65) !important;
+        var(--mana-border, #4A4E55) !important;
     }
 
     #manaV993StrengthProgress
@@ -146,7 +146,7 @@
     #manaV993StrengthProgress
     .mp-recovery-card
     .mana-v993-metric-value {
-      color: #f3d875 !important;
+      color: var(--mana-silver, #C1C6CE) !important;
     }
 
     /* =====================================

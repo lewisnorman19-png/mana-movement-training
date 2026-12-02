@@ -1,14 +1,14 @@
 
 /* ===================================================
    MANA MOVEMENT TRAINING
-   UNIFIED PREMIUM GOLD DESIGN
+   UNIFIED PREMIUM DESIGN
    VERSION 10.30.2
    BUILD 103020
 
    ONE COLOUR STANDARD FOR ALL THREE PROGRAMS
 
    CARDS / PANELS:
-   Thin subtle yellow-gold borders
+   Neutral borders
 
    BOTTOM NAV:
    No tab borders
@@ -16,7 +16,7 @@
    Existing coloured icons retained
 
    TEXT:
-   Gold / white / grey
+   White / grey
 
    PRESERVE:
    - Strength desktop two-column layout
@@ -47,11 +47,8 @@
   const CSS = `
 
     :root {
-      --mana-unified-gold:
-        rgba(212,175,55,.62);
-
-      --mana-unified-gold-text:
-        #f3d875;
+      --mana-unified-border:
+        var(--mana-border, #4A4E55);
 
       --mana-unified-green:
         #55d98b;
@@ -154,7 +151,7 @@
        2. ALL OVERVIEW CARD BORDERS
 
        Do not change layout, sizing or spacing.
-       Only the decorative outlines become gold.
+       Use neutral decorative outlines.
        ========================================== */
 
     html body #manaV964Launchpad
@@ -165,7 +162,7 @@
 
       border:
         1px solid
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
     }
 
@@ -176,7 +173,7 @@
     /* ==========================================
        3. WORKOUT PAGES
 
-       Fine gold border on every main card.
+       Neutral borders on main cards.
        ========================================== */
 
     html body #manaV83Content
@@ -207,7 +204,7 @@
     .mana-v970-action {
 
       border-color:
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
       border-width:
         1px !important;
@@ -223,7 +220,7 @@
     select {
 
       border-color:
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
       border-width:
         1px !important;
@@ -265,7 +262,7 @@
 
       border:
         1px solid
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
     }
 
@@ -287,7 +284,7 @@
 
       border:
         1px solid
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
     }
 
@@ -311,7 +308,7 @@
     .mana-v939-recent-row {
 
       border-color:
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
       border-width:
         1px !important;
@@ -321,7 +318,7 @@
     /* ==========================================
        7. LEARNING
 
-       All Learning cards and buttons gold.
+       Neutral borders on Learning cards and buttons.
        No purple / orange border outlines.
        ========================================== */
 
@@ -339,7 +336,7 @@
 
       border:
         1px solid
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
     }
 
@@ -347,7 +344,7 @@
     .mana-v985-head {
 
       border-bottom-color:
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
     }
 
@@ -368,7 +365,7 @@
 
       border:
         1px solid
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
     }
 
@@ -392,7 +389,7 @@
     .mana102940-gold-border {
 
       border-color:
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
       border-width:
         1px !important;
@@ -419,7 +416,7 @@
 
       border:
         1px solid
-        var(--mana-unified-gold) !important;
+        var(--mana-unified-border) !important;
 
     }
 

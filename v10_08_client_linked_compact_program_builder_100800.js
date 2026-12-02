@@ -260,7 +260,7 @@
 
       .m104-gold,
       .m104-btn{
-        border:1px solid #ad8f2e;
+        border:1px solid var(--mana-border, #4A4E55);
         background:linear-gradient(
           135deg,
           #f5dc78,
@@ -592,7 +592,7 @@
       .m104-input:focus,
       .m104-select:focus,
       .m104-textarea:focus{
-        border-color:#786523;
+        border-color:var(--mana-orange, #FF7927);
         box-shadow:
           0 0 0 2px
           rgba(240,207,98,.07);
@@ -641,7 +641,7 @@
       }
 
       .m104-chip.active{
-        border-color:#756221;
+        border-color:var(--mana-orange, #FF7927);
         background:#181407;
         color:#f0cf62;
       }
@@ -692,7 +692,7 @@
 
       .m104-add{
         flex:0 0 auto;
-        border:1px solid #5f4f1d;
+        border:1px solid var(--mana-border, #4A4E55);
         background:#161306;
         color:#f0cf62;
         padding:0 12px;
@@ -728,7 +728,7 @@
         display:inline-flex;
         align-items:center;
         gap:6px;
-        border:1px solid #57491c;
+        border:1px solid var(--mana-border, #4A4E55);
         background:#171306;
         color:#f0cf62;
         border-radius:999px;
@@ -1163,7 +1163,7 @@
         }
 
         .m105-mobile-tab.active{
-          border-color:#756221;
+          border-color:var(--mana-orange, #FF7927);
           background:#181407;
           color:#f0cf62;
         }

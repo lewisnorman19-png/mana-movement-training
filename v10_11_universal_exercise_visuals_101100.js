@@ -894,7 +894,7 @@
         align-items:center;
         margin:12px 0 16px;
         padding:12px;
-        border:1px solid #51431c;
+        border:1px solid var(--mana-border, #4A4E55);
         border-radius:18px;
         background:
           linear-gradient(
@@ -912,7 +912,7 @@
         width:150px;
         height:150px;
         overflow:hidden;
-        border:1px solid #3b3015;
+        border:1px solid var(--mana-border, #4A4E55);
         border-radius:16px;
         background:#050505;
         box-shadow:
@@ -941,7 +941,7 @@
         place-items:center;
         width:82px;
         height:82px;
-        border:1px solid #896e27;
+        border:1px solid var(--mana-border, #4A4E55);
         border-radius:50%;
         background:
           radial-gradient(
@@ -949,7 +949,7 @@
             rgba(228,185,54,.18),
             transparent 70%
           );
-        color:#e6c75e;
+        color:var(--mana-orange, #FF7927);
         font-size:9px;
         font-weight:950;
         text-align:center;
@@ -971,7 +971,7 @@
       .m10111-target-name{
         display:block;
         margin-top:7px;
-        color:#f0cf62;
+        color:var(--mana-silver, #C1C6CE);
         font-size:18px;
         line-height:1.2;
         font-weight:950;
@@ -1010,7 +1010,7 @@
             100vh - 40px
           );
         overflow-y:auto;
-        border:1px solid #3a3424;
+        border:1px solid var(--mana-border, #4A4E55);
         border-radius:22px;
         background:#080808;
         box-shadow:
@@ -1064,7 +1064,7 @@
 
       .m10111-player{
         overflow:hidden;
-        border:1px solid #5e4c1d;
+        border:1px solid var(--mana-border, #4A4E55);
         border-radius:18px;
         background:#050505;
       }
@@ -1113,7 +1113,7 @@
         top:14px;
         left:14px;
         padding:8px 13px;
-        border:1px solid #756024;
+        border:1px solid var(--mana-border, #4A4E55);
         border-radius:999px;
         background:
           rgba(
@@ -1144,7 +1144,7 @@
         height:150px;
         margin:
           0 auto 18px;
-        border:1px solid #725d21;
+        border:1px solid var(--mana-border, #4A4E55);
         border-radius:50%;
         background:
           radial-gradient(
@@ -1158,7 +1158,7 @@
 
       .m10111-demo-empty strong{
         display:block;
-        color:#f0cf62;
+        color:var(--mana-silver, #C1C6CE);
         font-size:14px;
       }
 
@@ -1184,7 +1184,7 @@
         border:1px solid #66531f;
         border-radius:12px;
         background:#171307;
-        color:#f0cf62;
+        color:var(--mana-silver, #C1C6CE);
         font-size:11px;
         font-weight:950;
         cursor:pointer;

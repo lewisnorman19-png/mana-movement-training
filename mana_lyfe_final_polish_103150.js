@@ -57,7 +57,7 @@
     body.${BODY_CLASS}
     .mana-v978-launch {
       border: 1px solid
-        rgba(230,189,72,.68) !important;
+        var(--mana-border, #4A4E55) !important;
     }
 
     /* Workouts */
@@ -180,7 +180,7 @@
     body.${BODY_CLASS}
     .ml170-support-card {
       border: 1px solid
-        rgba(230,189,72,.68) !important;
+        var(--mana-border, #4A4E55) !important;
       background:
         linear-gradient(145deg,#101813,#090909)
         !important;
