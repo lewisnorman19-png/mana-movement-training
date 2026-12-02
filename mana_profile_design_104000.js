@@ -22,7 +22,16 @@
     style.id = STYLE_ID;
     style.textContent = `
       /* Never style other client or Coach Hub profile screens. */
+      html:has(#${SCREEN_ID}.open),
+      body:has(#${SCREEN_ID}.open) {
+        overflow:hidden!important;
+        overscroll-behavior:none;
+      }
       html body #${SCREEN_ID} {
+        overflow-x:hidden!important;
+        overflow-y:auto!important;
+        overscroll-behavior:none;
+        touch-action:pan-y pinch-zoom;
         background:#08090B!important;
         color:#FFFFFF!important;
         scrollbar-color:#555D66 #08090B;
@@ -88,23 +97,23 @@
         font:850 clamp(26px,4vw,34px)/1.1 system-ui,sans-serif!important;
         letter-spacing:-.025em!important;
       }
-      #${SCREEN_ID} .mana-profile-close {
-        display:grid!important;
-        place-items:center!important;
-        min-width:44px!important;
+      html body #${SCREEN_ID} #manaProfileClose {
+        display:inline-flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        flex:0 0 auto!important;
+        width:auto!important;
+        min-width:72px!important;
         min-height:44px!important;
-        padding:0!important;
+        padding:0 12px!important;
+        white-space:nowrap!important;
         border:1px solid #555D66!important;
         border-radius:12px!important;
         background:#15171B!important;
         color:#FFFFFF!important;
         -webkit-text-fill-color:#FFFFFF!important;
-        font:500 24px/1 system-ui,sans-serif!important;
+        font:700 13px/1.2 system-ui,sans-serif!important;
         box-shadow:none!important;
-      }
-      #${SCREEN_ID} .mana-profile-close:focus-visible {
-        outline:2px solid #FF7927!important;
-        outline-offset:2px!important;
       }
       #${SCREEN_ID} .mana-profile-card,
       #${SCREEN_ID} .mana-profile-training,
@@ -226,6 +235,7 @@
         #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-name {
           font-size:clamp(22px,6.6vw,31px)!important;
           letter-spacing:-.015em!important;
+          white-space:normal!important;
         }
         #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-sub {
           font-size:9px!important;
