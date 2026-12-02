@@ -365,13 +365,17 @@
     $("manaV83Back").onclick = handleBack;
   }
 
+  function backReturnsToOverview() {
+    return (activeProgram === "strength" && activeTab !== "overview") ||
+      (activeProgram === "mana28" && activeTab === "fuel");
+  }
+
   function updateBackButton() {
     const button = $("manaV83Back");
     if (!button) return;
 
     button.textContent =
-      activeProgram === "strength" &&
-      activeTab !== "overview"
+      backReturnsToOverview()
         ? "← Overview"
         : "← Home";
   }
@@ -403,10 +407,7 @@
   }
 
   function handleBack() {
-    if (
-      activeProgram === "strength" &&
-      activeTab !== "overview"
-    ) {
+    if (backReturnsToOverview()) {
       goToOverview();
       return;
     }
