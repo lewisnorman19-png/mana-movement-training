@@ -342,6 +342,8 @@
         ?.classList
         .contains("open") &&
 
+      shell.hasAttribute("data-strength-learning") &&
+
       title
         ?.textContent
         .trim()
@@ -826,125 +828,17 @@
   }
 
 
-  /* =========================================
-     WATCH
-     ========================================= */
-
-  function watch() {
-
-    window.addEventListener(
-      "mana:program-tab-change",
-      () => {
-
-        setTimeout(
-          render,
-          100
-        );
-
-        setTimeout(
-          render,
-          300
-        );
-
-      }
-    );
-
-
-    document.addEventListener(
-      "click",
-      event => {
-
-        if (
-          event.target.closest(
-            '#manaV83Tabs [data-v83-tab="learn"]'
-          )
-        ) {
-
-          setTimeout(
-            render,
-            120
-          );
-
-        }
-
-      }
-    );
-
-
-    let timer =
-      null;
-
-
-    const observer =
-      new MutationObserver(
-        () => {
-
-          if (
-            !learnOpen()
-          ) {
-            return;
-          }
-
-
-          if (
-            document.querySelector(
-              ".mana-v9120-root"
-            )
-          ) {
-            return;
-          }
-
-
-          clearTimeout(
-            timer
-          );
-
-
-          timer =
-            setTimeout(
-              render,
-              80
-            );
-
-        }
-      );
-
-
-    observer.observe(
-      document.body,
-      {
-        childList:true,
-        subtree:true
-      }
-    );
-  }
-
-
-  /* =========================================
-     INIT
-     ========================================= */
-
   function init() {
     injectStyles();
-    document.getElementById("manaV83Content")?.addEventListener("click", toggleLesson);
 
-    watch();
+    const holder = document.getElementById("manaV83Content");
+    if (holder) {
+      holder.addEventListener("click", toggleLesson);
+      new MutationObserver(render).observe(holder, {childList: true});
+    }
 
-
-    [
-      900,
-      1600,
-      2500
-    ].forEach(
-      delay => {
-
-        setTimeout(
-          render,
-          delay
-        );
-
-      }
-    );
+    window.addEventListener("mana:program-tab-change", render);
+    render();
   }
 
 

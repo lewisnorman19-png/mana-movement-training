@@ -37,11 +37,9 @@
   const CIRCUIT = "mana-strength-circuit-open-104886";
 
   const STYLE = "manaStrengthNavStyle104886";
-  const GUARD = "manaStrengthLearningGuard104886";
 
   const $ = id => document.getElementById(id);
 
-  let learningRequested = false;
   let savedCircuit = null;
   let scheduled = false;
 
@@ -64,7 +62,7 @@
   }
 
   function circuitSelected() {
-    return learnSelected() && !learningRequested;
+    return learnSelected() && !$(SHELL).hasAttribute("data-strength-learning");
   }
 
   /* =====================================
@@ -561,39 +559,6 @@
   }
 
   /* =====================================
-     PREVENT OLD LEARNING AUTO-RENDER
-
-     The original Learning module looks
-     for a .mana-v9120-root element.
-
-     Keep a hidden compatibility marker
-     when Circuits is active.
-     ===================================== */
-
-  function ensureGuard() {
-    if ($(GUARD)) return;
-
-    const guard = document.createElement("div");
-
-    guard.id = GUARD;
-    guard.className = "mana-v9120-root";
-
-    guard.hidden = true;
-    guard.style.display = "none";
-
-    guard.setAttribute(
-      "aria-hidden",
-      "true"
-    );
-
-    document.body.appendChild(guard);
-  }
-
-  function clearGuard() {
-    $(GUARD)?.remove();
-  }
-
-  /* =====================================
      RETAIN CIRCUIT CONTENT
 
      Only restore if an older module
@@ -667,24 +632,7 @@
 
     $("manaCircuitsEntry104881")?.remove();
 
-    if (!strength) {
-      learningRequested = false;
-      savedCircuit = null;
-      clearGuard();
-      return;
-    }
-
-    if (circuits) {
-      ensureGuard();
-      protectCircuits();
-    } else {
-      clearGuard();
-
-      if (!learnSelected()) {
-        learningRequested = false;
-        savedCircuit = null;
-      }
-    }
+    protectCircuits();
   }
 
   function schedule() {
@@ -693,51 +641,6 @@
     scheduled = true;
 
     requestAnimationFrame(sync);
-  }
-
-  /* =====================================
-     CIRCUITS VS LEARNING
-     ===================================== */
-
-  function handleClick(event) {
-    const target = event.target;
-
-    if (!(target instanceof Element)) return;
-    if (!strengthOpen()) return;
-
-    if (
-      target.closest(
-        '[data-msc-action="learning"]'
-      )
-    ) {
-      learningRequested = true;
-      savedCircuit = null;
-      clearGuard();
-      schedule();
-      return;
-    }
-
-    if (
-      target.closest(
-        '#manaV83Tabs [data-v83-tab="learn"]'
-      )
-    ) {
-      learningRequested = false;
-      ensureGuard();
-      schedule();
-      return;
-    }
-
-    if (
-      target.closest(
-        '#manaV83Tabs [data-v83-tab]'
-      )
-    ) {
-      learningRequested = false;
-      savedCircuit = null;
-      clearGuard();
-      schedule();
-    }
   }
 
   /* =====================================
@@ -752,12 +655,6 @@
   function init() {
     installStyles();
 
-    document.addEventListener(
-      "click",
-      handleClick,
-      true
-    );
-
     const shell = $(SHELL);
 
     if (shell) {
@@ -765,7 +662,7 @@
         shell,
         {
           attributes: true,
-          attributeFilter: ["class"]
+          attributeFilter: ["class", "data-strength-learning"]
         }
       );
     }
@@ -789,7 +686,6 @@
       new MutationObserver(() => {
         if (!circuitSelected()) return;
 
-        ensureGuard();
         protectCircuits();
       }).observe(holder, {
         childList: true
