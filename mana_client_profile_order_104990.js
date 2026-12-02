@@ -37,7 +37,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105022";
+  const BUILD = "105062";
   const FLAG = "MANA_PROFILE_LAYOUT_105022";
 
   if (window[FLAG]) return;
@@ -480,63 +480,44 @@
      AGE FROM DATE OF BIRTH
      ===================================================== */
 
-  function updateAge() {
-    const dob = $("me-dob");
-    const age = $("manaProfileAge");
+  function ageFromDOB(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!match) return null;
 
-    if (!dob || !age) return;
-
-    age.readOnly = true;
-
-    const match = dob.value.match(
-      /^(\d{4})-(\d{2})-(\d{2})$/
-    );
-
-    if (!match) return;
-
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-
-    const birth = new Date(
-      year,
-      month - 1,
-      day
-    );
-
+    const [, year, month, day] = match.map(Number);
+    const birth = new Date(value + "T00:00:00");
     const today = new Date();
 
     if (
       birth.getFullYear() !== year ||
-      birth.getMonth() !== month - 1 ||
+      birth.getMonth() + 1 !== month ||
       birth.getDate() !== day ||
       birth > today
-    ) return;
+    ) return null;
 
-    let years = today.getFullYear() - year;
+    const birthdayPassed = today.getMonth() + 1 > month ||
+      (today.getMonth() + 1 === month && today.getDate() >= day);
+    const years = today.getFullYear() - year - (birthdayPassed ? 0 : 1);
 
-    const birthdayPassed =
-      today.getMonth() + 1 > month ||
-      (
-        today.getMonth() + 1 === month &&
-        today.getDate() >= day
-      );
+    return years <= 120 ? years : null;
+  }
 
-    if (!birthdayPassed) years--;
+  function updateAge() {
+    const dob = $("me-dob");
+    const age = $("manaProfileAge");
+    if (!dob || !age) return;
 
-    if (
-      years >= 0 &&
-      years <= 120 &&
-      age.value !== String(years)
-    ) {
-      age.value = String(years);
+    age.readOnly = true;
+    const years = ageFromDOB(dob.value);
+    // Keep a legacy age for profiles that have never supplied a DOB.
+    if (years === null && !age.hasAttribute("data-calculated-from-dob")) return;
 
-      age.dispatchEvent(
-        new Event("change",{
-          bubbles:true
-        })
-      );
-    }
+    age.toggleAttribute("data-calculated-from-dob", years !== null);
+    const value = years === null ? "" : String(years);
+    if (age.value === value) return;
+
+    age.value = value;
+    age.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
   function connectAge() {

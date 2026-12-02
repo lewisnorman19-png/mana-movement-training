@@ -2,7 +2,7 @@
 /* ==========================================================
    MANA MOVEMENT TRAINING
    SAFARI DOB ALIGNMENT + MOBILE STABILITY
-   BUILD 105051
+   BUILD 105061
 
    COMPLETE REPLACEMENT:
    mana_profile_mobile_stability_105016.js
@@ -21,7 +21,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105051";
+  const BUILD = "105061";
   const FLAG = "MANA_PROFILE_MOBILE_105032";
   const STYLE = "manaProfileMobileStyle105032";
   const SCREEN = "manaProfileScreen";
@@ -34,7 +34,6 @@
   const FIELDS = new Set([
     "me-first_name",
     "me-last_name",
-    "me-dob",
     "manaProfileName",
     "manaProfileHeight",
     "manaProfileWeight",
@@ -586,9 +585,6 @@
 
       if (active.value !== lastValue) {
         active.value = lastValue;
-        if (active.id === "me-dob") {
-          updateDOB();
-        }
       }
     }, 130);
   }
@@ -624,10 +620,6 @@
           lastValue = active.value;
           editingAt = Date.now();
         }
-
-        if (event.target?.id === "me-dob") {
-          updateDOB();
-        }
       },
       true
     );
@@ -637,10 +629,6 @@
       event => {
         if (event.target === active) {
           lastValue = active.value;
-        }
-
-        if (event.target?.id === "me-dob") {
-          updateDOB();
         }
       },
       true

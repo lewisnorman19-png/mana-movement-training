@@ -2,7 +2,7 @@
 /* ============================================================
    MANA MOVEMENT TRAINING
    CLIENT PROFILE RESTORE + PREMIUM COACH CHAT
-   BUILD 105049
+   BUILD 105060
 
    COMPLETE REPLACEMENT:
    mana_extended_client_profile_104900.js
@@ -34,7 +34,7 @@
    - Saves Gender in the existing profile upsert
    - No separate asynchronous Gender save
 
-   DOB FIX 105049
+   DOB FIX 105060
    - Preserves a valid DOB if cloud data is empty
    - Restores DOB from account-scoped local storage
    - Prevents blank DOB overwriting cloud DOB
@@ -44,7 +44,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105049";
+  const BUILD = "105060";
   const FLAG = "MANA_EXT_CLIENT_104901";
 
   if (window[FLAG]) return;
@@ -64,6 +64,11 @@
   let loading = false;
   let saving = false;
   let loadTicket = 0;
+  let accountGeneration = 0;
+  let dobAccount = "";
+  let dobEdit = 0;
+  let dobSavedEdit = 0;
+  let applyingDOB = false;
 
   const fields = [
     ["first_name", "First name", "text"],
@@ -685,6 +690,16 @@
       shell.appendChild(node);
     }
 
+    const dob = $("me-dob");
+    if (dob) {
+      dob.max = todayISO();
+      const trackEdit = () => {
+        if (!applyingDOB) dobEdit++;
+      };
+      dob.addEventListener("input", trackEdit);
+      dob.addEventListener("change", trackEdit);
+    }
+
     /*
      Use the existing Save Profile button.
      This listener does not prevent the
@@ -772,6 +787,62 @@
     holder.replaceChildren(image);
   }
 
+  function todayISO() {
+    const today = new Date();
+    const pad = part => String(part).padStart(2, "0");
+    return `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  }
+
+  function validDOB(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(value + "T00:00:00Z");
+    return Number.isFinite(date.getTime()) &&
+      date.toISOString().slice(0, 10) === value &&
+      value.slice(0, 4) !== "0000" && value <= todayISO();
+  }
+
+  function applyDOB(input, value) {
+    if (!input || input.value === value) return;
+    input.value = value;
+    applyingDOB = true;
+    try {
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    } finally {
+      applyingDOB = false;
+    }
+  }
+
+  function selectDOBAccount(userId) {
+    if (dobAccount && dobAccount !== userId) {
+      dobEdit = dobSavedEdit = 0;
+      applyDOB($("me-dob"), "");
+    }
+    dobAccount = userId;
+  }
+
+  function cacheDOB(userId, value) {
+    try {
+      const key = "mana-dob-secure-scope-" + userId;
+      if (validDOB(value)) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+    } catch (_) {}
+  }
+
+  function loadDOB(input, cloudValue, userId, startingEdit) {
+    if (saving || dobEdit !== startingEdit || dobEdit !== dobSavedEdit) return;
+
+    let value = cloudValue;
+    if (validDOB(value)) {
+      cacheDOB(userId, value);
+    } else {
+      try {
+        value = localStorage.getItem("mana-dob-secure-scope-" + userId);
+      } catch (_) {}
+    }
+
+    applyDOB(input, validDOB(value) ? value : "");
+  }
+
   /* ============================================================
      LOAD CLIENT INFORMATION
 
@@ -779,16 +850,22 @@
      ============================================================ */
 
   async function loadExtra() {
-    if (loading) return;
+    if (loading || saving) return;
 
     if (!mount()) return;
 
     loading = true;
     const ticket = ++loadTicket;
+    const generation = accountGeneration;
+    let startingEdit = dobEdit;
 
     try {
       const { client, user } =
         await connection();
+
+      if (generation !== accountGeneration) return;
+      if (dobAccount && dobAccount !== user.id) startingEdit = 0;
+      selectDOBAccount(user.id);
 
       const email = $("me-account-email");
 
@@ -804,7 +881,7 @@
           .maybeSingle();
 
       if (error) throw error;
-      if (ticket !== loadTicket) return;
+      if (ticket !== loadTicket || generation !== accountGeneration) return;
 
       const details = data?.details || {};
 
@@ -825,62 +902,12 @@
         );
       }
 
-      /*
-       DOB FIX 105049
-
-       Never overwrite a valid DOB with an
-       empty cloud field. Restore from the
-       signed-in client's local storage when
-       appropriate.
-      */
-
       fields.forEach(([key]) => {
         const input = $("me-" + key);
-
         if (!input) return;
 
         if (key === "dob") {
-          const valid = value =>
-            /^\d{4}-\d{2}-\d{2}$/.test(
-              String(value || "")
-            );
-
-          let local = "";
-
-          const localKey =
-            "mana-dob-secure-scope-" + user.id;
-
-          try {
-            local =
-              localStorage.getItem(localKey) || "";
-          } catch (_) {}
-
-          const value =
-            valid(details.dob)
-              ? details.dob
-              : valid(local)
-                ? local
-                : valid(input.value)
-                  ? input.value
-                  : "";
-
-          if (value) {
-            input.value = value;
-
-            try {
-              localStorage.setItem(
-                localKey,
-                value
-              );
-            } catch (_) {}
-
-            input.dispatchEvent(
-              new Event("change", {
-                bubbles: true
-              })
-            );
-          }
-
+          loadDOB(input, details.dob, user.id, startingEdit);
           return;
         }
 
@@ -931,7 +958,7 @@
         throw photos.error;
       }
 
-      if (ticket !== loadTicket) return;
+      if (ticket !== loadTicket || generation !== accountGeneration) return;
 
       for (const [key, phase, angle] of photoTypes) {
         const record = (photos.data || [])
@@ -1070,6 +1097,15 @@
   async function saveExtra() {
     if (saving || !$(ROOT)) return;
 
+    const dob = $("me-dob");
+    const valueAtSave = dob?.value || "";
+    if (valueAtSave && !validDOB(valueAtSave)) {
+      status("Enter a valid date of birth on or before today.", true);
+      return;
+    }
+
+    const generation = accountGeneration;
+    const editAtSave = dobEdit;
     saving = true;
 
     status("Saving contact details and photos…");
@@ -1077,6 +1113,14 @@
     try {
       const { client, user } =
         await connection();
+
+      if (generation !== accountGeneration) return;
+      if (dobAccount && dobAccount !== user.id) {
+        selectDOBAccount(user.id);
+        status("Your signed-in account changed. Reopen Profile before saving.", true);
+        return;
+      }
+      selectDOBAccount(user.id);
 
       const existing = await client
         .from(TABLE)
@@ -1095,38 +1139,17 @@
         ...oldDetails
       };
 
-      /*
-       DOB FIX 105049
-
-       Keep valid cloud DOB when the
-       screen input is temporarily blank.
-       Preserve all other fields normally.
-      */
-
+      if (generation !== accountGeneration) return;
       fields.forEach(([key]) => {
         const input = $("me-" + key);
-
         if (!input) return;
 
-        const value = input.value.trim();
-
         if (key === "dob") {
-          const valid = date =>
-            /^\d{4}-\d{2}-\d{2}$/.test(
-              String(date || "")
-            );
-
-          if (valid(value)) {
-            details.dob = value;
-          } else if (valid(oldDetails.dob)) {
-            details.dob = oldDetails.dob;
-          } else {
-            delete details.dob;
-          }
-
+          if (valueAtSave) details.dob = valueAtSave;
           return;
         }
 
+        const value = input.value.trim();
         details[key] = value;
       });
 
@@ -1167,6 +1190,14 @@
       if (save.error) {
         throw save.error;
       }
+      if (generation !== accountGeneration) return;
+
+      cacheDOB(user.id, details.dob);
+      if (dobEdit === editAtSave) {
+        dobSavedEdit = ++dobEdit;
+        applyDOB(dob, validDOB(details.dob) ? details.dob : "");
+      }
+
 
       for (
         const [key, phase, angle]
@@ -1306,6 +1337,13 @@
     installStyles();
 
     connectProfileOpen();
+
+    window.addEventListener("mana:logout", () => {
+      accountGeneration++;
+      selectDOBAccount("");
+      dobEdit = dobSavedEdit = 0;
+      applyDOB($("me-dob"), "");
+    });
 
     /*
      If Profile is already open when this

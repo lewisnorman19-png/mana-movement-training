@@ -2,8 +2,8 @@
 /*
 =========================================
 MANA MOVEMENT TRAINING v9.19.2
-PHONE RESUME + DOB STARTUP
-BUILD 91902
+PHONE RESUME
+BUILD 91903
 
 COMPLETE REPLACEMENT:
 v9_19_phone_resume.js
@@ -15,10 +15,6 @@ PRESERVES
 - App resume protection
 - Existing screens and navigation
 
-ADDS
-- Authenticated DOB preloading
-- Account-scoped DOB storage
-- Profile DOB restoration after opening
 - No periodic app-shell redraws
 - No program navigation changes
 =========================================
@@ -27,27 +23,20 @@ ADDS
 (() => {
   "use strict";
 
-  const BUILD = "91902";
-  const FLAG = "MANA_PHONE_RESUME_91902";
+  const BUILD = "91903";
+  const FLAG = "MANA_PHONE_RESUME_91903";
 
   if (window[FLAG]) return;
   window[FLAG] = true;
 
   const INTRO_ID = "manaV81Intro";
   const ENTERED_KEY = "mana-v919-entered-mana";
-  const DOB_TABLE = "client_extended_profiles";
 
   let manualIntro = false;
   let restoring = false;
   let resumeTimer = null;
   let manualTimer = null;
   let introObserver = null;
-
-  let dobUserId = "";
-  let savedDOB = "";
-  let dobLoading = false;
-  let dobLoaded = false;
-  let profileObserver = null;
 
   const $ = id => document.getElementById(id);
 
@@ -209,10 +198,6 @@ ADDS
         clearEntered();
         manualIntro = false;
 
-        dobUserId = "";
-        savedDOB = "";
-        dobLoaded = false;
-
         if (resumeTimer !== null) {
           clearTimeout(resumeTimer);
           resumeTimer = null;
@@ -295,299 +280,6 @@ ADDS
   }
 
   /* ======================================
-     DATE OF BIRTH VALIDATION
-     ====================================== */
-
-  function validDOB(value) {
-    if (
-      !/^\d{4}-\d{2}-\d{2}$/.test(
-        String(value || "")
-      )
-    ) return false;
-
-    const date = new Date(
-      value + "T12:00:00"
-    );
-
-    return (
-      !Number.isNaN(date.getTime()) &&
-      date.toISOString().slice(0,10) ===
-        value &&
-      date <= new Date()
-    );
-  }
-
-  function dobKey() {
-    return dobUserId
-      ? "mana-dob-secure-scope-" + dobUserId
-      : "";
-  }
-
-  function rememberDOB(value) {
-    if (
-      !dobUserId ||
-      !validDOB(value)
-    ) return;
-
-    savedDOB = value;
-
-    try {
-      localStorage.setItem(
-        dobKey(),
-        value
-      );
-    } catch (error) {
-      console.warn(
-        "[Mana DOB] Local storage:",
-        error
-      );
-    }
-  }
-
-  /* ======================================
-     RESTORE THE ORIGINAL DATE FIELD
-     ====================================== */
-
-  function restoreDOB() {
-    const screen = $("manaProfileScreen");
-    const input = $("me-dob");
-
-    if (
-      !dobUserId ||
-      !screen?.classList.contains("open") ||
-      !input ||
-      !validDOB(savedDOB)
-    ) return;
-
-    if (document.activeElement === input) {
-      return;
-    }
-
-    /*
-     Do not replace a valid date already
-     displayed by the Profile loader.
-    */
-
-    if (validDOB(input.value)) {
-      return;
-    }
-
-    input.value = savedDOB;
-
-    /*
-     Inform the existing DOB/Age
-     display without creating any
-     additional controls or icons.
-    */
-
-    input.dispatchEvent(
-      new Event("input",{
-        bubbles:true
-      })
-    );
-
-    input.dispatchEvent(
-      new Event("change",{
-        bubbles:true
-      })
-    );
-  }
-
-  /* ======================================
-     PRELOAD DOB AFTER AUTHENTICATION
-     ====================================== */
-
-  async function preloadDOB() {
-    if (dobLoading) return;
-
-    if (
-      typeof window.supabaseClient !==
-      "function"
-    ) return;
-
-    dobLoading = true;
-
-    try {
-      const client =
-        await window.supabaseClient();
-
-      const auth =
-        await client.auth.getUser();
-
-      const account =
-        auth.data?.user?.id || "";
-
-      if (!account) {
-        dobUserId = "";
-        savedDOB = "";
-        dobLoaded = false;
-        return;
-      }
-
-      if (dobUserId !== account) {
-        dobUserId = account;
-        savedDOB = "";
-        dobLoaded = false;
-      }
-
-      let local = "";
-
-      try {
-        local =
-          localStorage.getItem(
-            dobKey()
-          ) || "";
-      } catch (_) {}
-
-      if (validDOB(local)) {
-        savedDOB = local;
-      }
-
-      /*
-       Load from Supabase even when
-       Profile has never been opened.
-      */
-
-      const result = await client
-        .from(DOB_TABLE)
-        .select("details")
-        .eq("user_id",account)
-        .maybeSingle();
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      /*
-       Never apply a response belonging
-       to an account that has since
-       signed out or changed.
-      */
-
-      const current =
-        await client.auth.getUser();
-
-      if (
-        current.data?.user?.id !== account ||
-        dobUserId !== account
-      ) return;
-
-      const cloudDOB =
-        result.data?.details?.dob;
-
-      if (validDOB(cloudDOB)) {
-        rememberDOB(cloudDOB);
-      }
-
-      dobLoaded = true;
-
-      restoreDOB();
-
-    } catch (error) {
-      console.warn(
-        "[Mana DOB] Startup load:",
-        error.message || error
-      );
-    } finally {
-      dobLoading = false;
-    }
-  }
-
-  /* ======================================
-     PROFILE OPENING
-     ====================================== */
-
-  function profileOpen() {
-    return !!$("manaProfileScreen")
-      ?.classList.contains("open");
-  }
-
-  function restoreAfterProfileOpens() {
-    if (!profileOpen()) return;
-
-    restoreDOB();
-
-    /*
-     These checks follow existing
-     asynchronous Profile loading.
-     They do not rerender any screen.
-    */
-
-    [150,450,950].forEach(delay => {
-      setTimeout(() => {
-        if (profileOpen()) {
-          restoreDOB();
-        }
-      },delay);
-    });
-  }
-
-  function watchProfile() {
-    const screen = $("manaProfileScreen");
-
-    if (!screen) return;
-
-    if (profileObserver) {
-      profileObserver.disconnect();
-    }
-
-    profileObserver = new MutationObserver(() => {
-      if (profileOpen()) {
-        if (!dobLoaded) {
-          void preloadDOB();
-        }
-
-        restoreAfterProfileOpens();
-      }
-    });
-
-    profileObserver.observe(screen,{
-      attributes:true,
-      attributeFilter:["class"]
-    });
-  }
-
-  function watchDOBInput() {
-    document.addEventListener(
-      "input",
-      event => {
-        if (event.target?.id === "me-dob") {
-          rememberDOB(event.target.value);
-        }
-      },
-      true
-    );
-
-    document.addEventListener(
-      "change",
-      event => {
-        if (event.target?.id === "me-dob") {
-          rememberDOB(event.target.value);
-        }
-      },
-      true
-    );
-
-    window.addEventListener(
-      "mana:extended-profile-saved",
-      () => {
-        const value = $("me-dob")?.value;
-
-        if (validDOB(value)) {
-          rememberDOB(value);
-        }
-
-        restoreDOB();
-      }
-    );
-
-    window.addEventListener(
-      "mana:profile-synced",
-      restoreDOB
-    );
-  }
-
-  /* ======================================
      STARTUP
      ====================================== */
 
@@ -602,40 +294,6 @@ ADDS
     watchLogout();
     watchIntro();
     watchPhone();
-
-    watchProfile();
-    watchDOBInput();
-
-    /*
-     Initialise DOB on app startup,
-     not only when Profile opens.
-    */
-
-    void preloadDOB();
-
-    /*
-     One bounded authentication retry
-     if the login session wasn't ready.
-    */
-
-    [400,1200,2400].forEach(delay => {
-      setTimeout(() => {
-        if (!dobLoaded) {
-          void preloadDOB();
-        }
-      },delay);
-    });
-
-    window.addEventListener(
-      "pageshow",
-      () => {
-        if (!dobLoaded) {
-          void preloadDOB();
-        }
-
-        restoreDOB();
-      }
-    );
 
     if (hasEnteredMana()) {
       scheduleResumeCheck();
