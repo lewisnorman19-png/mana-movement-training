@@ -288,7 +288,27 @@ wide-grip-seated-row`.trim().split(/\s+/));
     "Barbell Walking Lunge",
     "Barbell Step Up",
     "Band Goblet Squat",
-    "Seated Calf Raise"
+    "Seated Calf Raise",
+    "Leg Extension",
+    "Lying Hamstring Curl",
+    "Machine Chest Press",
+    "Machine Shoulder Press",
+    "Face Pull",
+    "Tempo Squat",
+    "Kettlebell Windmill",
+    "Cable Biceps Curl",
+    "Barbell Skull Crusher",
+    "Straight Arm Cable Pulldown",
+    "Trap Bar Deadlift",
+    "Dumbbell Skull Crusher",
+    "Zercher Squat",
+    "Double Kettlebell Shoulder Press",
+    "Cable Row",
+    "Sliding Leg Curl",
+    "Dumbbell Seal Row",
+    "Thoracic Rotation",
+    "Prone Row",
+    "Rear Delt Fly"
 ].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
 
   const clean = value =>
