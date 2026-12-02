@@ -38,7 +38,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "98030";
+  const BUILD = "105085";
 
   const STYLE_ID =
     "mana-v980-program-style";
@@ -1668,6 +1668,22 @@
       }
 
 
+
+      .mana-v980-exercise.mana-v980-has-static-photos {
+        display:grid !important;
+        grid-template-columns:minmax(0,1fr) clamp(82px,24%,120px);
+        grid-template-rows:auto 1fr;
+        column-gap:12px;
+        align-items:start;
+      }
+      .mana-v980-has-static-photos .mana-v980-exercise-name {grid-column:1;grid-row:1;overflow-wrap:anywhere;}
+      .mana-v980-has-static-photos .mana-v980-exercise-detail {grid-column:1;grid-row:2;}
+      .mana-v980-static-photos {grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:6px;min-width:0;}
+      .mana-v980-static-photos figure {margin:0;min-width:0;}
+      .mana-v980-static-photos figcaption {font-size:9px;font-weight:800;letter-spacing:.08em;color:#ff7927;text-align:center;margin-bottom:3px;}
+      .mana-v980-static-photos img {display:block;width:100%;height:auto;max-height:125px;object-fit:contain;border-radius:6px;background:#101010;}
+      .mana-v980-photo-variant {font-size:9px;line-height:1.2;text-align:center;color:#bbb;overflow-wrap:anywhere;}
+
       /* COMPLETE */
 
       .mana-v980-complete{
@@ -2237,6 +2253,112 @@
      WORKOUT DETAIL
      ========================================= */
 
+
+  // Static premium photographs for the shared Mana28 / ManaLyfe session.
+  // Explicit variants are labelled; non-exercise tasks are left untouched.
+  const staticPhotoNames = Object.freeze({
+    "goblet squat":"Goblet Squat", "push-up or chest press":"Push Up",
+    "dumbbell row":"One Arm Dumbbell Row", "romanian deadlift":"Romanian Deadlift",
+    "plank":"Plank", "chest press":"Machine Chest Press", "seated row":"Machine Seated Row",
+    "shoulder press":"Dumbbell Shoulder Press", "lat pulldown":"Lat Pulldown",
+    "dead bug":"Dead Bug", "thoracic rotations":"Thoracic Rotation", "thoracic rotation":"Thoracic Rotation",
+    "bird dog":"Bird Dog", "side plank":"Side Plank", "squat pattern":"Bodyweight Squat",
+    "step-up":"Step Up", "calf raise":"Standing Calf Raise", "leg press or squat":"Leg Press",
+    "incline press":"Incline Dumbbell Press", "cable or dumbbell row":"Cable Row",
+    "hip thrust":"Hip Thrust", "farmer carry":"Farmer Carry", "front-loaded squat":"Goblet Squat",
+    "dumbbell bench press":"Dumbbell Bench Press", "single-arm row":"One Arm Dumbbell Row",
+    "incline dumbbell press":"Incline Dumbbell Press", "seated shoulder press":"Seated Barbell Shoulder Press",
+    "cable row":"Cable Row", "biceps curl":"Dumbbell Curl", "triceps pushdown":"Cable Triceps Pressdown",
+    "easy bike":"Stationary Bike", "hip flexor stretch":"Hip Flexor Stretch",
+    "leg press":"Leg Press", "reverse lunge":"Reverse Lunge", "kettlebell deadlift":"Kettlebell Deadlift",
+    "goblet or front squat":"Goblet Squat", "chest-supported row":"Chest Supported Row",
+    "weighted carry":"Farmer Carry", "lateral raise":"Lateral Raise", "easy row":"Rower", "steady row":"Rower",
+    "glute bridge":"Glute Bridge", "squat or leg press":"Leg Press", "walking lunge":"Walking Lunge",
+    "split squat":"Split Squat", "flat dumbbell press":"Dumbbell Bench Press",
+    "single-arm cable row":"Single Arm Cable Row", "pallof press":"Pallof Press",
+    "treadmill":"Treadmill Walk", "bike":"Stationary Bike", "rower":"Rower",
+    "dumbbell press":"Dumbbell Bench Press", "carry":"Farmer Carry", "bodyweight squat":"Bodyweight Squat",
+    "push-up or wall push-up":"Push Up", "row":"One Arm Dumbbell Row", "hip hinge":"Hip Hinge",
+    "incline push-up":"Incline Push Up", "squat":"Bodyweight Squat", "push-up or press":"Push Up",
+    "deadlift pattern":"Conventional Deadlift", "easy walk":"Treadmill Walk",
+    "hamstring mobility":"Hamstring Stretch", "breathing reset":"Breathing Reset"
+  });
+  const staticPhotoCache = new Map();
+  function staticPhotoFrames(pkg) {
+    const key = JSON.stringify(pkg);
+    if (staticPhotoCache.has(key)) return staticPhotoCache.get(key);
+    const load = path => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = path;
+    });
+    const promise = (async () => {
+      if (pkg.format === "separate") {
+        await Promise.all([load(pkg.start), load(pkg.finish)]);
+        return [pkg.start, pkg.finish];
+      }
+      if (pkg.format !== "paired") return null;
+      const img = await load(pkg.path);
+      const width = Math.floor(img.naturalWidth / 2);
+      const height = img.naturalHeight;
+      if (!width || !height) return null;
+      return [0, img.naturalWidth - width].map(x => {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas unavailable");
+        ctx.drawImage(img, x, 0, width, height, 0, 0, width, height);
+        return canvas.toDataURL("image/png");
+      });
+    })().catch(() => null);
+    staticPhotoCache.set(key, promise);
+    promise.then(frames => { if (!frames) staticPhotoCache.delete(key); });
+    return promise;
+  }
+  function addStaticWorkoutPhotos(content) {
+    if (!content || !window.MANA_EXERCISE_ASSETS?.packageFor) return;
+    content.querySelectorAll(".mana-v980-exercise").forEach(async card => {
+      if (card.dataset.staticPhotoPending || card.querySelector(".mana-v980-static-photos")) return;
+      const title = card.querySelector(".mana-v980-exercise-name")?.textContent.trim();
+      const name = staticPhotoNames[title?.toLowerCase()];
+      if (!name) return;
+      const pkg = window.MANA_EXERCISE_ASSETS.packageFor(name);
+      if (!pkg) return;
+      card.dataset.staticPhotoPending = "1";
+      try {
+        const frames = await staticPhotoFrames(pkg);
+        if (!frames || !card.isConnected || card.querySelector(".mana-v980-static-photos")) return;
+        const photos = document.createElement("div");
+        photos.className = "mana-v980-static-photos";
+        photos.setAttribute("aria-label", name + " exercise positions");
+        if (title.toLowerCase().replace(/[^a-z0-9]/g,"") !== name.toLowerCase().replace(/[^a-z0-9]/g,"")) {
+          const variant = document.createElement("small");
+          variant.className = "mana-v980-photo-variant";
+          variant.textContent = name;
+          photos.appendChild(variant);
+        }
+        frames.forEach((src, i) => {
+          const figure = document.createElement("figure");
+          const label = document.createElement("figcaption");
+          label.textContent = i ? "FINISH" : "START";
+          const image = document.createElement("img");
+          image.src = src;
+          image.alt = name + (i ? " finish position" : " start position");
+          image.decoding = "async";
+          figure.append(label, image);
+          photos.appendChild(figure);
+        });
+        card.appendChild(photos);
+        card.classList.add("mana-v980-has-static-photos");
+      } finally {
+        delete card.dataset.staticPhotoPending;
+      }
+    });
+  }
+  window.addEventListener("mana:exercise-registry-ready", () => addStaticWorkoutPhotos(holder()));
+
   function renderSession(
     kind,
     day
@@ -2487,6 +2609,7 @@
       );
 
 
+    addStaticWorkoutPhotos(content);
     updateBackButton(kind);
 
 
