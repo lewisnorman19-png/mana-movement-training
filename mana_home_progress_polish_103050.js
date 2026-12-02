@@ -37,10 +37,8 @@
   const CSS = `
 
     :root {
-      --mana-premium-yellow: #e6bd48;
-      --mana-premium-gold: #f3d875;
-      --mana-thin-border:
-        rgba(230,189,72,.65);
+      --mana-highlight-border: var(--mana-border, #4A4E55);
+      --mana-highlight-text: var(--mana-silver, #C1C6CE);
       --mana-bar-green: #45c783;
     }
 
@@ -53,14 +51,14 @@
 
       border:
         2px solid
-        var(--mana-premium-yellow) !important;
+        var(--mana-highlight-border) !important;
 
       border-radius:
         20px !important;
 
       box-shadow:
         0 0 0 1px
-        rgba(230,189,72,.10),
+        rgba(255,255,255,.06),
         0 12px 28px
         rgba(0,0,0,.25) !important;
 
@@ -73,13 +71,13 @@
 
       border:
         2px solid
-        var(--mana-premium-yellow) !important;
+        var(--mana-highlight-border) !important;
 
       box-shadow:
         0 0 0 1px
-        rgba(230,189,72,.16),
+        rgba(255,255,255,.08),
         0 0 14px
-        rgba(230,189,72,.09) !important;
+        rgba(0,0,0,.12) !important;
 
     }
 
@@ -142,10 +140,10 @@
 
       border:
         1px solid
-        var(--mana-thin-border) !important;
+        var(--mana-highlight-border) !important;
 
       outline-color:
-        var(--mana-premium-yellow) !important;
+        var(--mana-highlight-border) !important;
 
     }
 
@@ -160,13 +158,13 @@
     .mana-v993-detail-btn.active {
 
       border-color:
-        var(--mana-premium-yellow) !important;
+        var(--mana-orange, #FF7927) !important;
 
       color:
-        var(--mana-premium-gold) !important;
+        var(--mana-orange, #FF7927) !important;
 
       background:
-        #17140b !important;
+        var(--mana-surface-raised, #1D2025) !important;
 
       box-shadow:
         none !important;
@@ -196,7 +194,7 @@
     .mana-v993-summary strong {
 
       color:
-        var(--mana-premium-gold) !important;
+        var(--mana-highlight-text) !important;
 
     }
 
@@ -207,7 +205,7 @@
     .mana-v993-detail-btn {
 
       color:
-        var(--mana-premium-gold) !important;
+        var(--mana-highlight-text) !important;
 
     }
 
@@ -289,7 +287,7 @@
     .mana-v939-insight {
 
       border-color:
-        var(--mana-thin-border) !important;
+        var(--mana-highlight-border) !important;
 
       border-width:
         1px !important;
@@ -303,7 +301,7 @@
     .mp-history-chart {
 
       border-color:
-        var(--mana-thin-border) !important;
+        var(--mana-highlight-border) !important;
 
     }
 

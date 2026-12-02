@@ -30,8 +30,8 @@
 
   const CSS = `
     :root {
-      --mp-gold: rgba(212,175,55,.64);
-      --mp-text: #f3d875;
+      --mp-border: var(--mana-border, #4A4E55);
+      --mp-text: var(--mana-silver, #C1C6CE);
       --mp-green: #45c783;
       --mp-white: #f5f5f5;
       --mp-grey: #a6a6a6;
@@ -43,7 +43,7 @@
 
     #manaV80Home .mana-v8013-program,
     #manaV80Home [data-program] {
-      border-color: var(--mp-gold) !important;
+      border-color: var(--mp-border) !important;
       border-width: 1px !important;
     }
 
@@ -62,9 +62,9 @@
     }
 
     #manaV80Home [data-program].current {
-      border: 1px solid var(--mp-gold) !important;
+      border: 1px solid var(--mp-border) !important;
       box-shadow:
-        0 0 0 1px rgba(212,175,55,.08),
+        0 0 0 1px rgba(255,255,255,.06),
         0 10px 25px rgba(0,0,0,.2) !important;
     }
 
@@ -78,7 +78,7 @@
       height: 25px;
       display: grid;
       place-items: center;
-      border: 1px solid var(--mp-gold);
+      border: 1px solid var(--mp-border);
       border-radius: 50%;
       background: #173d28;
       color: #fff;
@@ -93,7 +93,7 @@
 
     #manaV98Membership .mana-v981-plan,
     #manaV98Membership .mana-v981-button {
-      border-color: var(--mp-gold) !important;
+      border-color: var(--mp-border) !important;
       border-width: 1px !important;
     }
 
@@ -114,7 +114,7 @@
     #manaV64Exercises .mana-v64-card,
     #manaV64Exercises .mana-v970-action,
     #manaV64Exercises .mana-v970-disclosure {
-      border-color: var(--mp-gold) !important;
+      border-color: var(--mp-border) !important;
       border-width: 1px !important;
     }
 
@@ -130,7 +130,7 @@
        ======================================== */
 
     .m1022-target {
-      border: 1px solid var(--mp-gold) !important;
+      border: 1px solid var(--mp-border) !important;
       min-width: 0;
     }
 
@@ -154,7 +154,7 @@
     }
 
     .m1022-control-row button {
-      border-color: var(--mp-gold) !important;
+      border-color: var(--mp-border) !important;
     }
 
     /* ========================================
@@ -188,7 +188,7 @@
     #manaV83Content .mana-v939-card,
     #manaV83Content .mana-v939-stat,
     #manaV83Content .mana-v939-insight {
-      border: 1px solid var(--mp-gold) !important;
+      border: 1px solid var(--mp-border) !important;
     }
 
     /* ========================================
@@ -235,12 +235,12 @@
       ) !important;
     }
 
-    /* Green on active progress indicator */
+    /* Active progress controls */
 
     #manaV993StrengthProgress .mana-v993-period.active,
     #manaV993StrengthProgress .mana-v993-detail-btn.active {
-      border-color: var(--mp-gold) !important;
-      color: var(--mp-text) !important;
+      border-color: var(--mana-orange, #FF7927) !important;
+      color: var(--mana-orange, #FF7927) !important;
     }
 
     /* ========================================
@@ -248,7 +248,7 @@
        ======================================== */
 
     .mp-water-metric {
-      border: 1px solid var(--mp-gold);
+      border: 1px solid var(--mp-border);
       border-radius: 15px;
       background: #0b0b0b;
       padding: 12px;
@@ -297,7 +297,7 @@
     .mp-history-chart {
       margin-top: 18px;
       padding: 15px;
-      border: 1px solid var(--mp-gold);
+      border: 1px solid var(--mp-border);
       border-radius: 17px;
       background: #0c0c0c;
     }
@@ -771,7 +771,7 @@
     data.forEach((point,i)=>{
       const circle=svgElement("circle",{
         cx:x(i),cy:y(point.value),r:3.5,
-        fill:"#f3d875",
+        fill:"var(--mana-silver, #C1C6CE)",
         stroke:"#45c783",
         "stroke-width":1.5
       });

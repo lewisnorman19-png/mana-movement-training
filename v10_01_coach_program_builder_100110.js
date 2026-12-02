@@ -370,7 +370,7 @@
 
         border:
           1px solid
-          #b69732;
+          var(--mana-border, #4A4E55);
 
         background:
           linear-gradient(
@@ -592,7 +592,7 @@
       .m1001-chip.active{
 
         border-color:
-          #806b28;
+          var(--mana-orange, #FF7927);
 
         background:
           #181406;
@@ -680,7 +680,7 @@
 
         border:
           1px solid
-          #5a4b1f;
+          var(--mana-border, #4A4E55);
 
         background:
           #151207;

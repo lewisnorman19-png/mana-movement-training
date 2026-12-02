@@ -51,7 +51,7 @@
     .mana-v980-day:not(.done) {
 
       border: 1px solid
-        rgba(230,189,72,.85) !important;
+        var(--mana-border, #4A4E55) !important;
 
       background: linear-gradient(
         145deg,
@@ -71,11 +71,11 @@
     .mana-v980-number {
 
       border: 1px solid
-        #e6bd48 !important;
+        var(--mana-border, #4A4E55) !important;
 
-      background: #141208 !important;
+      background: var(--mana-surface, #15171B) !important;
 
-      color: #f3d875 !important;
+      color: var(--mana-silver, #C1C6CE) !important;
 
       box-shadow: none !important;
 
@@ -90,7 +90,7 @@
       background: linear-gradient(
         180deg,
         transparent,
-        #e6bd48,
+        var(--mana-border, #4A4E55),
         transparent
       ) !important;
 
@@ -166,7 +166,7 @@
     .mana-v980-day
     .mana-v980-category {
 
-      color: #f3d875 !important;
+      color: var(--mana-silver, #C1C6CE) !important;
 
     }
 

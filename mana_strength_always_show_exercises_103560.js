@@ -83,10 +83,10 @@
         flex: 0 0 29px !important;
         width: 29px !important;
         height: 29px !important;
-        border: 1.5px solid #F3D875 !important;
+        border: 1.5px solid var(--mana-border, #4A4E55) !important;
         border-radius: 10px !important;
-        color: #F3D875 !important;
-        background: rgba(243,216,117,.06) !important;
+        color: var(--mana-silver, #C1C6CE) !important;
+        background: rgba(255,255,255,.06) !important;
         font-weight: 900 !important;
       }
 
@@ -103,7 +103,7 @@
 
       #manaV83Content
       .mana-v85-day {
-        border: 2px solid #F3D875 !important;
+        border: 2px solid var(--mana-border, #4A4E55) !important;
         border-radius: 20px !important;
       }
 
