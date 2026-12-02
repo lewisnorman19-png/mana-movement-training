@@ -114,46 +114,17 @@
 
       @media (min-width: 900px) {
 
-        #${SHELL}.open:has(
-          #${CONTENT} .msc-root
-        ) {
-          width: 100% !important;
-          max-width: 900px !important;
-          min-width: 0 !important;
-
-          margin-left: auto !important;
-          margin-right: auto !important;
-
-          padding-left: 16px !important;
-          padding-right: 16px !important;
-
-          box-sizing: border-box !important;
+        #${SHELL}.open:has(#${CONTENT} .msc-root) .mana-v83-shell {
+          width: min(900px, 100%) !important;
+          max-width: none !important;
         }
 
-        #${SHELL}.open:has(
-          #${CONTENT} .msc-root
-        ) .mana-v83-head {
-          width: 100% !important;
-          max-width: 868px !important;
-          min-width: 0 !important;
-
-          margin-left: auto !important;
-          margin-right: auto !important;
-
-          box-sizing: border-box !important;
-        }
-
-        #${SHELL}.open
-        #${CONTENT}:has(.msc-root) {
+        #${SHELL}.open #${CONTENT}:has(.msc-root) {
           display: block !important;
-
           width: 100% !important;
-          max-width: 868px !important;
           min-width: 0 !important;
-
           margin: 0 auto !important;
-          padding: 18px 8px 130px !important;
-
+          padding: 18px 0 130px !important;
           box-sizing: border-box !important;
         }
 
