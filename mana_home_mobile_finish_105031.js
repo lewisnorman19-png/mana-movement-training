@@ -1,7 +1,7 @@
 
 /* ============================================================
    MANA MOVEMENT — MOBILE HOME FINISH
-   BUILD 105058
+   BUILD 105068
 
    COMPLETE FILE REPLACEMENT:
    mana_home_mobile_finish_105031.js
@@ -26,7 +26,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105058";
+  const BUILD = "105068";
   const ID = "mana-home-css-" + BUILD;
 
   if (document.getElementById(ID)) return;
@@ -501,32 +501,13 @@
         display: none !important;
       }
 
-      /* LYFE MEMBERSHIP NOTE */
-
+      /* The ManaLyfe panel owns its membership footer. */
       html body #manaV80Home
-      #manaV80Life::before {
-        content:
-          "Included with paid membership"
-          !important;
-
-        display: block !important;
-        position: absolute !important;
-
-        left: 18px !important;
-        bottom: 15px !important;
-        top: auto !important;
-
-        max-width: 45% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-
-        color: #D1D5DB !important;
-        font-size: 12px !important;
-        font-weight: 750 !important;
-        line-height: 1.25 !important;
-
-        z-index: 6 !important;
-        pointer-events: none !important;
+      button#manaV80Life::before,
+      html body #manaV80Home
+      button#manaV80Life::after {
+        content: none !important;
+        display: none !important;
       }
 
       html body #manaV80Home
