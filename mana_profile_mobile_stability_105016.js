@@ -21,7 +21,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105051";
+  const BUILD = "105100";
   const FLAG = "MANA_PROFILE_MOBILE_105032";
   const STYLE = "manaProfileMobileStyle105032";
   const SCREEN = "manaProfileScreen";
@@ -698,15 +698,28 @@
     updateDOB();
   }
 
+  // Build 105100: keep only the latest batch of DOB layout retries.
+  let dobRefreshTimers = [];
+
+  function scheduleDOBRefresh(delays) {
+    dobRefreshTimers.forEach(clearTimeout);
+    dobRefreshTimers = [];
+    delays.forEach(delay => {
+      const id = setTimeout(() => {
+        dobRefreshTimers = dobRefreshTimers.filter(timer => timer !== id);
+        refreshDOB();
+      }, delay);
+      dobRefreshTimers.push(id);
+    });
+  }
+
   function init() {
     installStyles();
     connect();
 
     refreshDOB();
 
-    [150,500,1100].forEach(delay => {
-      setTimeout(refreshDOB,delay);
-    });
+    scheduleDOBRefresh([150,500,1100]);
 
     document.addEventListener(
       "click",
@@ -716,8 +729,7 @@
             '[data-open-profile],#manaProfileButton'
           )
         ) {
-          setTimeout(refreshDOB,150);
-          setTimeout(refreshDOB,600);
+          scheduleDOBRefresh([150,600]);
         }
       }
     );
