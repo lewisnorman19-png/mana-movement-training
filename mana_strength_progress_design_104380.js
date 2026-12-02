@@ -384,7 +384,11 @@
       }
 
       html body #${SHELL} #${ROOT}
-        #manaV993Detail svg text {
+        #manaV993Detail svg text,
+      html body #${SHELL} #${ROOT}
+        #manaV993Detail svg text tspan {
+        color:var(--mana-silver, #C1C6CE)!important;
+        -webkit-text-fill-color:var(--mana-silver, #C1C6CE)!important;
         fill:var(--mana-silver, #C1C6CE)!important;
       }
 
