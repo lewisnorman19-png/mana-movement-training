@@ -877,9 +877,9 @@
       buttons.set(key,button);
     }
     back.addEventListener("click", () => show("menu",true));
-    const continuation = () => Boolean(
-      $("manaV987LoginNote") || /continue/i.test($("manaProfileSave")?.textContent || "")
-    );
+    // Repeat-login review must use the same section menu as ordinary Profile.
+    // Keep the existing Save & Continue action; do not use its label to expose the legacy form.
+    const continuation = () => false;
     menuView = {
       reset: () => show(continuation() ? "all" : "menu"),
       clear: () => info.replaceChildren()
@@ -936,6 +936,7 @@
 
     const photos = $("me-file-baseline-front")
       ?.closest(".me-card");
+    const avatar = $("me-preview-avatar")?.closest(".me-avatar-row");
 
     const originalGrid =
       $("manaProfileGender")
@@ -962,6 +963,7 @@
       !training ||
       !nutrition ||
       !photos ||
+      !avatar ||
       !originalGrid ||
       !required.every(id => field(id))
     ) {
@@ -989,9 +991,6 @@
     move(contact,personal);
 
     /* Profile Photo */
-
-    const avatar = $("me-preview-avatar")
-      ?.closest(".me-avatar-row");
 
     if (avatar && title) {
       move(avatar,personal);
