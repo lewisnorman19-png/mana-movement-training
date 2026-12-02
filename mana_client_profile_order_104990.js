@@ -633,6 +633,106 @@
      ONE PERMANENT ARRANGEMENT
      ===================================================== */
 
+
+  /* Profile menu refinement: presentation only. Existing fields stay mounted. */
+  let menuView = null;
+  function installProfileMenu(shell, personal, training, nutrition, photos, avatar) {
+    if (menuView || !avatar || !shell.contains(photos)) return;
+    const style = document.createElement("style");
+    style.textContent = `
+      #manaProfileScreen [data-mana-menu-hidden="true"] {display:none !important;}
+      #manaProfileScreen #manaProfileMenu105075 {display:grid;gap:10px;margin:16px 0;}
+      #manaProfileScreen #manaProfileMenu105075 button,
+      #manaProfileScreen #manaProfileMenuBack105075 {font:inherit;color:#fff;background:#15171b;border:1px solid #41454b;border-radius:14px;min-height:54px;text-align:left;cursor:pointer;}
+      #manaProfileScreen #manaProfileMenu105075 button {display:flex;align-items:center;gap:12px;width:100%;padding:15px;}
+      #manaProfileScreen #manaProfileMenu105075 button:focus-visible,
+      #manaProfileScreen #manaProfileMenuBack105075:focus-visible {outline:2px solid #ff7927;outline-offset:2px;}
+      #manaProfileScreen #manaProfileMenu105075 .mana-menu-icon {color:#ff7927;flex:0 0 28px;font-size:21px;text-align:center;}
+      #manaProfileScreen #manaProfileMenu105075 .mana-menu-label {flex:1;min-width:0;}
+      #manaProfileScreen #manaProfileMenu105075 strong {display:block;font-size:16px;color:#fff;}
+      #manaProfileScreen #manaProfileMenu105075 small {display:block;margin-top:4px;font-size:12px;color:#b9bec5;line-height:1.4;}
+      #manaProfileScreen #manaProfileMenu105075 .mana-menu-arrow {color:#ff7927;font-size:24px;}
+      #manaProfileScreen #manaProfileMenuBack105075 {padding:10px 15px;margin:6px 0;color:#ff7927;min-height:44px;}
+      #manaProfileScreen #manaProfileMenu105075 .mana-menu-intro {color:#b9bec5;font-size:13px;margin:0 0 4px;}
+      #manaProfileScreen #manaProfileMenuStatus105075 {font-size:13px;text-align:center;color:#ddd;overflow-wrap:anywhere;}
+    `;
+    document.head.appendChild(style);
+    const menu = document.createElement("nav");
+    menu.id = "manaProfileMenu105075";
+    menu.setAttribute("aria-label","Profile sections");
+    const intro = document.createElement("p");
+    intro.className = "mana-menu-intro";
+    intro.textContent = "Manage your personal information, goals and photos.";
+    menu.appendChild(intro);
+    const back = document.createElement("button");
+    back.id = "manaProfileMenuBack105075";
+    back.type = "button";
+    back.textContent = "‹  Back to profile menu";
+    personal.before(menu,back);
+    const sections = [
+      ["photo","◉","Profile Photo","Update your profile photograph"],
+      ["personal","◇","Personal Details","Contact details, measurements and emergency contacts"],
+      ["fitness","◎","Fitness Goals","Training goals, experience and preferences"],
+      ["nutrition","◈","Nutrition Goals","Fuel targets and dietary preferences"],
+      ["photos","▧","Progression Photos","Starting and progress check-in photographs"]
+    ];
+    const title = personal.querySelector("h3");
+    const originalTitle = title?.textContent || "Personal Details";
+    const buttons = new Map();
+    const hidden = (node, value) => {
+      if (!node) return;
+      if (value) node.dataset.manaMenuHidden = "true";
+      else delete node.dataset.manaMenuHidden;
+    };
+    const originalStatus = $("manaExtendedStatus104901");
+    const statusMirror = document.createElement("p");
+    statusMirror.id = "manaProfileMenuStatus105075";
+    statusMirror.setAttribute("role","status");
+    statusMirror.setAttribute("aria-live","polite");
+    $("manaProfileSave")?.after(statusMirror);
+    const syncStatus = () => {
+      statusMirror.textContent = originalStatus?.textContent || "";
+      hidden(statusMirror, !statusMirror.textContent || !originalStatus?.closest('[data-mana-menu-hidden="true"]'));
+    };
+    if (originalStatus) new MutationObserver(syncStatus).observe(originalStatus,{childList:true,characterData:true,subtree:true});
+    let current = "menu";
+    function show(view, focus = false) {
+      const previous = current;
+      current = view;
+      const all = view === "all";
+      hidden(menu, view !== "menu");
+      hidden(back, view === "menu" || all);
+      hidden(personal, !all && view !== "personal" && view !== "photo");
+      hidden(training, !all && view !== "fitness");
+      hidden(nutrition, !all && view !== "nutrition");
+      hidden(photos, !all && view !== "photos");
+      for (const child of personal.children) {
+        if (child === title) continue;
+        hidden(child, !all && ((view === "photo" && child !== avatar) || (view === "personal" && child === avatar)));
+      }
+      if (title) title.textContent = view === "photo" ? "Profile Photo" : originalTitle;
+      syncStatus();
+      if (focus) {
+        $(SCREEN).scrollTop = 0;
+        (view === "menu" ? buttons.get(previous) || buttons.values().next().value : back).focus({preventScroll:true});
+      }
+    }
+    for (const [key, glyph, label, description] of sections) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.innerHTML = '<span class="mana-menu-icon" aria-hidden="true"></span><span class="mana-menu-label"><strong></strong><small></small></span><span class="mana-menu-arrow" aria-hidden="true">›</span>';
+      button.querySelector(".mana-menu-icon").textContent = glyph;
+      button.querySelector("strong").textContent = label;
+      button.querySelector("small").textContent = description;
+      button.addEventListener("click", () => show(key,true));
+      menu.appendChild(button);
+      buttons.set(key,button);
+    }
+    back.addEventListener("click", () => show("menu",true));
+    menuView = { reset: () => show($("manaV987LoginNote") || /continue/i.test($("manaProfileSave")?.textContent || "") ? "all" : "menu") };
+    menuView.reset();
+  }
+
   function arrange() {
     if (complete || !profileOpen() || editing()) {
       return false;
@@ -976,6 +1076,7 @@
     screen.dataset.manaProfileOrder = BUILD;
 
     complete = true;
+    installProfileMenu(shell, personal, training, nutrition, photos, avatar);
     stopJobs();
 
     console.log(
@@ -1019,6 +1120,7 @@
 
     if (open && !wasOpen) {
       wasOpen = true;
+      menuView?.reset();
       schedule();
     } else if (!open && wasOpen) {
       wasOpen = false;
