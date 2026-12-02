@@ -23,7 +23,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "100239";
+  const BUILD = "100240";
 
   if (window.MANA_EXERCISE_ASSETS?.build === BUILD) {
     return;
@@ -173,7 +173,7 @@ wide-grip-seated-row`.trim().split(/\s+/));
 
   // Premium-only runtime packages keyed by immutable exercise ID.
   // Legacy index remains for offline inventory only; never use it for playback.
-  const PREMIUM_PACKAGES = Object.freeze({});
+  const PREMIUM_PACKAGES = Object.freeze(Object.fromEntries(["Dumbbell Bench Press","Incline Dumbbell Press","Dumbbell Shoulder Press","Lateral Raise","One Arm Dumbbell Row","Dumbbell Curl","Dumbbell Romanian Deadlift","Goblet Squat"].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
 
   const clean = value =>
     String(value ?? "")
@@ -255,6 +255,8 @@ wide-grip-seated-row`.trim().split(/\s+/));
 
   function packageFor(value) {
     const record = reg()?.resolve?.(value) || null;
+    const paired = record && PREMIUM_PACKAGES[record.name];
+    if (paired) return { format: "paired", path: paired, status: "test" };
     const premium = record ? PREMIUM_PACKAGES[String(record.id)] : null;
     if (premium?.start && premium?.finish) {
       return { format: "separate", start: premium.start, finish: premium.finish, status: "reviewed" };
@@ -365,7 +367,7 @@ wide-grip-seated-row`.trim().split(/\s+/));
         attachedAPI.openDemo === openDemo
       ),
       missingMuscleIllustrations: [],
-      reviewedPremiumPackages: Object.keys(PREMIUM_PACKAGES).length,
+      testPremiumPackages: Object.keys(PREMIUM_PACKAGES).length,
       unmatchedNames:
         inv.missing.map(
           x => x.canonicalName
