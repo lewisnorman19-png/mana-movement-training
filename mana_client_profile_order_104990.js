@@ -634,6 +634,40 @@
      ===================================================== */
 
 
+  /* Consent interaction preview only; no actual agreement, persistence or network request. */
+  function mountConsentPreview(container) {
+    const form = document.createElement("form");
+    form.className = "mana-health-preview";
+    form.autocomplete = "off";
+    form.innerHTML = `
+      <h4>Consent controls — development preview</h4>
+      <p>These are test controls, not final legal agreements. Do not provide actual consent here.</p>
+      <fieldset><legend>Health information</legend>
+        <label><input type="checkbox" name="collection" required> Test acknowledgement: collection of necessary health information under a reviewed privacy notice.</label>
+        <label><input type="checkbox" name="sharing"> Test optional permission: share relevant health information with a specifically authorised coach.</label>
+        <p>Coach sharing is optional and separate from other profile or photograph permissions. The final implementation must allow withdrawal.</p>
+      </fieldset>
+      <fieldset><legend>Exercise participation</legend>
+        <label><input type="checkbox" name="safety" required> Test acknowledgement: exercise safety guidance read.</label>
+        <label><input type="checkbox" name="participation" required> Test acknowledgement: participation and remote coaching risks reviewed.</label>
+      </fieldset>
+      <label><input type="checkbox" name="fictional" required> I understand that this is a development test and no consent is recorded.</label>
+      <button type="submit">Preview acknowledgement status</button>
+      <button type="reset">Reset preview / withdraw test selections</button>
+      <p role="status" aria-live="polite"></p>
+    `;
+    const output = form.querySelector('[role="status"]');
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      output.textContent = "Test acknowledgements complete. Optional coach sharing: " + (data.has("sharing") ? "selected" : "not selected") + ". Nothing has been recorded.";
+    });
+    form.addEventListener("change", () => { output.textContent = ""; });
+    form.addEventListener("reset", () => { output.textContent = ""; });
+    container.appendChild(form);
+  }
+
   /* Non-persistent prototype: use fictional answers only. Official APSS remains separate. */
   function mountHealthPreview(container) {
     const form = document.createElement("form");
@@ -794,6 +828,7 @@
         info.querySelector("h3").textContent = content[view].title;
         info.querySelector(".mana-health-copy").innerHTML = content[view].html;
         if (view === "health") mountHealthPreview(info.querySelector(".mana-health-copy"));
+        if (view === "consent") mountConsentPreview(info.querySelector(".mana-health-copy"));
       }
       hidden($("manaProfileSave"), !!content[view]);
       for (const child of personal.children) {
