@@ -1,29 +1,14 @@
-
-/* ============================================================
-   MANA MOVEMENT — PREMIUM PROGRAM SELECTION 103982
-
-   COMPLETE REPLACEMENT:
-   mana_program_selection_103980.js
-
-   Restores approved wide desktop and mobile design.
-   Adds ManaLyfe included messaging to paid pathways.
-   Preserves original buttons, IDs, navigation and prices.
-   Does not change Coach Hub, training or billing.
-   ============================================================ */
-
+/* Home program card markup and responsive styles. */
 (() => {
   "use strict";
 
-  if (window.MANA_SELECTION_103982) return;
-  window.MANA_SELECTION_103982 = true;
-
   const HOME_ID = "manaV80Home";
-  const STYLE_ID = "manaSelectionStyle103982";
-  const $ = id => document.getElementById(id);
+  const STYLE_ID = "manaHomeProgramCardsStyle";
 
   const plans = [
     {
       id: "manaV80Mana28",
+      program: "mana28",
       name: "MANA 28",
       heading: "28-Day Kickstart",
       summary:
@@ -36,6 +21,7 @@
     },
     {
       id: "manaV80Strength",
+      program: "strength",
       name: "MANA STRENGTH",
       heading: "Your Personalised Training",
       summary:
@@ -48,6 +34,7 @@
     },
     {
       id: "manaV80Life",
+      program: "life",
       name: "MANA LYFE",
       heading: "Reset. Rebuild. Move Forward.",
       summary:
@@ -60,17 +47,79 @@
     }
   ];
 
-  let observedHome = null;
-  let observer = null;
-  let queued = false;
+  function escapeHTML(input) {
+    return String(input ?? "").replace(
+      /[&<>"']/g,
+      char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]
+    );
+  }
+
+  function render() {
+    return plans.map(plan => {
+      const label = [
+        plan.name,
+        plan.heading,
+        plan.price,
+        plan.included ? "ManaLyfe included with paid membership" : "",
+        "Open program"
+      ].filter(Boolean).join(". ");
+
+      return `
+        <button type="button" class="mana-v8013-program" id="${plan.id}"
+                data-program="${plan.program}" aria-label="${escapeHTML(label)}"
+                style="
+                  --mana-program-accent: ${plan.accent};
+                  --mana-program-border: ${plan.border};
+                  background: #08090B !important;
+                  background-image: none !important;
+                  border: 2px solid ${plan.border} !important;
+                  outline: none !important;
+                  box-shadow: none !important;
+                ">
+          <div class="mana-selection-panel">
+            <div class="mana-selection-label">
+              ${escapeHTML(plan.name)}
+            </div>
+
+            <div class="mana-selection-title">
+              ${escapeHTML(plan.heading)}
+            </div>
+
+            <div class="mana-selection-description">
+              ${escapeHTML(plan.summary)}
+              ${plan.included ? `
+                <span class="mana-selection-included">
+                  ✓ ManaLyfe included with paid membership
+                </span>
+              ` : ""}
+            </div>
+
+            <div class="mana-selection-bottom">
+              <span class="mana-selection-price">
+                ${escapeHTML(plan.price)}
+              </span>
+
+              <span class="mana-selection-cta">
+                ${escapeHTML(plan.action)}
+              </span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join("");
+  }
 
   function installStyles() {
-    if ($(STYLE_ID)) return;
-
-    const sheet = document.createElement("style");
-    sheet.id = STYLE_ID;
-
-    sheet.textContent = `
+    if (document.getElementById(STYLE_ID)) return;
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = `
       /* Original desktop width restored */
 
       body .wrap:has(> #${HOME_ID}) {
@@ -456,268 +505,327 @@
           white-space:normal!important;
         }
       }
-    `;
 
-    document.head.appendChild(sheet);
-  }
 
-  function escapeHTML(input) {
-    return String(input ?? "").replace(
-      /[&<>"']/g,
-      char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]
-    );
-  }
-
-  function makePanel(plan) {
-    const panel = document.createElement("div");
-    panel.className = "mana-selection-panel";
-
-    panel.innerHTML = `
-      <div class="mana-selection-label">
-        ${escapeHTML(plan.name)}
-      </div>
-
-      <div class="mana-selection-title">
-        ${escapeHTML(plan.heading)}
-      </div>
-
-      <div class="mana-selection-description">
-        ${escapeHTML(plan.summary)}
-        ${plan.included ? `
-          <span class="mana-selection-included">
-            ✓ ManaLyfe included with paid membership
-          </span>
-        ` : ""}
-      </div>
-
-      <div class="mana-selection-bottom">
-        <span class="mana-selection-price">
-          ${escapeHTML(plan.price)}
-        </span>
-
-        <span class="mana-selection-cta">
-          ${escapeHTML(plan.action)}
-        </span>
-      </div>
-    `;
-
-    return panel;
-  }
-
-  function apply() {
-    const home = $(HOME_ID);
-    if (!home) return;
-
-    const heading = home.querySelector(
-      ".mana-v8013-brand-title"
-    );
-
-    if (
-      heading &&
-      !heading.querySelector(".mana-brand-orange")
-    ) {
-      heading.innerHTML =
-        'MANA <span class="mana-brand-orange">' +
-        'MOVEMENT</span>';
+    /* Remove the legacy gold stripe from the Strength banner. */
+    html body #manaV80Home
+    button#manaV80Strength::before {
+      content: none !important;
+      display: none !important;
     }
 
-    /* Reuse original program button elements */
-
-    const cards = plans.map(
-      plan => $(plan.id)
-    );
-
-    if (cards.some(card => !card)) return;
-
-    const parent = cards[0].parentElement;
-
-    if (
-      !parent ||
-      cards.some(
-        card => card.parentElement !== parent
-      )
-    ) {
-      return;
+    /* The mobile footer divider reuses the old selected badge. */
+    html body #manaV80Home
+    button#manaV80Strength::after {
+      border: 0 !important;
+      border-radius: 0 !important;
     }
 
-    /* Original order: Mana28, Strength, Lyfe */
+    @media (max-width:600px) {
 
-    const existing = [
-      ...parent.children
-    ].filter(element =>
-      plans.some(plan => plan.id === element.id)
-    );
+      /* HOME WIDTH */
 
-    if (
-      existing.length === 3 &&
-      existing.some(
-        (card, index) => card !== cards[index]
-      )
-    ) {
-      const anchor =
-        existing[existing.length - 1]
-          .nextSibling;
-
-      cards.forEach(card =>
-        parent.insertBefore(card, anchor)
-      );
-    }
-
-    cards.forEach((card, index) => {
-      const plan = plans[index];
-
-      const panels = card.querySelectorAll(
-        ":scope > .mana-selection-panel"
-      );
-
-      if (
-        panels.length !== 1 ||
-        card.dataset.manaSelectionBuild !==
-          "103982"
-      ) {
-        /* Only replace the button's interior.
-           Keep its ID and navigation handler. */
-
-        card.replaceChildren(
-          makePanel(plan)
-        );
-
-        card.dataset.manaSelectionBuild =
-          "103982";
+      html body #manaV80Home {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        min-width: 0 !important;
+        margin-left:
+          calc(50% - 50vw + 12px) !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
       }
 
-      card.style.setProperty(
-        "--mana-program-accent",
-        plan.accent
-      );
+      html body #manaV80Home
+      .mana-v8013-select {
+        margin-bottom: 18px !important;
+      }
 
-      card.style.setProperty(
-        "--mana-program-border",
-        plan.border
-      );
+      /* THREE ORIGINAL PROGRAM BANNERS */
 
-      card.style.setProperty(
-        "background",
-        "#08090B",
-        "important"
-      );
+      html body #manaV80Home
+      button#manaV80Mana28,
+      html body #manaV80Home
+      button#manaV80Strength,
+      html body #manaV80Home
+      button#manaV80Life {
+        position: relative !important;
+        display: block !important;
+        isolation: isolate !important;
 
-      card.style.setProperty(
-        "background-image",
-        "none",
-        "important"
-      );
+        width: 100% !important;
+        max-width: 100% !important;
 
-      card.style.setProperty(
-        "border",
-        "2px solid " + plan.border,
-        "important"
-      );
+        height: 270px !important;
+        min-height: 270px !important;
+        max-height: 270px !important;
 
-      card.style.setProperty(
-        "outline",
-        "none",
-        "important"
-      );
+        margin: 0 0 16px !important;
+        padding: 20px 18px 16px !important;
 
-      card.style.setProperty(
-        "box-shadow",
-        "none",
-        "important"
-      );
+        border: 1px solid #FF7927 !important;
+        border-radius: 19px !important;
 
-      card.setAttribute(
-        "aria-label",
-        [
-          plan.name,
-          plan.heading,
-          plan.price,
-          plan.included
-            ? "ManaLyfe included with paid membership"
-            : "",
-          "Open program"
-        ].filter(Boolean).join(". ")
-      );
-    });
-  }
+        background:
+          linear-gradient(
+            135deg,
+            #191B20,
+            #101215 72%,
+            #1B130E
+          ) !important;
 
-  function schedule() {
-    if (queued) return;
+        color: #FFFFFF !important;
+        text-align: left !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
 
-    queued = true;
+        box-shadow:
+          0 8px 22px rgba(0,0,0,.20)
+          !important;
+      }
 
-    requestAnimationFrame(() => {
-      queued = false;
-      apply();
-    });
-  }
+      html body #manaV80Home
+      button.mana-v8013-program:focus-visible {
+        outline: 2px solid #FFFFFF !important;
+        outline-offset: 2px !important;
+      }
 
-  function connect() {
-    const home = $(HOME_ID);
-    if (!home) return;
+      /* EXISTING ICON POSITIONS */
 
-    if (home !== observedHome) {
-      observer?.disconnect();
-      observedHome = home;
+      html body #manaV80Home
+      button.mana-v8013-program
+      > .m1025-home-icon,
+      html body #manaV80Home
+      button.mana-v8013-program
+      > .mana-v1024-home-art {
+        display: flex !important;
+        position: absolute !important;
 
-      observer = new MutationObserver(schedule);
+        top: 18px !important;
+        right: 16px !important;
+        bottom: auto !important;
+        left: auto !important;
 
-      observer.observe(home, {
-        childList: true,
-        subtree: false
-      });
+        width: 62px !important;
+        height: 62px !important;
+        padding: 7px !important;
+        margin: 0 !important;
+
+        align-items: center !important;
+        justify-content: center !important;
+
+        transform: none !important;
+
+        border: 1px solid currentColor !important;
+        border-radius: 16px !important;
+        background: #231B16 !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: none !important;
+
+        box-sizing: border-box !important;
+        z-index: 7 !important;
+      }
+
+      html body #manaV80Home
+      button.mana-v8013-program
+      > .m1025-home-icon svg,
+      html body #manaV80Home
+      button.mana-v8013-program
+      > .mana-v1024-home-art svg {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      /* MANA28 ICON — ORANGE */
+
+      html body #manaV80Home
+      #manaV80Mana28 > .m1025-home-icon,
+      html body #manaV80Home
+      #manaV80Mana28 > .mana-v1024-home-art {
+        color: #FF7927 !important;
+        border-color: #FF7927 !important;
+      }
+
+      html body #manaV80Home
+      #manaV80Mana28 > .m1025-home-icon svg,
+      html body #manaV80Home
+      #manaV80Mana28 > .mana-v1024-home-art svg {
+        filter:
+          brightness(0)
+          saturate(100%)
+          invert(55%)
+          sepia(87%)
+          saturate(1957%)
+          hue-rotate(342deg)
+          brightness(103%)
+          contrast(103%)
+          !important;
+      }
+
+      /* MANA STRENGTH ICON — SILVER */
+
+      html body #manaV80Home
+      #manaV80Strength > .m1025-home-icon,
+      html body #manaV80Home
+      #manaV80Strength > .mana-v1024-home-art {
+        color: #C0C6CF !important;
+        border-color: #C0C6CF !important;
+      }
+
+      html body #manaV80Home
+      #manaV80Strength > .m1025-home-icon svg,
+      html body #manaV80Home
+      #manaV80Strength > .mana-v1024-home-art svg {
+        filter:
+          brightness(0)
+          saturate(100%)
+          invert(86%)
+          sepia(8%)
+          saturate(240%)
+          hue-rotate(177deg)
+          brightness(92%)
+          contrast(91%)
+          !important;
+      }
+
+      /* MANA LYFE ICON — WHITE */
+
+      html body #manaV80Home
+      #manaV80Life > .m1025-home-icon,
+      html body #manaV80Home
+      #manaV80Life > .mana-v1024-home-art {
+        color: #FFFFFF !important;
+        border-color: #FFFFFF !important;
+      }
+
+      html body #manaV80Home
+      #manaV80Life > .m1025-home-icon svg,
+      html body #manaV80Home
+      #manaV80Life > .mana-v1024-home-art svg {
+        filter:
+          brightness(0)
+          invert(1)
+          !important;
+      }
+
+      /* Keep the ManaLyfe heading below its icon. */
+      html body #manaV80Home
+      #manaV80Life > .mana-selection-panel {
+        grid-template-rows: minmax(72px, auto) auto 1fr auto !important;
+      }
+
+      /* HIDE OLD DUPLICATES */
+
+      html body #manaV80Home
+      button.mana-v8013-program .mana-v8013-free-note,
+      html body #manaV80Home
+      button.mana-v8013-program .m1027-home-support,
+      html body #manaV80Home
+      button.mana-v8013-program .mana-v8013-current-badge,
+      html body #manaV80Home
+      button.mana-v8013-program .mana-v8013-badge {
+        display: none !important;
+      }
+
+      /* FOOTER RULE */
+
+      html body #manaV80Home
+      button.mana-v8013-program::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+
+        left: 18px !important;
+        right: 18px !important;
+        bottom: 46px !important;
+
+        height: 1px !important;
+        background:
+          rgba(255,255,255,.12) !important;
+
+        pointer-events: none !important;
+      }
+
+      /* MANA28 — NO FREE LABEL */
+
+      html body #manaV80Home
+      #manaV80Mana28::before {
+        content: none !important;
+        display: none !important;
+      }
+
+      /* LYFE MEMBERSHIP NOTE */
+
+      html body #manaV80Home
+      #manaV80Life::before {
+        content:
+          "Included with paid membership"
+          !important;
+
+        display: block !important;
+        position: absolute !important;
+
+        left: 18px !important;
+        bottom: 15px !important;
+        top: auto !important;
+
+        max-width: 45% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        color: #D1D5DB !important;
+        font-size: 12px !important;
+        font-weight: 750 !important;
+        line-height: 1.25 !important;
+
+        z-index: 6 !important;
+        pointer-events: none !important;
+      }
+
+      html body #manaV80Home
+      button#manaV80Life {
+        height: 294px !important;
+        min-height: 294px !important;
+        max-height: 294px !important;
+        margin-bottom: 24px !important;
+      }
     }
 
-    apply();
-  }
+    /* NARROW PHONES */
 
-  function init() {
-    installStyles();
-    connect();
+    @media(max-width:360px) {
 
-    [100, 450, 950, 1650, 2400]
-      .forEach(ms => {
-        setTimeout(connect, ms);
-      });
-
-    document.addEventListener(
-      "click",
-      event => {
-        if (!(event.target instanceof Element)) {
-          return;
-        }
-
-        if (
-          event.target.closest(
-            "#manaV80HomeBtn,[data-program]"
-          )
-        ) {
-          setTimeout(connect, 1750);
-        }
+      html body #manaV80Home
+      button#manaV80Mana28,
+      html body #manaV80Home
+      button#manaV80Strength,
+      html body #manaV80Home
+      button#manaV80Life {
+        height: 288px !important;
+        min-height: 288px !important;
+        max-height: 288px !important;
       }
-    );
 
-    window.addEventListener(
-      "pageshow",
-      connect
-    );
-
-    window.MANA_SELECTION_BUILD = "103982";
+      html body #manaV80Home
+      button#manaV80Life {
+        height: 300px !important;
+        min-height: 300px !important;
+        max-height: 300px !important;
+      }
+    }
+  `;
+    document.head.appendChild(style);
   }
+
+  window.MANA_HOME_PROGRAM_CARDS = Object.freeze({ render });
 
   if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      init,
-      { once: true }
-    );
+    document.addEventListener("DOMContentLoaded", installStyles, { once: true });
   } else {
-    init();
+    installStyles();
   }
 })();
