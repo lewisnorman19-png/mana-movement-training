@@ -175,9 +175,11 @@
         width:100%!important;
         min-width:0!important;
         max-width:none!important;
-        height:192px!important;
-        min-height:192px!important;
-        max-height:192px!important;
+        --mana-banner-inset:20px;
+        --mana-banner-icon:62px;
+        height:auto!important;
+        min-height:250px!important;
+        max-height:none!important;
         padding:0!important;
         margin:0 0 12px!important;
         background:#08090B!important;
@@ -245,9 +247,131 @@
 
       #${HOME_ID}
       button.mana-v8013-program
-      > :not(.mana-selection-panel) {
+      > :not(.mana-selection-panel, .m1025-home-icon, .mana-v1024-home-art) {
         display:none!important;
       }
+
+      /* EXISTING ICON POSITIONS */
+
+      html body #manaV80Home
+      button.mana-v8013-program
+      > .m1025-home-icon,
+      html body #manaV80Home
+      button.mana-v8013-program
+      > .mana-v1024-home-art {
+        display: flex !important;
+        position: absolute !important;
+
+        top: var(--mana-banner-inset) !important;
+        right: var(--mana-banner-inset) !important;
+        bottom: auto !important;
+        left: auto !important;
+
+        width: var(--mana-banner-icon) !important;
+        height: var(--mana-banner-icon) !important;
+        padding: 7px !important;
+        margin: 0 !important;
+
+        align-items: center !important;
+        justify-content: center !important;
+
+        transform: none !important;
+
+        border: 1px solid currentColor !important;
+        border-radius: 16px !important;
+        background: #231B16 !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: none !important;
+
+        box-sizing: border-box !important;
+        z-index: 7 !important;
+      }
+
+      html body #manaV80Home
+      button.mana-v8013-program
+      > .m1025-home-icon svg,
+      html body #manaV80Home
+      button.mana-v8013-program
+      > .mana-v1024-home-art svg {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      /* MANA28 ICON — ORANGE */
+
+      html body #manaV80Home
+      #manaV80Mana28 > .m1025-home-icon,
+      html body #manaV80Home
+      #manaV80Mana28 > .mana-v1024-home-art {
+        color: #FF7927 !important;
+        border-color: #FF7927 !important;
+      }
+
+      html body #manaV80Home
+      #manaV80Mana28 > .m1025-home-icon svg,
+      html body #manaV80Home
+      #manaV80Mana28 > .mana-v1024-home-art svg {
+        filter:
+          brightness(0)
+          saturate(100%)
+          invert(55%)
+          sepia(87%)
+          saturate(1957%)
+          hue-rotate(342deg)
+          brightness(103%)
+          contrast(103%)
+          !important;
+      }
+
+      /* MANA STRENGTH ICON — SILVER */
+
+      html body #manaV80Home
+      #manaV80Strength > .m1025-home-icon,
+      html body #manaV80Home
+      #manaV80Strength > .mana-v1024-home-art {
+        color: #C0C6CF !important;
+        border-color: #C0C6CF !important;
+      }
+
+      html body #manaV80Home
+      #manaV80Strength > .m1025-home-icon svg,
+      html body #manaV80Home
+      #manaV80Strength > .mana-v1024-home-art svg {
+        filter:
+          brightness(0)
+          saturate(100%)
+          invert(86%)
+          sepia(8%)
+          saturate(240%)
+          hue-rotate(177deg)
+          brightness(92%)
+          contrast(91%)
+          !important;
+      }
+
+      /* MANA LYFE ICON — WHITE */
+
+      html body #manaV80Home
+      #manaV80Life > .m1025-home-icon,
+      html body #manaV80Home
+      #manaV80Life > .mana-v1024-home-art {
+        color: #FFFFFF !important;
+        border-color: #FFFFFF !important;
+      }
+
+      html body #manaV80Home
+      #manaV80Life > .m1025-home-icon svg,
+      html body #manaV80Home
+      #manaV80Life > .mana-v1024-home-art svg {
+        filter:
+          brightness(0)
+          invert(1)
+          !important;
+      }
+
 
       /* Internal card layout */
 
@@ -256,13 +380,14 @@
       .mana-selection-panel {
         display:grid!important;
         grid-template-rows:
-          auto auto 1fr auto!important;
+          minmax(var(--mana-banner-icon), auto) auto 1fr auto!important;
         align-items:start!important;
-        gap:5px!important;
+        flex:1 0 auto!important;
+        gap:8px!important;
         width:100%!important;
-        height:100%!important;
+        height:auto!important;
         min-height:0!important;
-        padding:15px 20px!important;
+        padding:var(--mana-banner-inset)!important;
         margin:0!important;
         box-sizing:border-box!important;
         position:relative!important;
@@ -282,6 +407,7 @@
         -webkit-text-fill-color:var(
           --mana-program-accent,#FF7927
         )!important;
+        padding-right:calc(var(--mana-banner-icon) + 12px)!important;
         font:900 14px/1.2
           system-ui,sans-serif!important;
         letter-spacing:.12em!important;
@@ -338,7 +464,8 @@
         align-items:end!important;
         width:100%!important;
         gap:12px!important;
-        padding-top:5px!important;
+        padding-top:9px!important;
+        border-top:1px solid rgba(255,255,255,.12)!important;
         margin:0!important;
         font:800 14px/1.22
           system-ui,sans-serif!important;
@@ -399,29 +526,9 @@
         button.mana-v8013-program,
         html body #${HOME_ID}
         button.mana-v8013-program.current {
-          height:205px!important;
-          min-height:205px!important;
-          max-height:205px!important;
-          margin-bottom:9px!important;
-        }
-
-        #${HOME_ID}
-        button.mana-v8013-program
-        .mana-selection-panel {
-          padding:12px 14px!important;
-          gap:4px!important;
-        }
-
-        #${HOME_ID} .mana-selection-title {
-          font-size:20px!important;
-        }
-
-        #${HOME_ID} .mana-selection-label {
-          font-size:13px!important;
-        }
-
-        #${HOME_ID} .mana-selection-description {
-          font-size:12.5px!important;
+          --mana-banner-inset:16px;
+          min-height:294px!important;
+          margin-bottom:16px!important;
         }
 
         #${HOME_ID} .mana-selection-bottom {
@@ -439,21 +546,11 @@
         button.mana-v8013-program,
         html body #${HOME_ID}
         button.mana-v8013-program.current {
-          height:210px!important;
-          min-height:210px!important;
-          max-height:210px!important;
-        }
-
-        #${HOME_ID} .mana-selection-title {
-          font-size:19px!important;
+          min-height:310px!important;
         }
 
         #${HOME_ID} .mana-selection-bottom {
-          flex-wrap:wrap!important;
-        }
-
-        #${HOME_ID} .mana-selection-cta {
-          white-space:normal!important;
+          min-height:40px!important;
         }
       }
     `;
