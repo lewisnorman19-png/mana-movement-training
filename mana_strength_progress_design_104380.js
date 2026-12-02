@@ -383,6 +383,19 @@
         stroke:#FF7927!important;
       }
 
+      html body #${SHELL} #${ROOT}
+        #manaV993Detail svg text {
+        fill:var(--mana-silver, #C1C6CE)!important;
+      }
+
+      html body #${SHELL} #${ROOT}
+        #manaV993Detail .mp-history-caption,
+      html body #${SHELL} #${ROOT}
+        #manaV993Detail .mana-v993-row-value > span {
+        color:var(--mana-silver, #C1C6CE)!important;
+        -webkit-text-fill-color:var(--mana-silver, #C1C6CE)!important;
+      }
+
       /* BOTTOM NAVIGATION */
 
       html body #${SHELL}.open:has(#${ROOT})
