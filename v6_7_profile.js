@@ -577,27 +577,13 @@
 
         <div class="mana-profile-head">
 
-          <div>
-
-            <span class="pill">
-              MANA PROFILE
-            </span>
-
-            <h1>
-              Your profile
-            </h1>
-
-            <div class="muted">
-              Your personal, training and fuel setup.
-            </div>
-
-          </div>
-
+          <h1>Profile</h1>
 
           <button
             type="button"
             class="mana-profile-close"
             id="manaProfileClose"
+            aria-label="Close profile"
           >
             ×
           </button>

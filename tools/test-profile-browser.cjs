@@ -67,6 +67,13 @@ const path = require('node:path');
    const menu = page.locator('#manaProfileMenu105075');
    await menu.waitFor({timeout:7000});
    assert.equal(await menu.getByRole('button').count(),8);
+   const header = page.locator('#manaProfileScreen .mana-profile-head');
+   assert.equal(await header.innerText().then(text => text.match(/profile/gi)?.length),1);
+   await header.getByRole('heading',{name:'Profile',exact:true}).waitFor();
+   const close = header.getByRole('button',{name:'Close profile'});
+   const bounds = await close.boundingBox();
+   assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44);
+
    const back = page.locator('#manaProfileMenuBack105075');
    for (let i=0; i<8; i++) {
     const button = menu.getByRole('button').nth(i);

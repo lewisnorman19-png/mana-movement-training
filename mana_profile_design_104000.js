@@ -74,37 +74,37 @@
 
       #${SCREEN_ID} .mana-profile-head {
         display:flex!important;
-        align-items:flex-start!important;
+        align-items:center!important;
         justify-content:space-between!important;
         gap:12px!important;
-        margin-bottom:15px!important;
+        margin:0 0 16px!important;
+        padding:0 0 12px!important;
+        border-bottom:1px solid #343940!important;
       }
       #${SCREEN_ID} .mana-profile-head h1 {
-        margin:5px 0!important;
+        margin:0!important;
         color:#FFFFFF!important;
         -webkit-text-fill-color:#FFFFFF!important;
-        font:900 clamp(25px,4vw,32px)/1.12 system-ui,sans-serif!important;
-      }
-      #${SCREEN_ID} .mana-profile-head .pill {
-        border:1px solid #FF7927!important;
-        border-radius:20px!important;
-        background:#20150F!important;
-        color:#FF7927!important;
-        -webkit-text-fill-color:#FF7927!important;
-        font-weight:850!important;
-      }
-      #${SCREEN_ID} .mana-profile-head .muted {
-        color:#C1C6CE!important;
-        -webkit-text-fill-color:#C1C6CE!important;
-        line-height:1.5!important;
+        font:850 clamp(26px,4vw,34px)/1.1 system-ui,sans-serif!important;
+        letter-spacing:-.025em!important;
       }
       #${SCREEN_ID} .mana-profile-close {
+        display:grid!important;
+        place-items:center!important;
         min-width:44px!important;
-        border:1px solid #697686!important;
+        min-height:44px!important;
+        padding:0!important;
+        border:1px solid #555D66!important;
+        border-radius:12px!important;
         background:#15171B!important;
         color:#FFFFFF!important;
         -webkit-text-fill-color:#FFFFFF!important;
+        font:500 24px/1 system-ui,sans-serif!important;
         box-shadow:none!important;
+      }
+      #${SCREEN_ID} .mana-profile-close:focus-visible {
+        outline:2px solid #FF7927!important;
+        outline-offset:2px!important;
       }
       #${SCREEN_ID} .mana-profile-card,
       #${SCREEN_ID} .mana-profile-training,
