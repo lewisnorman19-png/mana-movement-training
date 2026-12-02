@@ -1,0 +1,133 @@
+// Run with playwright-core@1.58.2 on NODE_PATH and Chromium installed.
+const { chromium } = require('playwright-core');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+(async () => {
+ const root = path.resolve(__dirname, '..');
+ const server = http.createServer((req,res)=>{
+  const url = new URL(req.url,'http://localhost');
+  const file = path.join(root,url.pathname === '/' ? 'index.html' : url.pathname);
+  if (!file.startsWith(root + path.sep) || url.pathname.startsWith('/.')) {
+   res.writeHead(404).end();
+   return;
+  }
+  const stream = fs.createReadStream(file);
+  stream.on('error',()=>{res.statusCode=404;res.end();});
+  if (file.endsWith('.html')) res.setHeader('Content-Type','text/html');
+  if (file.endsWith('.js')) res.setHeader('Content-Type','application/javascript');
+  stream.pipe(res);
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let browser;
+ try {
+  browser=await chromium.launch({executablePath:process.env.MANA_CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']});
+  for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
+   const page=await browser.newPage({viewport});
+   const errors=[];
+   await page.route('**/*', route => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:')) return route.continue();
+    if (url.includes('/@supabase/supabase-js')) return route.fulfill({contentType:'application/javascript',body:`
+      window.testUser = {id:'synthetic-a', email:'a@example.test'};
+      const results = {data:[], error:null};
+      window.testCalls = [];
+      window.testSaveError = false;
+      const builder = new Proxy({}, {get(target,key) {
+        if(key === 'then') return resolve=>resolve(results);
+        if(key === 'maybeSingle') return async()=>({ data: null });
+        if(key === 'insert' || key === 'upsert') return async row=>{
+          window.testCalls.push({method:key,row});
+          return {error:window.testSaveError && row.details ? new Error('Synthetic save failure') : null};
+        };
+        return ()=>builder;
+      }});
+      window.supabase = { createClient: () => ({
+        auth: {
+          getUser: async () => ({data:{user:window.testUser}}),
+          getSession: async () => ({data:{session:null}}),
+          onAuthStateChange: () => ({data:{subscription:{unsubscribe(){}}}})
+        },
+        from: ()=>builder,
+        storage: {from: () => ({
+          upload: async (path,file) => {
+            window.testCalls.push({method:'upload',path,type:file.type});
+            return {error:null};
+          },
+          remove: async () => ({error:null})
+        })}
+      }) };
+    `});
+    return route.abort();
+   });
+   page.on('pageerror',err=>errors.push(err.message));
+   await page.goto('http://127.0.0.1:'+server.address().port);
+   const assert = require('node:assert/strict');
+   await page.evaluate(() => window.openManaProfile());
+   const menu = page.locator('#manaProfileMenu105075');
+   await menu.waitFor({timeout:7000});
+   assert.equal(await menu.getByRole('button').count(),8);
+   const back = page.locator('#manaProfileMenuBack105075');
+   for (let i=0; i<8; i++) {
+    const button = menu.getByRole('button').nth(i);
+    await button.click();
+    assert.equal(await back.evaluate(el=>el===document.activeElement),true);
+    await back.click();
+    assert.equal(await button.evaluate(el=>el===document.activeElement),true);
+   }
+   await menu.getByRole('button',{name:/personal details/i}).click();
+   await page.waitForFunction(()=>document.querySelector('#me-account-email')?.value === 'a@example.test');
+   await page.locator('#me-dob').fill('1990-01-01');
+   assert.equal(await page.locator('#manaProfileAge').inputValue(),String(new Date().getFullYear()-1990));
+   await back.click();
+   await menu.getByRole('button',{name:/progression photos/i}).click();
+   const photo = page.locator('#me-file-baseline-front');
+   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jC1cAAAAASUVORK5CYII=', 'base64');
+   await photo.setInputFiles({name:'synthetic.png',mimeType:'image/png',buffer:png});
+   const save = page.locator('#manaProfileSave');
+   await page.evaluate(()=>{ window.testSaveError=true; });
+   await save.evaluate(el=>el.click());
+   await page.waitForFunction(()=>document.querySelector('#manaExtendedStatus104901')?.textContent.includes('Synthetic save failure'));
+   await page.evaluate(()=>{ window.testSaveError=false; });
+   await save.evaluate(el=>el.click());
+   await page.waitForFunction(()=>document.querySelector('#manaExtendedStatus104901')?.textContent.includes('photographs saved'));
+   assert.equal(await page.evaluate(()=>window.testCalls.some(call=>call.method==='upload' && call.path.startsWith('synthetic-a/'))),true);
+   assert.equal(await photo.inputValue(),'');
+   await photo.setInputFiles({name:'unsaved.png',mimeType:'image/png',buffer:png});
+   await page.locator('#manaProfileClose').evaluate(el=>el.click());
+   await page.evaluate(() => {window.testUser = {id:'synthetic-b',email:'b@example.test'};window.openManaProfile();});
+   await page.waitForFunction(()=>document.querySelector('#me-account-email')?.value === 'b@example.test' && !document.querySelector('#me-dob')?.value);
+   assert.equal(await photo.inputValue(),'');
+   assert.equal(await page.locator('#me-preview-baseline-front img').count(),0);
+   await save.evaluate(el=>{el.textContent='SAVE & CONTINUE →';});
+   await menu.waitFor({state:'hidden'});
+   assert.equal(await back.isVisible(),false);
+   assert.equal(await page.locator('#me-dob').isVisible(),true);
+   await save.evaluate(el=>{el.textContent='Save Profile';});
+   await menu.waitFor({state:'visible'});
+   await page.locator('#manaProfileClose').evaluate(el=>el.click());
+   await page.evaluate(() => {
+    const view = document.getElementById('coachClientDetailView');
+    view.classList.remove('hide');
+    view.hidden = false;
+    const button = document.createElement('button');
+    button.className = 'client-open';
+    button.dataset.clientId = 'synthetic-a';
+    button.dataset.clientName = 'Synthetic Client';
+    // Exercise the coach profile renderer independently of workspace sign-in.
+    document.addEventListener('click', event => {
+      if (event.target === button) event.stopImmediatePropagation();
+    }, {once:true});
+    document.body.append(button);
+    button.click();
+    button.remove();
+   });
+   const coach = page.locator('#manaCoachProfile104950');
+   await coach.getByText('Development preview — screening not connected').waitFor({state:'attached'});
+   assert.equal(await coach.locator('h2').textContent(),'Synthetic Client');
+   console.log(viewport.width, 'profile sections, focus, DOB, save, photo, account switch, continuation and coach layouts', errors);
+   if(errors.length) process.exitCode=1;
+   await page.close();
+  }
+ } finally { await browser?.close();server.close(); }
+})().catch(err=>{console.error(err);process.exitCode=1;});

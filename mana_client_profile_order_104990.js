@@ -492,7 +492,14 @@
       /^(\d{4})-(\d{2})-(\d{2})$/
     );
 
-    if (!match) return;
+    if (!match) {
+      if (age.dataset.manaAgeFromDob) {
+        delete age.dataset.manaAgeFromDob;
+        age.value = "";
+        age.dispatchEvent(new Event("change", { bubbles:true }));
+      }
+      return;
+    }
 
     const year = Number(match[1]);
     const month = Number(match[2]);
@@ -523,6 +530,8 @@
       );
 
     if (!birthdayPassed) years--;
+
+    age.dataset.manaAgeFromDob = "true";
 
     if (
       years >= 0 &&
@@ -632,6 +641,252 @@
   /* =====================================================
      ONE PERMANENT ARRANGEMENT
      ===================================================== */
+
+
+  /* Consent interaction preview only; no actual agreement, persistence or network request. */
+  function mountConsentPreview(container) {
+    const form = document.createElement("form");
+    form.className = "mana-health-preview";
+    form.autocomplete = "off";
+    form.innerHTML = `
+      <h4>Consent controls — development preview</h4>
+      <p>These are test controls, not final legal agreements. Do not provide actual consent here.</p>
+      <fieldset><legend>Health information</legend>
+        <label><input type="checkbox" name="collection" required> Test acknowledgement: collection of necessary health information under a reviewed privacy notice.</label>
+        <label><input type="checkbox" name="sharing"> Test optional permission: share relevant health information with a specifically authorised coach.</label>
+        <p>Coach sharing is optional and separate from other profile or photograph permissions. The final implementation must allow withdrawal.</p>
+      </fieldset>
+      <fieldset><legend>Exercise participation</legend>
+        <label><input type="checkbox" name="safety" required> Test acknowledgement: exercise safety guidance read.</label>
+        <label><input type="checkbox" name="participation" required> Test acknowledgement: participation and remote coaching risks reviewed.</label>
+      </fieldset>
+      <label><input type="checkbox" name="fictional" required> I understand that this is a development test and no consent is recorded.</label>
+      <button type="submit">Preview acknowledgement status</button>
+      <button type="reset">Reset preview / withdraw test selections</button>
+      <p role="status" aria-live="polite"></p>
+    `;
+    const output = form.querySelector('[role="status"]');
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      output.textContent = "Test acknowledgements complete. Optional coach sharing: " + (data.has("sharing") ? "selected" : "not selected") + ". Nothing has been recorded.";
+    });
+    form.addEventListener("change", () => { output.textContent = ""; });
+    form.addEventListener("reset", () => { output.textContent = ""; });
+    container.appendChild(form);
+  }
+
+  /* Non-persistent prototype: use fictional answers only. Official APSS remains separate. */
+  function mountHealthPreview(container) {
+    const form = document.createElement("form");
+    form.setAttribute("autocomplete","off");
+    form.innerHTML = `
+      <h4>Questionnaire preview — fictional answers only</h4>
+      <p>For development testing only. No answers are saved or sent. Complete the official APSS separately; these supplementary questions do not replace it.</p>
+      <fieldset><legend>Screening readiness</legend>
+      <label>Age group <select required name="age"><option value="">Select</option><option value="adult">18 or older</option><option value="minor">Under 18</option></select></label>
+      <label>Official APSS outcome <select required name="screen"><option value="">Select</option><option value="pending">Not completed / unsure</option><option value="refer">Professional guidance indicated</option><option value="review">Completed; no referral indicated</option></select></label>
+      </fieldset>
+      <fieldset><legend>Additional coaching information</legend>
+      <label>Relevant medical conditions <textarea name="conditions" maxlength="1000" rows="3" placeholder="Fictional details only"></textarea></label>
+      <label>Medication affecting exercise <textarea name="medication" maxlength="1000" rows="3"></textarea></label>
+      <label>Injuries, surgery, pain or mobility limitations <textarea name="limitations" maxlength="1000" rows="3"></textarea></label>
+      <label>Current professional advice and restrictions <textarea name="restrictions" maxlength="1000" rows="3"></textarea></label>
+      <label>Any other health concerns affecting exercise? <select name="concerns" required><option value="">Select</option><option value="yes">Yes / unsure</option><option value="no">No</option></select></label>
+      </fieldset>
+      <fieldset><legend>Activity and recovery</legend>
+      <label>Current activity level <select name="activity" required><option value="">Select</option><option>Sedentary</option><option>Lightly active</option><option>Moderately active</option><option>Highly active</option></select></label>
+      <label>Typical sleep per night (hours) <input name="sleep" type="number" min="0" max="24" step="0.5"></label>
+      <label>Current stress <select name="stress"><option value="">Select</option><option>Low</option><option>Moderate</option><option>High</option></select></label>
+      <label>Other relevant recovery considerations <textarea name="recovery" maxlength="1000" rows="3"></textarea></label>
+      </fieldset>
+      <label><input type="checkbox" required name="fictional"> I am using fictional test information only.</label>
+      <button type="submit">Preview screening status</button>
+      <button type="reset">Clear test answers</button>
+      <p role="status" aria-live="polite"></p>
+    `;
+    form.className = "mana-health-preview";
+    const output = form.querySelector('[role="status"]');
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const details = ["conditions","medication","limitations","restrictions"].some(key => String(data.get(key)||"").trim());
+      output.textContent = data.get("age") !== "adult" ? "Youth-specific screening required. Adult screening is not applicable."
+        : data.get("screen") === "pending" ? "Incomplete — official screening required."
+        : data.get("screen") === "refer" ? "Professional guidance required before commencing a new program."
+        : data.get("concerns") !== "no" || details ? "Coach review required — additional health information needs review."
+        : "Ready for coach review — not medical clearance.";
+    });
+    form.addEventListener("reset", () => { output.textContent = ""; });
+    container.appendChild(form);
+  }
+
+  /* Profile menu refinement: presentation only. Existing fields stay mounted. */
+  let menuView = null;
+  function installProfileMenu(shell, personal, training, nutrition, photos, avatar) {
+    if (menuView || !avatar || !shell.contains(photos)) return;
+    const style = document.createElement("style");
+    style.textContent = `
+      #manaProfileScreen [data-mana-menu-hidden="true"] {display:none !important;}
+      #manaProfileScreen #manaProfileMenu105075 {display:grid;gap:10px;margin:16px 0;}
+      #manaProfileScreen #manaProfileMenu105075 button,
+      #manaProfileScreen #manaProfileMenuBack105075 {font:inherit;color:#fff;background:#15171b;border:1px solid #41454b;border-radius:14px;min-height:54px;text-align:left;cursor:pointer;}
+      #manaProfileScreen #manaProfileMenu105075 button {display:flex;align-items:center;gap:12px;width:100%;padding:15px;}
+      #manaProfileScreen #manaProfileMenu105075 button:focus-visible,
+      #manaProfileScreen #manaProfileMenuBack105075:focus-visible {outline:2px solid #ff7927;outline-offset:2px;}
+      #manaProfileScreen #manaProfileMenu105075 .mana-menu-icon {color:#ff7927;flex:0 0 28px;font-size:21px;text-align:center;}
+      #manaProfileScreen #manaProfileMenu105075 .mana-menu-label {flex:1;min-width:0;}
+      #manaProfileScreen #manaProfileMenu105075 strong {display:block;font-size:16px;color:#fff;}
+      #manaProfileScreen #manaProfileMenu105075 small {display:block;margin-top:4px;font-size:12px;color:#b9bec5;line-height:1.4;}
+      #manaProfileScreen #manaProfileMenu105075 .mana-menu-arrow {color:#ff7927;font-size:24px;}
+      #manaProfileScreen #manaProfileMenuBack105075 {padding:10px 15px;margin:6px 0;color:#ff7927;min-height:44px;}
+      #manaProfileScreen #manaProfileMenu105075 .mana-menu-intro {color:#b9bec5;font-size:13px;margin:0 0 4px;}
+      #manaProfileScreen #manaProfileHealthInfo105076 .mana-health-copy {color:#d6d9de;line-height:1.65;font-size:15px;}
+      #manaProfileScreen #manaProfileHealthInfo105076 a {color:#ff9b58;text-decoration:underline;}
+      #manaProfileScreen #manaProfileHealthInfo105076 li {margin:8px 0;}
+      #manaProfileScreen .mana-health-preview {display:grid;gap:12px;}
+      #manaProfileScreen .mana-health-preview fieldset {border:1px solid #41454b;border-radius:12px;padding:12px;min-width:0;display:grid;gap:12px;}
+      #manaProfileScreen .mana-health-preview legend {color:#ff9b58;font-weight:700;}
+      #manaProfileScreen .mana-health-preview label {display:block;color:#ddd;font-size:14px;}
+      #manaProfileScreen .mana-health-preview select,#manaProfileScreen .mana-health-preview textarea,#manaProfileScreen .mana-health-preview input:not([type=checkbox]) {display:block;width:100%;max-width:100%;margin-top:6px;background:#101215;color:#fff;border:1px solid #4b535d;border-radius:10px;padding:10px;font-size:16px;}
+      #manaProfileScreen .mana-health-preview button {min-height:44px;border-radius:10px;border:1px solid #ff7927;background:#15171b;color:#ff9b58;font-weight:700;}
+      #manaProfileScreen .mana-health-preview [role=status] {color:#ff9b58;font-weight:700;}
+      #manaProfileScreen #manaProfileMenuStatus105075 {font-size:13px;text-align:center;color:#ddd;overflow-wrap:anywhere;}
+    `;
+    document.head.appendChild(style);
+    const menu = document.createElement("nav");
+    menu.id = "manaProfileMenu105075";
+    menu.setAttribute("aria-label","Profile sections");
+    const intro = document.createElement("p");
+    intro.className = "mana-menu-intro";
+    intro.textContent = "Manage your personal information, goals and photos.";
+    menu.appendChild(intro);
+    const back = document.createElement("button");
+    back.id = "manaProfileMenuBack105075";
+    back.type = "button";
+    back.textContent = "‹  Back to profile menu";
+    personal.before(menu,back);
+    const sections = [
+      ["photo","◉","Profile Photo","Update your profile photograph"],
+      ["personal","◇","Personal Details","Contact details, measurements and emergency contacts"],
+      ["fitness","◎","Fitness Goals","Training goals, experience and preferences"],
+      ["nutrition","◈","Nutrition Goals","Fuel targets and dietary preferences"],
+      ["health","♡","Health & Medical Questionnaire","Pre-exercise screening and health history"],
+      ["photos","▧","Progression Photos","Starting and progress check-in photographs"],
+      ["safety","◇","Health & Safety Guidelines","Read our safe training guidance"],
+      ["consent","✓","Consent & Agreements","Privacy and participation information"]
+    ];
+    // The draft screens never store or transmit screening information.
+    const info = document.createElement("section");
+    info.className = "mana-profile-card";
+    info.id = "manaProfileHealthInfo105076";
+    info.setAttribute("aria-labelledby","manaProfileHealthTitle105076");
+    personal.before(info);
+    const content = {
+      health: {title:"Health & Medical Questionnaire", html:`<p>Before starting a training program, complete the appropriate pre-exercise screening with your coach.</p>
+        <p>For adults aged 18 and over, Mana Movement plans to use the official Australian Adult Pre-Exercise Screening System (APSS), including its referral pathway and activity assessment.</p>
+        <h4>Official Australian screening</h4>
+        <p>APSS V2 (2019) — Exercise &amp; Sports Science Australia, AUSactive, Sports Medicine Australia and Exercise is Medicine Australia. This is an independent screening tool, not Mana Movement intellectual property.</p>
+        <p><a href="https://ausactive.org.au/policies-guidelines/adult-pre-exercise-screening-system/" target="_blank" rel="noopener noreferrer">Open the official APSS tool and user guide</a></p>
+        <ol><li>Complete compulsory Stage 1 using the original tool.</li><li>Follow the referral and activity guidance in the official tool; do not treat completion as medical clearance.</li><li>Arrange Stage 2 assessment with a qualified exercise professional where appropriate.</li></ol>
+        <p>For ages 5–15, use the parent or guardian pathway. For ages 16–17, use the young-person form. <a href="https://www.essa.org.au/Public/ABOUT_ESSA/Pre-Exercise_Screening_Systems.aspx" target="_blank" rel="noopener noreferrer">Find the official youth forms and guide</a>.</p>
+        <p>The supplementary preview below does not record completion of the official tool or authorise exercise.</p>
+        <h4>Additional coaching information</h4><ul><li>Relevant diagnosed conditions and symptoms</li><li>Medication affecting exercise</li><li>Previous surgery, injuries, pain and mobility restrictions</li><li>Current activity, exercise experience and limitations</li><li>Relevant professional advice and exercise restrictions</li><li>Recovery, sleep and other relevant lifestyle factors</li></ul>
+        <p>If screening indicates a need for professional advice, do not start a new training program until appropriate guidance is obtained. Screening is not medical clearance.</p>
+        <p><strong>Preview only:</strong> online health information collection is not enabled. Please do not enter or send medical information through this screen.</p>`},
+      safety: {title:"Health & Safety Guidelines", html:`<p>Train within your current abilities and follow any restrictions advised by your health professional.</p><ul>
+        <li>Warm up gradually and cool down after training.</li><li>Use controlled technique, suitable resistance and gradual progression. Do not continue through sharp or unusual pain.</li>
+        <li>Check equipment, floor space and stability. Use a spotter or safety supports where appropriate.</li><li>Allow adequate recovery, drink water and adjust exercise for heat, illness or fatigue.</li>
+        <li>Stop if you experience dizziness, faintness, unusual breathlessness, chest discomfort or an injury. Seek appropriate medical advice before resuming.</li>
+        <li>For suspected heart attack, severe breathing difficulty, collapse or another emergency, call emergency services immediately (000 in Australia).</li>
+        <li>Tell your coach about relevant changes in health, injuries or medication before continuing.</li></ul>
+        <p>Remote coaching cannot provide continuous supervision or emergency monitoring. These guidelines do not replace individual medical advice.</p>
+        <p><a href="https://www.betterhealth.vic.gov.au/health/HealthyLiving/exercise-safety" target="_blank" rel="noopener noreferrer">Further exercise safety guidance</a></p>`},
+      consent: {title:"Consent & Agreements", html:`<p>Before launch, Mana Movement will provide separate information and acknowledgements for:</p><ul><li>Collection and use of necessary health information</li><li>Sharing relevant information with an assigned coach, where authorised</li><li>Exercise participation and remote coaching risks</li><li>Safety guidelines and privacy policy</li></ul><p>Health information consent is separate from participation acknowledgement. Clients must be informed about access, correction, withdrawal of consent and relevant limitations.</p><p><strong>Preview only:</strong> no consent is requested or recorded here. Final agreements and privacy notices require review before activation.</p>`}
+    };
+    const title = personal.querySelector("h3");
+    const originalTitle = title?.textContent || "Personal Details";
+    const buttons = new Map();
+    const hidden = (node, value) => {
+      if (!node) return;
+      if (value) node.dataset.manaMenuHidden = "true";
+      else delete node.dataset.manaMenuHidden;
+    };
+    const originalStatus = $("manaExtendedStatus104901");
+    const statusMirror = document.createElement("p");
+    statusMirror.id = "manaProfileMenuStatus105075";
+    statusMirror.setAttribute("role","status");
+    statusMirror.setAttribute("aria-live","polite");
+    $("manaProfileSave")?.after(statusMirror);
+    const syncStatus = () => {
+      statusMirror.textContent = originalStatus?.textContent || "";
+      hidden(statusMirror, !statusMirror.textContent || !originalStatus?.closest('[data-mana-menu-hidden="true"]'));
+    };
+    if (originalStatus) new MutationObserver(syncStatus).observe(originalStatus,{childList:true,characterData:true,subtree:true});
+    let current = "menu";
+    function show(view, focus = false) {
+      const previous = current;
+      current = view;
+      const all = view === "all";
+      hidden(menu, view !== "menu");
+      hidden(back, view === "menu" || all);
+      hidden(personal, !all && view !== "personal" && view !== "photo");
+      hidden(training, !all && view !== "fitness");
+      hidden(nutrition, !all && view !== "nutrition");
+      hidden(photos, !all && view !== "photos");
+      hidden(info, !content[view]);
+      info.replaceChildren();
+      if (content[view]) {
+        info.innerHTML = '<h3 id="manaProfileHealthTitle105076"></h3><div class="mana-health-copy"></div>';
+        info.querySelector("h3").textContent = content[view].title;
+        info.querySelector(".mana-health-copy").innerHTML = content[view].html;
+        if (view === "health") mountHealthPreview(info.querySelector(".mana-health-copy"));
+        if (view === "consent") mountConsentPreview(info.querySelector(".mana-health-copy"));
+      }
+      hidden($("manaProfileSave"), !!content[view]);
+      for (const child of personal.children) {
+        if (child === title) continue;
+        hidden(child, !all && ((view === "photo" && child !== avatar) || (view === "personal" && child === avatar)));
+      }
+      if (title) title.textContent = view === "photo" ? "Profile Photo" : originalTitle;
+      syncStatus();
+      if (focus) {
+        $(SCREEN).scrollTop = 0;
+        (view === "menu" ? buttons.get(previous) || buttons.values().next().value : back).focus({preventScroll:true});
+      }
+    }
+    for (const [key, glyph, label, description] of sections) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.innerHTML = '<span class="mana-menu-icon" aria-hidden="true"></span><span class="mana-menu-label"><strong></strong><small></small></span><span class="mana-menu-arrow" aria-hidden="true">›</span>';
+      button.querySelector(".mana-menu-icon").textContent = glyph;
+      button.querySelector("strong").textContent = label;
+      button.querySelector("small").textContent = description;
+      button.addEventListener("click", () => show(key,true));
+      menu.appendChild(button);
+      buttons.set(key,button);
+    }
+    back.addEventListener("click", () => show("menu",true));
+    const continuation = () => Boolean(
+      $("manaV987LoginNote") || /continue/i.test($("manaProfileSave")?.textContent || "")
+    );
+    menuView = {
+      reset: () => show(continuation() ? "all" : "menu"),
+      clear: () => info.replaceChildren()
+    };
+    const save = $("manaProfileSave");
+    if (save) {
+      new MutationObserver(() => {
+        if (!profileOpen()) return;
+        const continuing = continuation();
+        if (continuing && current !== "all") show("all");
+        if (!continuing && current === "all") show("menu");
+      }).observe(save, { childList:true, characterData:true, subtree:true });
+    }
+    menuView.reset();
+  }
 
   function arrange() {
     if (complete || !profileOpen() || editing()) {
@@ -976,6 +1231,7 @@
     screen.dataset.manaProfileOrder = BUILD;
 
     complete = true;
+    installProfileMenu(shell, personal, training, nutrition, photos, avatar);
     stopJobs();
 
     console.log(
@@ -1019,9 +1275,11 @@
 
     if (open && !wasOpen) {
       wasOpen = true;
+      menuView?.reset();
       schedule();
     } else if (!open && wasOpen) {
       wasOpen = false;
+      menuView?.clear();
       stopJobs();
     }
   }
