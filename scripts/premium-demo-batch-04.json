@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Ab Wheel Rollout",
+    "equipment": "Ab Wheel",
+    "athlete": "male",
+    "review": {
+      "notes": "Wheel rolls forward from under the shoulders while the knees stay planted.",
+      "sha256": "647cd69d2822db3a5c5c3d24f482000748fde31055fec5679fe7134faa2b4407"
+    }
+  },
+  {
+    "name": "Arnold Press",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Seated dumbbells rotate from palms-in to palms-forward as the arms press overhead.",
+      "sha256": "c5a39ce2a129c8c002f8a1db942cab0fda4c37ac47171734d6f3f861ea19c2ec"
+    }
+  },
+  {
+    "name": "Band Biceps Curl",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "Band stays anchored underfoot as the elbows flex beside the ribs.",
+      "sha256": "8cdd989e55db3bde9c7181557a9d98841c9feab360ff9762992076dce84a980f"
+    }
+  },
+  {
+    "name": "Band Pull Apart",
+    "equipment": "Resistance Band",
+    "athlete": "female",
+    "review": {
+      "notes": "Extended arms spread the band horizontally at shoulder height.",
+      "sha256": "5906a5f8e81cab191bc1f3796a90717ba7f814003d58009840c47c61b1f1343f"
+    }
+  },
+  {
+    "name": "Band Good Morning",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "Band stays anchored under the feet and across the upper back during the hip hinge.",
+      "sha256": "ea78028a7fe49447295475bf773a2644ad415cc845f1bb3867bac07688361db8"
+    }
+  },
+  {
+    "name": "Band Lateral Raise",
+    "equipment": "Resistance Band",
+    "athlete": "female",
+    "review": {
+      "notes": "Foot-anchored band stays secured as the arms rise out to shoulder height.",
+      "sha256": "9d6ac259c652d1d6b0daabc5e4775984fe6a06dd6bc3efc31de2b531a1159386"
+    }
+  },
+  {
+    "name": "Band Romanian Deadlift",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "Handles lower beside the legs as the hips hinge back and knees stay soft.",
+      "sha256": "77fa5bd72c65ab866d9d1ae60e9c9cafa87899e0e05c542e67f237b9192d0089"
+    }
+  },
+  {
+    "name": "Band Shoulder Press",
+    "equipment": "Resistance Band",
+    "athlete": "female",
+    "review": {
+      "notes": "Foot-anchored handles travel from shoulder level to overhead.",
+      "sha256": "b6bea34840cbccd61c66972446b80a15924840603b1a5e93bef06fc5cadd93c2"
+    }
+  },
+  {
+    "name": "Barbell Front Raise",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Bar rises from the thighs to shoulder height with a stable torso.",
+      "sha256": "1b248ae43b4eed50eeb8cc1099bf20b15e5d4311b01a0993a1effd778b344016"
+    }
+  },
+  {
+    "name": "Barbell Split Squat",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Bar remains back-racked and the feet stay fixed as the rear knee lowers.",
+      "sha256": "be19100c55517089c5cd7a98162f3e2af98a1062dde43af8096c0c88606b7f46"
+    }
+  },
+  {
+    "name": "Barbell Standing Calf Raise",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Bar remains on upper back as the heels rise with knees straight.",
+      "sha256": "a8282caeb6e1d363a2db3c0d48f917e69560ea20af9bf69e345bc4a94648894f"
+    }
+  },
+  {
+    "name": "Barbell Reverse Lunge",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Back-racked bar stays steady as the athlete steps back into the lunge.",
+      "sha256": "3a8780af2ec3a33b25eb94dcbdd77b7711e5fdf5b0fc4b56f2f7833f26f902da"
+    }
+  },
+  {
+    "name": "Chin Up",
+    "equipment": "Bodyweight",
+    "athlete": "male",
+    "review": {
+      "notes": "Underhand grip stays fixed as the chin rises above the bar.",
+      "sha256": "0fc8329d42c6fe4b3b732189fba91b9dba2576b89bcd50ec7c573bf92c197db8"
+    }
+  },
+  {
+    "name": "Close Grip Push-Up",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Hands stay close beneath the shoulders as the chest lowers with elbows back.",
+      "sha256": "7fb0a6f0d8eb6a992a84aefdcf89a081e1273d1f818bdd91d1c593960c1ea989"
+    }
+  },
+  {
+    "name": "EZ Bar Curl",
+    "equipment": "EZ Bar",
+    "athlete": "male",
+    "review": {
+      "notes": "Angled curl bar rises with elbows kept by the sides.",
+      "sha256": "03f44adaaa55b3a016d5f39c8cf22daf3567429a26a7f3a312e9d0cd65a361cd"
+    }
+  },
+  {
+    "name": "DB Front Squat",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Dumbbells stay racked at the shoulders as the hips descend and heels stay planted.",
+      "sha256": "52bfca99d8c100c8505bd8270b48f09de78531ab0f4d07780e8c46007f1e0eb6"
+    }
+  },
+  {
+    "name": "Seated Barbell Shoulder Press",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Fixed seated posture and planted feet as the bar travels overhead.",
+      "sha256": "25094bcb973baf71a639636412baf59182f983f902540cd6e73b99cee9e80b56"
+    }
+  },
+  {
+    "name": "Dumbbell Single Leg Romanian Deadlift",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Dumbbells hang below the shoulders as one leg supports the hinge and the free leg reaches back.",
+      "sha256": "7a9ca32294657becf437142250601be066904e4d7312dc40a97bb6c3fc8fa095"
+    }
+  },
+  {
+    "name": "Kettlebell Bent Over Row",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "Both kettlebells move to the ribs while the torso stays hinged.",
+      "sha256": "c08b1d18dc4e28ea12fa14c5e0e707114f0d6bb4e44fdaafd2fd33c6f09dec3b"
+    }
+  },
+  {
+    "name": "Incline Dumbbell Rear Delt Fly",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Chest stays supported as both dumbbells arc wide with softly bent elbows.",
+      "sha256": "dee1f192d07fc1f1cd377351252a345fbbb21a6bff1e6618afc551b1341c7d35"
+    }
+  }
+]

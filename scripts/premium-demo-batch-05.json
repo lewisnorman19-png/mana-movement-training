@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Inverted Row",
+    "equipment": "Bodyweight",
+    "athlete": "male",
+    "review": {
+      "notes": "Heels stay grounded and the body remains straight as the chest rises toward the bar.",
+      "sha256": "a1f02f546545d63d4a37120d1a3a5156feb918055ad6b8bf7567667bdc6f0414"
+    }
+  },
+  {
+    "name": "Double Kettlebell Front Squat",
+    "equipment": "Kettlebell",
+    "athlete": "female",
+    "review": {
+      "notes": "Both kettlebells stay in the front rack as the athlete squats.",
+      "sha256": "2750e5a4f4e0985840f2a78fe8efe89d3bf627f5c564062c7b4d2781857f1a9d"
+    }
+  },
+  {
+    "name": "Kettlebell Front Rack Carry",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "One kettlebell stays racked against the forearm while the athlete steps upright.",
+      "sha256": "98225490475e7843aefdae49060d618ef60fb26bbe9ff0ac2a734534c3fe9b0a"
+    }
+  },
+  {
+    "name": "Incline Dumbbell Chest Fly",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Dumbbells open wide with a soft bend at the elbows on the incline bench.",
+      "sha256": "795d9c3b8f1944266b9ccb1a5a38a9f959dbdd9174ad85b25261ed1d73a3927a"
+    }
+  },
+  {
+    "name": "Suitcase Carry",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "One dumbbell stays at the side and shoulders remain level as the athlete steps.",
+      "sha256": "46be6894ff8fd21baac8b81b8ee740bc6f46cde5553058d645943c16dd0ec82a"
+    }
+  },
+  {
+    "name": "Hamstring Walkout",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Both heels walk out while the upper back stays grounded and hips remain raised.",
+      "sha256": "100bd6455ee8b4c368ba75fa7e9bc96d556f1dd1a8234f697c7f979e930399e9"
+    }
+  },
+  {
+    "name": "Pike Push-Up",
+    "equipment": "Bodyweight",
+    "athlete": "male",
+    "review": {
+      "notes": "Hips stay high while elbows bend to lower the head toward the floor.",
+      "sha256": "75fea9bc007777ff1379ed61ca49a48cc28486846076ba920d835dc76ab87c03"
+    }
+  },
+  {
+    "name": "Hanging Leg Raise",
+    "equipment": "Pull Up Bar",
+    "athlete": "female",
+    "review": {
+      "notes": "Arms remain extended from the bar while both legs lift in front.",
+      "sha256": "54a92053cd7a769569f03b85ae1fe3360b857cd23dcb950a20b87bfc50f511fb"
+    }
+  },
+  {
+    "name": "Single Arm Dumbbell Bench Press",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Same loaded arm presses above the shoulder while feet stay planted.",
+      "sha256": "e89c2a315e92bcfb4cc4885deddaeba12b5eadafd2dbc3cdb35e7c4ab1b145c2"
+    }
+  },
+  {
+    "name": "Plank",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Lifts the knees and hips to align shoulders, hips and ankles on forearms and toes.",
+      "sha256": "ae4cfe8c304dd212f2a57a64f61c57276124809f9196f6231276acc4ed8ee4e0"
+    }
+  },
+  {
+    "name": "Band Row",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "Elastic band stays secured around the feet as handles pull from arm extension to the ribs.",
+      "sha256": "55053bd258d3c2cfea11af5997eb54c9abbe8ac760dc99204c87fc557ee95e03"
+    }
+  },
+  {
+    "name": "Weighted Push Up",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Plate stays flat across the upper back while the body lowers with control.",
+      "sha256": "2c4e10191eb92f1f9035939ea3b17140386de597addcd52a24618f212670e5f0"
+    }
+  },
+  {
+    "name": "Box Jump",
+    "equipment": "Box",
+    "athlete": "male",
+    "review": {
+      "notes": "Shows floor takeoff setup and landing with both feet on a stable plyo box.",
+      "sha256": "8bfee3dd9438272b481c0bed99344cecc12767f2837adae4549a2e58543831cb"
+    }
+  },
+  {
+    "name": "Barbell Lateral Lunge",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Bar stays back-racked as one hip shifts over the bent knee and opposite leg stays long.",
+      "sha256": "f5895c26bd8b38a0e32b8c69dbcadb141dc4af4c590c7a0ecaba350ce0a449d1"
+    }
+  },
+  {
+    "name": "EZ Bar Skull Crusher",
+    "equipment": "EZ Bar",
+    "athlete": "male",
+    "review": {
+      "notes": "The angled bar lowers toward the forehead by elbow flexion on a flat bench.",
+      "sha256": "e14b7833af866afb514e0424b08a10c0242a8fd457e848e9ccd01c52e0dd7b27"
+    }
+  },
+  {
+    "name": "Barbell Bulgarian Split Squat",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Rear instep stays supported as the athlete lowers over the planted front foot with the bar on the upper back.",
+      "sha256": "0be8c874ca0678087760ff0b31aacac97798419b44ec36730128f1695a4621a2"
+    }
+  },
+  {
+    "name": "Barbell Walking Lunge",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Bar stays on the upper back as the athlete moves from standing into a long lunge.",
+      "sha256": "35b8b65a09c90f4bba961131092503ebead90a80dd0b5ffd348bee685b9476d4"
+    }
+  },
+  {
+    "name": "Barbell Step Up",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Same back-racked bar and planted leading foot as the athlete steps to standing on the platform.",
+      "sha256": "084a4dee770b54df59def223b0641708bed8bfdcf5b21e468f63a9c4ab6eb924"
+    }
+  },
+  {
+    "name": "Band Goblet Squat",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "Band remains under both feet and at the chest as the hips descend with heels grounded.",
+      "sha256": "529f866f6e1581387050d37301f19ebbf70a4a5a666102d91ee8389b6fe5770d"
+    }
+  },
+  {
+    "name": "Seated Calf Raise",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "Knee pads stay on the thighs while both heels rise with the balls of the feet supported.",
+      "sha256": "1b106182ee225cd46d82d5324732108d8500516710b4365a75d070a9a3b191e1"
+    }
+  }
+]
