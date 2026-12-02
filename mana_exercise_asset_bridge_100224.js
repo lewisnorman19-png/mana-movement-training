@@ -328,7 +328,27 @@ wide-grip-seated-row`.trim().split(/\s+/));
     "Wide Grip Lat Pulldown",
     "Incline Machine Chest Press",
     "Machine Chest Fly",
-    "Barbell Seal Row"
+    "Barbell Seal Row",
+    "Band Chest Press",
+    "Smith Machine Incline Press",
+    "Band Triceps Pressdown",
+    "Smith Machine Romanian Deadlift",
+    "Safety Bar Squat",
+    "Smith Machine Split Squat",
+    "Cable Front Raise",
+    "Smith Machine Standing Calf Raise",
+    "Single Arm Band Row",
+    "Single Arm Cable Lateral Raise",
+    "Band Pulldown",
+    "Cable Kickback",
+    "Machine Hip Thrust",
+    "Single Leg Leg Press",
+    "Cable Crunch",
+    "Single Arm Cable Chest Press",
+    "DB Pullover",
+    "Decline Barbell Bench Press",
+    "Barbell Reverse Curl",
+    "Russian twist"
 ].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
 
   const clean = value =>
