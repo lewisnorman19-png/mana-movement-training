@@ -1228,9 +1228,9 @@
 
 
     window.dispatchEvent(
-      new CustomEvent(
-        "mana:profile-synced"
-      )
+      new CustomEvent("mana:profile-synced", {
+        detail: { source: "explicit-profile-save" }
+      })
     );
 
 
