@@ -3503,6 +3503,7 @@
 
 
     bindLocalEvents();
+    window.dispatchEvent(new Event("mana:strength-progress-rendered"));
 
   }
 

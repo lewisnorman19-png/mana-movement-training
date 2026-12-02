@@ -930,6 +930,7 @@
 
   function init() {
     installStyles();
+    window.addEventListener("mana:strength-progress-rendered", updateHistoryGraph);
     refresh();
 
     [
