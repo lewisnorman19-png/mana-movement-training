@@ -1668,6 +1668,7 @@
 
 
     updateCurrentProgramUI();
+    window.dispatchEvent(new Event("mana:home-ready"));
   }
 
 

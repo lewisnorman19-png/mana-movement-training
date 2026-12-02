@@ -1,18 +1,13 @@
 
 /* ============================================================
    MANA MOVEMENT — MOBILE HOME FINISH
-   BUILD 105068
+   BUILD 105069
 
    COMPLETE FILE REPLACEMENT:
    mana_home_mobile_finish_105031.js
 
    MOBILE HOME:
-   ManaLyfe heading is displayed in
-   three separate block-level lines:
-
-   Reset.
-   Rebuild.
-   Move Forward.
+   Styles the Home banners and positions the ManaLyfe panel below its icon.
 
    PRESERVES BUILD 105040:
    - Mana28 orange icon
@@ -26,7 +21,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105068";
+  const BUILD = "105069";
   const ID = "mana-home-css-" + BUILD;
 
   if (document.getElementById(ID)) return;
@@ -299,10 +294,7 @@
       }
 
       /* =====================================
-         MANA LYFE — THREE SEPARATE LINES
-
-         Each phrase has its own span.
-         display:block forces a new line.
+         MANA LYFE — LEGACY HEADING
          ===================================== */
 
       html body #manaV80Home
@@ -316,27 +308,6 @@
         max-width: calc(100% - 36px) !important;
 
         white-space: normal !important;
-        text-align: left !important;
-      }
-
-      html body #manaV80Home
-      #manaV80Life > h2
-      .mana-lyfe-line-105041 {
-        display: block !important;
-        width: 100% !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-
-        color: #FFFFFF !important;
-        -webkit-text-fill-color:
-          #FFFFFF !important;
-
-        font-size: inherit !important;
-        font-weight: inherit !important;
-        line-height: inherit !important;
-
-        white-space: nowrap !important;
         text-align: left !important;
       }
 
@@ -564,49 +535,6 @@
     }
   `;
 
-  /* =====================================================
-     FORCE EACH PHRASE TO ITS OWN LINE
-
-     Changes only the existing ManaLyfe
-     h2 content, not its button or handler.
-     ===================================================== */
-
-  function formatLyfeHeading() {
-    const heading = document.querySelector(
-      "#manaV80Home #manaV80Life > h2"
-    );
-
-    if (!heading) return;
-
-    const lines = heading.querySelectorAll(
-      ":scope > .mana-lyfe-line-105041"
-    );
-
-    if (
-      lines.length === 3 &&
-      lines[0].textContent === "Reset." &&
-      lines[1].textContent === "Rebuild." &&
-      lines[2].textContent === "Move Forward."
-    ) {
-      return;
-    }
-
-    const values = [
-      "Reset.",
-      "Rebuild.",
-      "Move Forward."
-    ];
-
-    heading.replaceChildren();
-
-    values.forEach(value => {
-      const line = document.createElement("span");
-      line.className = "mana-lyfe-line-105041";
-      line.textContent = value;
-      heading.appendChild(line);
-    });
-  }
-
   function install() {
     let style = document.getElementById(ID);
 
@@ -617,7 +545,6 @@
     }
 
     style.textContent = css;
-    formatLyfeHeading();
 
     window.MANA_HOME_MOBILE_BUILD = BUILD;
 
@@ -635,28 +562,5 @@
   } else {
     install();
   }
-
-  /* Reapply only if the original Home
-     script refreshes the Lyfe heading. */
-
-  window.addEventListener(
-    "pageshow",
-    formatLyfeHeading
-  );
-
-  window.addEventListener(
-    "mana:program-change",
-    () => setTimeout(formatLyfeHeading, 0)
-  );
-
-  document.addEventListener("click", event => {
-    if (event.target.closest?.("#manaV80HomeBtn")) {
-      setTimeout(formatLyfeHeading, 100);
-    }
-  });
-
-  [150, 450, 1000, 2000].forEach(delay => {
-    setTimeout(formatLyfeHeading, delay);
-  });
 
 })();

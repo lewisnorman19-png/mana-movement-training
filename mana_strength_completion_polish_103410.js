@@ -163,14 +163,14 @@
       }
 
       /* =========================================
-         CORE — PREMIUM GOLD
+         CORE PROGRESS
          ========================================= */
 
       #manaV993StrengthProgress
       .mana-v993-metric.mf450-core {
-        border: 1.5px solid ${GOLD} !important;
+        border: 1.5px solid var(--mana-orange, #FF7927) !important;
         background:
-          rgba(214,164,55,.09) !important;
+          rgba(255,121,39,.09) !important;
       }
 
       #manaV993StrengthProgress
@@ -180,14 +180,14 @@
       #manaV993StrengthProgress
       .mf450-core
       .mana-v993-metric-value {
-        color: ${GOLD} !important;
+        color: var(--mana-orange, #FF7927) !important;
       }
 
       #manaV993StrengthProgress
       .mf450-core
       .mana-v993-fill {
-        background: ${GOLD} !important;
-        background-color: ${GOLD} !important;
+        background: var(--mana-orange, #FF7927) !important;
+        background-color: var(--mana-orange, #FF7927) !important;
       }
 
       /* =========================================
@@ -439,7 +439,7 @@
 
   function tileHtml(type, amount, target) {
     const cardio = type === "cardio";
-    const color = cardio ? BLUE : GOLD;
+    const color = cardio ? BLUE : "var(--mana-orange, #FF7927)";
 
     const percent = Math.min(
       100,

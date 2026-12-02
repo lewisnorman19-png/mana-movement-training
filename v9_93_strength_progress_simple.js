@@ -1444,7 +1444,7 @@
       .mana-v993-kicker{
 
         color:
-          #d9bb55;
+          var(--mana-silver, #C1C6CE);
 
         font-size:
           10px;
@@ -1553,7 +1553,7 @@
       .mana-v993-period.active{
 
         background:
-          #f3d875;
+          var(--mana-orange, #FF7927);
 
         color:
           #111;
@@ -1634,7 +1634,7 @@
           5px;
 
         color:
-          #f3d875;
+          var(--mana-orange, #FF7927);
 
         font-size:
           24px;
@@ -1694,7 +1694,7 @@
           999px;
 
         background:
-          #f3d875;
+          var(--mana-orange, #FF7927);
 
       }
 
@@ -1766,7 +1766,7 @@
           #171408;
 
         color:
-          #f3d875;
+          var(--mana-orange, #FF7927);
 
       }
 
@@ -1821,7 +1821,7 @@
       .mana-v993-panel-kicker{
 
         color:
-          #c7a943;
+          var(--mana-orange, #FF7927);
 
         font-size:
           9px;
@@ -1910,7 +1910,7 @@
           5px;
 
         color:
-          #f3d875;
+          var(--mana-orange, #FF7927);
 
         font-size:
           17px;
@@ -1988,7 +1988,7 @@
       .mana-v993-row-value{
 
         color:
-          #f3d875;
+          var(--mana-orange, #FF7927);
 
         font-size:
           12px;
@@ -2884,7 +2884,7 @@
           Best estimated 1RM:
           <strong
             style="
-              color:#f3d875
+              color:var(--mana-orange, #FF7927)
             "
           >
             ${
