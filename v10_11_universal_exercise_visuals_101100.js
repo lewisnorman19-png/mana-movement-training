@@ -14,7 +14,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "101172";
+  const BUILD = "101173";
   const STYLE_ID = "mana-v10117-universal-exercise-style";
   const ROOT = "assets/exercises/";
   const GUIDE_ID = "manaV970FormGuide";
@@ -1994,7 +1994,7 @@
       return button;
     };
     if (frames) {
-      controls.append(poseButton("START", "start"), poseButton("FINISH", "finish"), play, replay, cue);
+      controls.append(play, replay, cue);
     } else {
       badge.hidden = true;
       controls.append(cue);
@@ -2105,6 +2105,7 @@
 
     player.pauseDemo =
       pause;
+    player.startDemo = () => { if (frames && !playing) begin(); };
 
     return player;
   }
@@ -2316,6 +2317,7 @@
 
     activePlayer =
       player;
+    player.startDemo?.();
   }
 
   function bindUniversalGuide() {
