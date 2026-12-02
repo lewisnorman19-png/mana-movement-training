@@ -1,0 +1,182 @@
+[
+  {
+    "name": "DB Deadlift",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Pair of dumbbells stays by the shins and thighs as the hips and knees extend to standing.",
+      "sha256": "67392184946e6f89a1022328c234e7a0b1fdecf52e383355a743b420caade221"
+    }
+  },
+  {
+    "name": "Bulgarian Split Squat",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Rear foot stays elevated on a flat bench while the front heel remains planted for both poses.",
+      "sha256": "88734e9eeeaafcecc35f05a631ac75c35c826277a9d2f94fe0a9a88df8a234c1"
+    }
+  },
+  {
+    "name": "Chest Supported Row",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Chest stays supported against the incline bench as both dumbbells are pulled to the ribs.",
+      "sha256": "8d055d2dcfcc5b20201b070ca34908bedb6ff0e89313fcc025deb1aed0ddc19e"
+    }
+  },
+  {
+    "name": "Dumbbell Step Up",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Lead foot is planted on the box for the start, then both feet are on the box at tall finish.",
+      "sha256": "5a780e3843b3b87f6e42054457a5603ba505947aa0bcaf1b53b311927cac6992"
+    }
+  },
+  {
+    "name": "Dumbbell Concentration Curl",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Seated on a flat bench, the working upper arm stays braced against the inside thigh during the curl.",
+      "sha256": "d5d7df395c44b5948a7c1414a2d953905ab661da3c3488b42de126dbfdfbcb1a"
+    }
+  },
+  {
+    "name": "Dumbbell Lateral Lunge",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Step to the side and sit over the bent leg while the other leg stays long and both heels stay down.",
+      "sha256": "4e748c8ddfeb676c3441f0626d66bd9314d833f3d7374b497651016b5002a14d"
+    }
+  },
+  {
+    "name": "DB Floor Press",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Upper arms start at floor level and press the two dumbbells vertically, with feet planted.",
+      "sha256": "85c74f96f323388a88484965d1842dc5c4f394a910abfcdb7df92ffd6ed54035"
+    }
+  },
+  {
+    "name": "DB Hip Thrust",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Upper back stays supported on the bench as the hips lift with a dumbbell secured across the pelvis.",
+      "sha256": "344beb27b2393ac7b7adda433a890786210ccf9f1293ed7006055421ba0ca0c6"
+    }
+  },
+  {
+    "name": "DB Overhead Triceps Extension",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "One dumbbell is held in both hands and lowers behind the head by bending the elbows.",
+      "sha256": "125a0f6a6a68ce2c669bcd2f92a7165dc71588b8556470860379b2f5668e1db4"
+    }
+  },
+  {
+    "name": "Kettlebell Goblet Squat",
+    "equipment": "Kettlebell",
+    "athlete": "female",
+    "review": {
+      "notes": "Single kettlebell stays at the chest as hips descend with heels planted.",
+      "sha256": "5cd668da98266a8f0dea1dc563884b7510443bb86f723648cce89f088c5baf11"
+    }
+  },
+  {
+    "name": "Romanian Deadlift",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Bar stays close to the legs while hips hinge back and knees remain softly bent.",
+      "sha256": "cb2f9c8b90fde861722d6f9110065c4c741f73da4fd55acfbc4408a19c8a7bf6"
+    }
+  },
+  {
+    "name": "Dumbbell Walking Lunge",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Dumbbells stay at the sides from upright stance to a long lunge with front heel planted.",
+      "sha256": "79beae18807a7fe064e85f7413749e88c21088e8f9c8d0144cea76c381ff4603"
+    }
+  },
+  {
+    "name": "Kettlebell Deadlift",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "Both hands hold a single centered kettlebell from the floor to upright lockout.",
+      "sha256": "fe5f284a3c36c35b26138681ad64745a658db25a77a07ee5b638c0a0618a9521"
+    }
+  },
+  {
+    "name": "Dumbbell Seated Calf Raise",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Dumbbells stay secured over thighs while both heels lift off the floor.",
+      "sha256": "dd5d37d56b35214d43f687b99614d08a3f57783451033069de66823677b56156"
+    }
+  },
+  {
+    "name": "Neutral Grip Dumbbell Bench Press",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Dumbbells move from chest level to above the shoulders with elbows tucked and a neutral grip.",
+      "sha256": "bc2a740be71f6deb92e22f5c265c5f7c0d46b5fbd7aeff58f9c44effdb692996"
+    }
+  },
+  {
+    "name": "Single Leg Calf Raise",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Supported balance with one foot off the floor. The standing heel lifts with the knee straight.",
+      "sha256": "6442db40b7c7c099966996d6f61616d362a8be230736dd2f310e8f77deda8723"
+    }
+  },
+  {
+    "name": "Dumbbell Triceps Kickback",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "With one hand and knee braced on the bench, extend the working elbow behind the body.",
+      "sha256": "4dd412eca4fb2ed720d99fce136affc8b964a9b30c892903198c3109493134a8"
+    }
+  },
+  {
+    "name": "Hip Flexor Stretch",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "From half kneeling, front foot and rear knee stay planted as the hips move forwards.",
+      "sha256": "870b8e487c7cdaf6c4dcb956cd8b08c3cf72d70b4baab5fca858a802ba4c79dc"
+    }
+  },
+  {
+    "name": "Dumbbell Bent Over Row",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Both dumbbells move from hanging arms to the ribs while the hip hinge is maintained.",
+      "sha256": "86b8aa36a395886d91a1363c3aa21034ab6db6ac620d6b8011ff601a0c69dc83"
+    }
+  },
+  {
+    "name": "Single Leg Hip Hinge",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Hinge over the weight-bearing leg with the opposite leg extending behind for balance.",
+      "sha256": "72af593d30aed08420b5fa05f03906b0b8c73ac6dc0d11840bf9316cfc0b3da2"
+    }
+  }
+]

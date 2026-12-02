@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Single Arm Dumbbell Shoulder Press",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Same arm presses one dumbbell from shoulder height to overhead while the body stays upright.",
+      "sha256": "a81f0859bb78ed6395663b61184e53707ac4102e387eb3e07ca6e25da886b9e1"
+    }
+  },
+  {
+    "name": "Bench Dip",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Hands stay on the bench and feet stay flat as hips lower close to the edge.",
+      "sha256": "d8952984edff9c0e5af32b02f81ade44f185460cfcc6a6e3771721d27d0b6396"
+    }
+  },
+  {
+    "name": "Dumbbell Preacher Curl",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Upper arms stay supported by the preacher pad as the dumbbells curl.",
+      "sha256": "3474890f80a34377cd51bece5e80c2ef14f5d94f009eccf5430c479e95bf45b5"
+    }
+  },
+  {
+    "name": "Open Book",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Top arm opens with rotation through the upper torso while the knees stay stacked.",
+      "sha256": "00c66cf3e5ef5ce182316aab07a6d8afa80688e026f3d1d3848e29c58d364ab6"
+    }
+  },
+  {
+    "name": "Kettlebell Hammer Curl",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "Two kettlebells curl with thumbs up and elbows at the sides.",
+      "sha256": "bfc3b373a263e2b10ea4754accbbc9c8eb182b709ce41e6cc719dd750ec53e5e"
+    }
+  },
+  {
+    "name": "Decline Push Up",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Both feet remain on the bench while the chest lowers between the hands.",
+      "sha256": "183dbdb2f7ae01e8851eb71a80176aea644dc92667c7c6b32f879761a096da91"
+    }
+  },
+  {
+    "name": "Pull Up",
+    "equipment": "Bodyweight",
+    "athlete": "male",
+    "review": {
+      "notes": "Overhand hang advances to chin above the bar with both feet still suspended.",
+      "sha256": "a88f3498241f486dce821b6673b44b9627c2b2cd0329c7167d1e988b80862da4"
+    }
+  },
+  {
+    "name": "Side Plank",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "From side-lying, lift the hips on the forearm and stacked feet.",
+      "sha256": "e0eaf70db731cc43a7a4a357c99858a7435e590e1076689dfd7653d8ffaee6b9"
+    }
+  },
+  {
+    "name": "Parallel Bar Dip",
+    "equipment": "Bodyweight",
+    "athlete": "male",
+    "review": {
+      "notes": "Arms move from straight support to a controlled elbow bend with feet clear of the floor.",
+      "sha256": "c1efbe017fa767c163be24d02ef6a522f527cd8d51ec21bff654c3ea8c0bd189"
+    }
+  },
+  {
+    "name": "Hip Hinge",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "From standing, hips move back with feet planted, soft knees and a neutral back.",
+      "sha256": "6ece6daa9c3670b0e41ba8f6ffbf07ba6ba85825d3f5466b7fed0728bd84e573"
+    }
+  },
+  {
+    "name": "Incline Barbell Bench Press",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Incline bench remains fixed as the bar travels from upper chest to above the shoulders.",
+      "sha256": "18111da951004d6190e3c3d37f70e6f67f4a3160bf2598d3c7162c5984ed7e3a"
+    }
+  },
+  {
+    "name": "Front Squat",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Bar stays at the front of the shoulders with high elbows, stable heels and knees following the toes.",
+      "sha256": "d9759dcd8aa5e6965bf296e3438193a6e990e19019da75768ae2d6245cf04416"
+    }
+  },
+  {
+    "name": "Kettlebell Sumo Deadlift",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "Wide stance and centered kettlebell stay consistent from floor pickup to upright lockout.",
+      "sha256": "36e1bd615c9fa6acea3d8dff47c270be5ad62094ef6b7c47596181d6f60939f7"
+    }
+  },
+  {
+    "name": "Box Squat",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Back-racked bar stays steady as the hips descend to the box with both feet planted.",
+      "sha256": "db0b96d68a7c540a1b09aedf8afeb985c2fb783dfd11f30f75ed8aa2926c27b7"
+    }
+  },
+  {
+    "name": "Good Morning",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Bar stays on the upper back while hips hinge backward and knees remain softly flexed.",
+      "sha256": "c54e182ce1fc335fbc62c47f53998e388a44141e45eca54e787a0b64fb1b9539"
+    }
+  },
+  {
+    "name": "Hamstring Stretch",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Seated with one leg extended, hinge toward the straight leg while the other knee remains bent.",
+      "sha256": "054623411f8420d4608e28595996b5018b9bb546d38352a50cd0bc8dc523fc90"
+    }
+  },
+  {
+    "name": "Farmer Carry",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Two dumbbells stay down by the sides as the athlete takes a controlled step with an upright torso.",
+      "sha256": "05a27e07f71eb174f3936f4b814b34b3284333690e19b4ab67fa100402e5f4bc"
+    }
+  },
+  {
+    "name": "Calf Stretch",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Hands brace on the wall while the lead knee bends and the rear heel stays down.",
+      "sha256": "d57e457a6d9267d6335b4d9c7b0dffb24188a4f007a63ba4c4b0fc51c740e1de"
+    }
+  },
+  {
+    "name": "Dumbbell Spider Curl",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Chest stays supported on an incline bench as both elbows curl from hanging arms.",
+      "sha256": "1eb7ca1e7d3f396aa8f9cb0e6d33878788f1a0d3d51d0946e46ab2a3788169e8"
+    }
+  },
+  {
+    "name": "Barbell Floor Press",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "With feet planted and shoulders on the floor, press the bar from bent elbows to extension.",
+      "sha256": "ceef3c646627eae5bfea12708145558e8bdeb6d6a46725d73357727f75ef3e4c"
+    }
+  }
+]
