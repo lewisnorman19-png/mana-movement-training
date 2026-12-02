@@ -1,7 +1,7 @@
 
 /*
  MANA MOVEMENT
- CLIENT EXERCISE CARDS — BUILD 100236
+ CLIENT EXERCISE CARDS — BUILD 100237
 
  COMPLETE FILE REPLACEMENT:
  mana_exercise_demo_layer_fix_100228.js
@@ -27,8 +27,8 @@
 (() => {
   "use strict";
 
-  const BUILD = "100236";
-  const STYLE_ID = "mana-alternatives-100236";
+  const BUILD = "100237";
+  const STYLE_ID = "mana-alternatives-100237";
   const GUIDE_ID = "manaV970FormGuide";
 
   if (
@@ -80,8 +80,8 @@
   }
 
   function displayName(name) {
-    return findExercise(name)?.name ||
-      clean(name);
+    return clean(findExercise(name)?.name || name)
+      .replace(/\bDB\b/gi, "Dumbbell");
   }
 
   function isCoach(card) {
@@ -287,14 +287,14 @@
       };
     }
 
-    if (/shoulder|deltoid/.test(muscle)) {
+    if (/shoulder|deltoid|rear delt/.test(muscle)) {
       return {
         muscle: "shoulders",
         target: "Shoulders"
       };
     }
 
-    if (/back|lat/.test(muscle)) {
+    if (/back|lat|trap/.test(muscle)) {
       return {
         muscle: "back",
         target: "Back + Lats"
@@ -308,7 +308,7 @@
       };
     }
 
-    if (/quad/.test(muscle)) {
+    if (/quad|adductor|lower body/.test(muscle)) {
       return {
         muscle: "quads",
         target: "Quadriceps + Glutes"
@@ -336,6 +336,9 @@
       };
     }
 
+    if (/core|grip/.test(muscle)) return { muscle: "core", target: clean(record.primaryMuscle) };
+    if (/full body|recovery/.test(muscle)) return { muscle: "fullbody", target: clean(record.primaryMuscle) };
+    if (/hips/.test(muscle)) return { muscle: "posterior", target: clean(record.primaryMuscle) };
     return null;
   }
 
@@ -353,9 +356,7 @@
       record.primaryMuscle ||
       "";
 
-    const image = api?.muscleAssets?.[
-      info.muscle
-    ];
+    const image = api?.muscleAssets?.[info.muscle] || api?.muscleAssets?.fullbody;
 
     if (isCoach(card)) {
       const text = card.querySelector(
@@ -369,8 +370,8 @@
       if (text) text.textContent = label;
 
       if (picture && image) {
-        picture.src = image;
-        picture.alt = label;
+        if (picture.getAttribute("src") !== image) picture.src = image;
+        if (picture.alt !== label) picture.alt = label;
       }
 
       const button = card.querySelector(
@@ -400,8 +401,8 @@
       if (text) text.textContent = label;
 
       if (picture && image) {
-        picture.src = image;
-        picture.alt = label;
+        if (picture.getAttribute("src") !== image) picture.src = image;
+        if (picture.alt !== label) picture.alt = label;
       }
 
       area.dataset.manaExercise =
@@ -729,7 +730,7 @@
             document.createElement("option");
 
           option.value = choice;
-          option.textContent = choice;
+          option.textContent = displayName(choice);
 
           select.appendChild(option);
         }
