@@ -1,7 +1,7 @@
 
 /* ============================================================
    MANA MOVEMENT — MOBILE HOME FINISH
-   BUILD 105057
+   BUILD 105058
 
    COMPLETE FILE REPLACEMENT:
    mana_home_mobile_finish_105031.js
@@ -26,7 +26,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105057";
+  const BUILD = "105058";
   const ID = "mana-home-css-" + BUILD;
 
   if (document.getElementById(ID)) return;
@@ -37,6 +37,13 @@
     button#manaV80Strength::before {
       content: none !important;
       display: none !important;
+    }
+
+    /* The mobile footer divider reuses the old selected badge. */
+    html body #manaV80Home
+    button#manaV80Strength::after {
+      border: 0 !important;
+      border-radius: 0 !important;
     }
 
     @media (max-width:600px) {
