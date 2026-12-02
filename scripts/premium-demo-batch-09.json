@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Barbell Glute Bridge",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Shoulders and feet stay planted as the hips lift the barbell.",
+      "sha256": "a0a73d5410b4e60a92986b5a34e1289d6af3b68f441dccc1ab0b06675ff2e788"
+    }
+  },
+  {
+    "name": "Kettlebell Floor Press",
+    "equipment": "Kettlebell",
+    "athlete": "female",
+    "review": {
+      "notes": "One kettlebell travels from bent elbow to directly above the shoulder.",
+      "sha256": "feceaead63ce24bf95ce09100b1e3e94a1076241e5fceb88345d87b4eb6fbee2"
+    }
+  },
+  {
+    "name": "Dumbbell Squeeze Press",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Dumbbells remain together as they travel from chest to arm extension.",
+      "sha256": "be4ecf79745bbe54c8ca8c9fd3b455512e3e5b5ce76f1df68ded4feb5660a78e"
+    }
+  },
+  {
+    "name": "Close Grip Bench Press",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Shoulder-width grip lowers the bar from arm extension toward the chest.",
+      "sha256": "6f390f66102c5fad8507eac0bb23bc2455012ff4ee50045e79ffdf6034866fba"
+    }
+  },
+  {
+    "name": "Cable Chest Fly",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "Both cable handles sweep from an open arm position toward the chest line.",
+      "sha256": "118bb80d71eab5f01596f6f86d2cb6de7eb37fc673aa374f6ed2e7bc6ba772d0"
+    }
+  },
+  {
+    "name": "Hip Thrust",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Shoulder blades stay supported on the bench while the barbell rises with the hips.",
+      "sha256": "6bb253029e7b8f4fbf1cbf9d9841057c98482b89d495b783dc4dcdac7fb84e06"
+    }
+  },
+  {
+    "name": "Cable Pull Through",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "A hip hinge becomes upright standing while the low pulley rope remains between the legs.",
+      "sha256": "b9418ecf5fa09d2b4c3525d5d10e965737ea67508af0355d1afdc4f4f3d1421c"
+    }
+  },
+  {
+    "name": "Cable Wood Chop",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "Both hands guide the high cable diagonally toward the opposite hip.",
+      "sha256": "d1de94af64c91e3970ad8e539b9f01a46c4bca1c6a169a4d13d0fe17076f8154"
+    }
+  },
+  {
+    "name": "45 Degree Back Extension",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "Feet remain anchored on the angled bench while the torso rises from the hip hinge.",
+      "sha256": "b1ac718c4a278d0bb1321f9da6b3481e11b4cd0fa4a0dd343c1429c0bc321173"
+    }
+  },
+  {
+    "name": "Machine Preacher Curl",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "Upper arms stay supported on the preacher pad while the machine lever curls up.",
+      "sha256": "691888f039f3e20e3104c5e9ea4dacaf4d5e226c681e5e2e648359936cc95828"
+    }
+  },
+  {
+    "name": "Standing Cable Chest Press",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "Both cable handles travel from chest height to forward arm extension in a split stance.",
+      "sha256": "9c13b4695da1476154d749810defd97e43a25f6944d96bdeeb458918838c451a"
+    }
+  },
+  {
+    "name": "Prone Lat Pull",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "From prone, the elbows draw down beside the ribs while the legs remain supported.",
+      "sha256": "60b9bb4cdf08a51e38ac3185b84ebe54576b52c274163bac0651b6881a357aef"
+    }
+  },
+  {
+    "name": "Kettlebell Halo",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "The two-handed kettlebell grip moves from one side of the head to the other.",
+      "sha256": "07a0d5b07fa65ed1697366c8e3b8b4b98f0ff692687aa3ecc802d7e96cf0a52e"
+    }
+  },
+  {
+    "name": "Kettlebell Swing",
+    "equipment": "Kettlebell",
+    "athlete": "female",
+    "review": {
+      "notes": "The kettlebell moves from the hip hinge to chest height as the hips extend.",
+      "sha256": "07e48be0f783b0e111fe49303e711c1f83b868fa754f8851f36e8d7261b17435"
+    }
+  },
+  {
+    "name": "Kettlebell Pullover",
+    "equipment": "Kettlebell",
+    "athlete": "male",
+    "review": {
+      "notes": "Both hands move the kettlebell from above the chest toward an overhead reach.",
+      "sha256": "2493bbdacf499037d167e8c7b03e44c1fd877d44a27ebab383bbd60f3f1caaed"
+    }
+  },
+  {
+    "name": "Kettlebell Clean",
+    "equipment": "Kettlebell",
+    "athlete": "female",
+    "review": {
+      "notes": "One kettlebell moves from a low hinge into the front-rack position.",
+      "sha256": "15d1654eb4a9f90e0c7d185b3b2e4e1ac261f35d3190832eb3d6724e66cadfff"
+    }
+  },
+  {
+    "name": "Seated Cable Row",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "Feet stay braced as the low cable handle moves from extended arms toward the ribs.",
+      "sha256": "edad763eeadb351fa77a19c49b522690179bf07fd8d648827ae7475818d436eb"
+    }
+  },
+  {
+    "name": "Single Arm Lat Pulldown",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "The high cable handle lowers toward one shoulder as the elbow pulls down.",
+      "sha256": "a7ac0f7fc46e4f62a9bd9a609f726fc825fdeaac1c667a8348b11ea7df05eba4"
+    }
+  },
+  {
+    "name": "Single Arm Cable Row",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "The same hand draws the cable handle to the ribs without changing the split stance.",
+      "sha256": "83b53aa235020e478af70a87812111db745214fa5eaf4206347c01398bf107c6"
+    }
+  },
+  {
+    "name": "Pallof Press",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "Both hands extend forward while the cable pulls from the side.",
+      "sha256": "60d34d3ae6730748f3cc0766d8da2a91614c2efee6a8abb4acbef96a8f7e6e2a"
+    }
+  }
+]
