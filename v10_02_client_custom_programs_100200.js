@@ -217,7 +217,7 @@
         margin:5px 0;
       }
       .m1002-kicker{
-        color:#ff8126!important;
+        color:var(--mana-orange, #FF7927)!important;
         font-size:10px;
         font-weight:900;
         letter-spacing:.1em;
@@ -256,7 +256,7 @@
         font-size:12px;
       }
       .m1002-pill{
-        color:#ff8126;
+        color:var(--mana-orange, #FF7927);
         border:1px solid #794521;
         border-radius:20px;
         padding:6px 9px;
@@ -346,8 +346,8 @@
         font-weight:800;
       }
       #${MODAL} .m1002-weeks button.active{
-        border-color:#ff8126;
-        color:#ff8126;
+        border-color:var(--mana-orange, #FF7927);
+        color:var(--mana-orange, #FF7927);
         background:#261c16;
       }
       #${MODAL} .m1002-primary,
@@ -357,7 +357,7 @@
         min-height:46px;
         padding:12px;
         margin-top:11px;
-        background:#ff8126!important;
+        background:var(--mana-orange, #FF7927)!important;
         border:0;
         border-radius:11px;
         color:#141414!important;
@@ -392,7 +392,7 @@
       #${MODAL} .m1002-dot.active{
         width:24px;
         border-radius:8px;
-        background:#ff8126;
+        background:var(--mana-orange, #FF7927);
       }
       #${MODAL} .m1002-carousel{
         display:flex;
@@ -431,7 +431,7 @@
         margin-bottom:6px;
       }
       #${MODAL} .mana-v64-target{
-        color:#ff8126!important;
+        color:var(--mana-orange, #FF7927)!important;
         font-size:12px;
       }
       #${MODAL} .m1002-muscle{
@@ -475,7 +475,7 @@
         background:#241b16;
         border:1px solid #714324;
         border-radius:10px;
-        color:#ff8126;
+        color:var(--mana-orange, #FF7927);
         font-size:11px;
         font-weight:900;
       }
@@ -516,8 +516,8 @@
         font-weight:900;
       }
       #${MODAL} .mana-v64-check.done{
-        background:#ff8126;
-        border-color:#ff8126;
+        background:var(--mana-orange, #FF7927);
+        border-color:var(--mana-orange, #FF7927);
         color:#111;
       }
       #${MODAL} .m1002-tick-all{
@@ -525,14 +525,14 @@
         padding:11px;
         margin-top:13px;
         background:#261d16;
-        border:1px solid #ff8126;
+        border:1px solid var(--mana-orange, #FF7927);
         border-radius:11px;
-        color:#ff8126;
+        color:var(--mana-orange, #FF7927);
         font-size:12px;
         font-weight:900;
       }
       #${MODAL} .m1002-tick-all.done{
-        background:#ff8126;
+        background:var(--mana-orange, #FF7927);
         color:#111;
       }
       #${MODAL} .m1002-nav{
@@ -552,8 +552,8 @@
       }
       #${MODAL} .m1002-nav button.next{
         background:#241b15;
-        border-color:#ff8126;
-        color:#ff8126;
+        border-color:var(--mana-orange, #FF7927);
+        color:var(--mana-orange, #FF7927);
       }
       #${MODAL} .m1002-status{
         color:#b3bac4;
@@ -595,8 +595,8 @@
         font-weight:900;
       }
       #${MODAL} .m1002-finisher-option.done{
-        border-color:#ff8126!important;
-        color:#ff8126!important;
+        border-color:var(--mana-orange, #FF7927)!important;
+        color:var(--mana-orange, #FF7927)!important;
       }
       #${MODAL} .m1002-finisher-panel,
       #${MODAL} .m1002-feedback{
@@ -624,8 +624,8 @@
       }
       #${MODAL} .m1002-options button.active,
       #${MODAL} .m1002-rating button.active{
-        border-color:#ff8126;
-        color:#ff8126;
+        border-color:var(--mana-orange, #FF7927);
+        color:var(--mana-orange, #FF7927);
         background:#2a201a;
       }
       #${MODAL} .m1002-rating{
@@ -667,10 +667,10 @@
       #${MODAL} .m1002-core-item input{
         width:20px;
         height:20px;
-        accent-color:#ff8126;
+        accent-color:var(--mana-orange, #FF7927);
       }
       #${MODAL} .m1002-saved{
-        color:#ff8126;
+        color:var(--mana-orange, #FF7927);
         font-size:12px;
         font-weight:800;
         margin:10px 0;
@@ -685,10 +685,10 @@
         width:68px;
         height:68px;
         margin:4px auto 12px;
-        border:2px solid #ff8126;
+        border:2px solid var(--mana-orange, #FF7927);
         border-radius:50%;
         background:#251b15;
-        color:#ff8126;
+        color:var(--mana-orange, #FF7927);
         font-size:32px;
       }
       #${MODAL} .m1002-summary-grid{
