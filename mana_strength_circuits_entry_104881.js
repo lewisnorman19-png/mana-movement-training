@@ -489,7 +489,7 @@
       }
 
       #${SHELL}.${CIRCUIT}
-      #${CONTENT} .msc-overview-learn {
+      #${CONTENT} + .msc-overview-learn {
         display: none !important;
       }
 
@@ -497,7 +497,7 @@
          LEARNING BANNER — OVERVIEW ONLY
          ================================== */
 
-      ${root} #${CONTENT}
+      ${root} #${CONTENT} +
       .msc-overview-learn {
         width: 100% !important;
         margin: 16px 0 !important;
@@ -513,12 +513,12 @@
         box-shadow: none !important;
       }
 
-      ${root} #${CONTENT}
+      ${root} #${CONTENT} +
       .msc-overview-learn .msc-kicker {
         color: #FF7927 !important;
       }
 
-      ${root} #${CONTENT}
+      ${root} #${CONTENT} +
       .msc-overview-learn strong {
         color: #FFFFFF !important;
         -webkit-text-fill-color:
@@ -549,7 +549,7 @@
           font-size: 10px !important;
         }
 
-        ${root} #${CONTENT}
+        ${root} #${CONTENT} +
         .msc-overview-learn {
           padding: 15px !important;
         }

@@ -422,7 +422,7 @@
 
       /* Learning banner on Overview */
 
-      #${CONTENT} .msc-overview-learn {
+      #${CONTENT} + .msc-overview-learn {
         width: 100%;
         margin: 16px 0;
         padding: 18px;
@@ -435,7 +435,7 @@
         cursor: pointer;
       }
 
-      #${CONTENT} .msc-overview-learn strong {
+      #${CONTENT} + .msc-overview-learn strong {
         display: block;
         color: #FFFFFF;
         font-size: 17px;
@@ -443,7 +443,7 @@
         margin-top: 5px;
       }
 
-      #${CONTENT} .msc-overview-learn small {
+      #${CONTENT} + .msc-overview-learn small {
         display: block;
         color: #C1C6CE;
         font-size: 11px;
@@ -811,24 +811,22 @@
      LEARNING — OVERVIEW ACCESS
      ===================================================== */
 
-  function addLearningCard() {
-    if (!strengthOpen() || learnSelected()) {
-      return;
-    }
+  function syncLearningCard() {
+    const holder = $(CONTENT);
+    if (!holder) return;
 
-    const overview = $(TABS)?.querySelector(
+    const overview = strengthOpen() && $(TABS)?.querySelector(
       '[data-v83-tab="overview"].active'
     );
+    const existing = holder.parentElement.querySelector(
+      ":scope > .msc-overview-learn"
+    );
 
-    const holder = $(CONTENT);
-
-    if (
-      !overview ||
-      !holder ||
-      holder.querySelector(".msc-overview-learn")
-    ) {
+    if (existing) {
+      existing.hidden = !overview;
       return;
     }
+    if (!overview) return;
 
     const card = document.createElement("button");
 
@@ -851,7 +849,7 @@
       </small>
     `;
 
-    holder.appendChild(card);
+    holder.after(card);
   }
 
   function openLearning() {
@@ -898,6 +896,8 @@
   }
 
   function onNavigation() {
+    syncLearningCard();
+
     if (!strengthOpen()) {
       stopTimer();
       return;
@@ -917,10 +917,6 @@
     } else {
       stopTimer();
       mode = "circuits";
-
-      [0, 120, 340].forEach(delay => {
-        setTimeout(addLearningCard, delay);
-      });
     }
   }
 
