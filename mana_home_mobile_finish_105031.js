@@ -1,7 +1,7 @@
 
 /* ============================================================
    MANA MOVEMENT — MOBILE HOME FINISH
-   BUILD 105056
+   BUILD 105057
 
    COMPLETE FILE REPLACEMENT:
    mana_home_mobile_finish_105031.js
@@ -26,7 +26,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105056";
+  const BUILD = "105057";
   const ID = "mana-home-css-" + BUILD;
 
   if (document.getElementById(ID)) return;
@@ -331,6 +331,12 @@
 
         white-space: nowrap !important;
         text-align: left !important;
+      }
+
+      /* The program selector rebuilds the card with a grid panel. */
+      html body #manaV80Home
+      #manaV80Life > .mana-selection-panel {
+        grid-template-rows: minmax(72px, auto) auto 1fr auto !important;
       }
 
       /* SILVER DESCRIPTION */
