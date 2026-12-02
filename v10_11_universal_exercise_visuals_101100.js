@@ -14,7 +14,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "101170";
+  const BUILD = "101172";
   const STYLE_ID = "mana-v10117-universal-exercise-style";
   const ROOT = "assets/exercises/";
   const GUIDE_ID = "manaV970FormGuide";
@@ -23,6 +23,7 @@
   let refreshing = false;
   let observer = null;
   let activePlayer = null;
+  let guideRequest = 0;
 
   const MUSCLE_ASSETS = {
     chest: ROOT + "muscle-chest.png",
@@ -1729,7 +1730,7 @@
     );
   }
 
-  function loadDemo(
+  function loadLegacyDemo(
     exercise
   ) {
     return new Promise(
@@ -1807,6 +1808,23 @@
           );
       }
     );
+  }
+
+  async function loadDemo(exercise) {
+    const assets = window.MANA_EXERCISE_ASSETS;
+    const pkg = assets?.packageFor?.(exercise.name);
+    if (!pkg) return null;
+    if (pkg.format === "paired") return loadLegacyDemo({ ...exercise, demo: pkg.path });
+    if (pkg.format !== "separate") return null;
+    const loadFrame = path => new Promise(resolve => {
+      const img = new Image();
+      const timer = setTimeout(() => resolve(null), 8000);
+      img.onload = () => { clearTimeout(timer); resolve(path); };
+      img.onerror = () => { clearTimeout(timer); resolve(null); };
+      img.src = path;
+    });
+    const [start, finish] = await Promise.all([loadFrame(pkg.start), loadFrame(pkg.finish)]);
+    return start && finish ? { start, finish } : null;
   }
 
   async function createPlayer(
@@ -1893,7 +1911,7 @@
           </strong>
 
           <span>
-            ${exercise.cue}
+            See the coaching points below.
           </span>
 
         </div>
@@ -1967,11 +1985,20 @@
     cue.textContent =
       exercise.cue;
 
-    controls.append(
-      play,
-      replay,
-      cue
-    );
+    const poseButton = (label, pose) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "m10111-control";
+      button.textContent = label;
+      button.onclick = () => { pause(); setPose(pose); };
+      return button;
+    };
+    if (frames) {
+      controls.append(poseButton("START", "start"), poseButton("FINISH", "finish"), play, replay, cue);
+    } else {
+      badge.hidden = true;
+      controls.append(cue);
+    }
 
     player.append(
       stage,
@@ -2072,15 +2099,8 @@
     replay.onclick =
       () => {
         pause();
-
-        setPose(
-          "start"
-        );
-
-        setTimeout(
-          begin,
-          70
-        );
+        setPose("start");
+        begin();
       };
 
     player.pauseDemo =
@@ -2129,6 +2149,7 @@
   }
 
   function closeUniversalGuide() {
+    guideRequest++;
     activePlayer
       ?.pauseDemo
       ?.();
@@ -2151,13 +2172,15 @@
   async function openUniversalGuide(
     name
   ) {
-    const modal =
-      ensureGuideModal();
-
-    const exercise =
-      resolveExercise(
-        name
-      );
+    const request = ++guideRequest;
+    activePlayer?.pauseDemo?.();
+    activePlayer = null;
+    const modal = ensureGuideModal();
+    const record = window.MANA_EXERCISE_REGISTRY?.resolve?.(name);
+    const exercise = resolveExercise(record?.name || name);
+    if (record?.coachingCue) exercise.cue = record.coachingCue;
+    if (record?.primaryMuscle) exercise.target = record.primaryMuscle;
+    const escapeText = value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]);
 
     const info =
       guideInfo(
@@ -2186,13 +2209,13 @@
             <div
               class="m10116-title"
             >
-              ${exercise.name}
+              ${escapeText(exercise.name.replace(/\bDB\b/gi, "Dumbbell"))}
             </div>
 
             <div
               class="m10116-subtitle"
             >
-              ${exercise.target}
+              ${escapeText(exercise.target)}
             </div>
 
           </div>
@@ -2271,11 +2294,8 @@
         exercise
       );
 
-    if (
-      !modal.classList.contains(
-        "open"
-      )
-    ) {
+    if (request !== guideRequest || !modal.classList.contains("open")) {
+      player.pauseDemo?.();
       return;
     }
 
