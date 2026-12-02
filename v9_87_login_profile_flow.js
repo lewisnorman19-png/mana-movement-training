@@ -1112,6 +1112,7 @@
 
 
     window.openManaProfile();
+    window.dispatchEvent(new CustomEvent("mana:profile-review-open"));
 
 
     [
