@@ -34,7 +34,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105006";
+  const BUILD = "105101";
   const FLAG = "MANA_COACH_NAV_105006";
   const STYLE = "manaCoachNavStyle105006";
 
@@ -200,9 +200,9 @@
 
     if (!nav || !coachOpen()) return;
 
-    nav.classList.add(
-      "mana-nav-controlled-105006"
-    );
+    if (!nav.classList.contains("mana-nav-controlled-105006")) {
+      nav.classList.add("mana-nav-controlled-105006");
+    }
 
     const active =
       detailOpen()
@@ -225,15 +225,14 @@
         chosen
       );
 
+      // Build 105101: do not write an unchanged observed attribute.
+      // Rewriting aria-current can requeue the navigation observer.
       if (chosen) {
-        button.setAttribute(
-          "aria-current",
-          "page"
-        );
-      } else {
-        button.removeAttribute(
-          "aria-current"
-        );
+        if (button.getAttribute("aria-current") !== "page") {
+          button.setAttribute("aria-current", "page");
+        }
+      } else if (button.hasAttribute("aria-current")) {
+        button.removeAttribute("aria-current");
       }
     });
   }
