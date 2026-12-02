@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Machine Shrug",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The shoulders elevate while arms stay straight at the sides.",
+      "sha256": "ab543d052f999390eb75649f7d9999f97d1d854a623edfb37d873603a8bdba43"
+    }
+  },
+  {
+    "name": "Machine Triceps Extension",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The upper arms stay supported while elbows extend through the machine arc.",
+      "sha256": "099801ae14f506498601f8fac97623a0f2440e44df15eea4c2b7b40cffe38e2d"
+    }
+  },
+  {
+    "name": "Overhead Triceps Extension",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "Upper arms point upward while the athlete extends the elbows overhead.",
+      "sha256": "22da8f0653b72ff02d3d13c8cd0236f5db79be0d4be9dc46d380fb81ca13e05d"
+    }
+  },
+  {
+    "name": "Reverse Hyperextension",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The torso stays on the pad as both legs rise into line with it.",
+      "sha256": "82c88e7e78d21790c5b9ac77bbfed79a18cf7a97194232f21ffe87c5efa5205d"
+    }
+  },
+  {
+    "name": "Rower",
+    "equipment": "Rower",
+    "athlete": "male",
+    "review": {
+      "notes": "The catch shows bent knees and straight arms. The finish shows extended legs and the handle at the lower ribs.",
+      "sha256": "075794502c32518a698e72691b486d11ed2d1569e4082a26a42b45ceb0afd0ff"
+    }
+  },
+  {
+    "name": "Seated Hamstring Curl",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "With thighs supported, both knees flex to draw the roller down and back.",
+      "sha256": "9d1f46e5881590043904c7722ae5d34a41def6ed4731d8d7578c94164c1ef7ee"
+    }
+  },
+  {
+    "name": "Single Arm Machine Row",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The same working arm reaches and then rows back. The other hand rests on the machine.",
+      "sha256": "6fd195ab83304e9cafc9ab69ce1f57f12f58b228a96ddad9b20e4b0ee5f0bd65"
+    }
+  },
+  {
+    "name": "Single Leg Lying Hamstring Curl",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "One leg stays long while the working knee flexes against the roller.",
+      "sha256": "b26632fbf201546df19950b20ebd5f77606857af7d1fa50d366599589900bee0"
+    }
+  },
+  {
+    "name": "Single Leg Seated Hamstring Curl",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The working leg curls the roller under the seat. The other foot stays clear of the roller.",
+      "sha256": "e2fee28af870839f196c2528b852176ed9e0cb09cf8c63c8d5a95de5719479d3"
+    }
+  },
+  {
+    "name": "Sled Push",
+    "equipment": "Sled",
+    "athlete": "female",
+    "review": {
+      "notes": "The athlete maintains a forward lean and two-hand grip as the leading and trailing feet switch.",
+      "sha256": "43bdf200e3ad064e3d6ac19dc6dba9b066d80b754769440a127423dec5a67b9f"
+    }
+  },
+  {
+    "name": "Smith Machine Decline Press",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The decline bench supports the athlete with feet anchored while the guided bar lowers toward the chest.",
+      "sha256": "0119e9468fdc334a7cdc9b9680f62c263b9fa3bcb1f6bd43945e5ba4a17eeab3"
+    }
+  },
+  {
+    "name": "Stationary Bike",
+    "equipment": "Bike",
+    "athlete": "female",
+    "review": {
+      "notes": "The athlete stays seated with hands on fixed bars as the visible foot rises through the pedal stroke.",
+      "sha256": "22dc4d0eddbab7031f46cb7bd90467d235405dda92160c7efaf5cf75e6dc3721"
+    }
+  },
+  {
+    "name": "T Bar Row",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "The bar stays anchored as the athlete rows the loaded end toward the torso.",
+      "sha256": "cd1e34bd58263b9b5ead006ea9cfab5565b34802e6f1b252940e274ef613344d"
+    }
+  },
+  {
+    "name": "Treadmill Walk",
+    "equipment": "Treadmill",
+    "athlete": "female",
+    "review": {
+      "notes": "The level deck stays fixed while the legs alternate through heel contact and toe-off.",
+      "sha256": "6c502e9d1655214b5a55bdf18e9bf84b1ee407cebbdfb8ff8615c856b1483d57"
+    }
+  }
+]
