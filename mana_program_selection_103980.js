@@ -681,32 +681,8 @@
     installStyles();
     connect();
 
-    [100, 450, 950, 1650, 2400]
-      .forEach(ms => {
-        setTimeout(connect, ms);
-      });
-
-    document.addEventListener(
-      "click",
-      event => {
-        if (!(event.target instanceof Element)) {
-          return;
-        }
-
-        if (
-          event.target.closest(
-            "#manaV80HomeBtn,[data-program]"
-          )
-        ) {
-          setTimeout(connect, 1750);
-        }
-      }
-    );
-
-    window.addEventListener(
-      "pageshow",
-      connect
-    );
+    window.addEventListener("mana:home-ready", connect);
+    window.addEventListener("pageshow", connect);
 
     window.MANA_SELECTION_BUILD = "103982";
   }
