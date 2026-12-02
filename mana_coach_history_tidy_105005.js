@@ -31,7 +31,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105005";
+  const BUILD = "105099";
   const FLAG = "MANA_COACH_HISTORY_105005";
 
   if (window[FLAG]) return;
@@ -276,13 +276,22 @@
     timers = [];
   }
 
+  // Build 105099: release completed timer handles and stop retries
+  // once the detail screen closes. Keep all original retry checkpoints
+  // while visible because the coaching cards can arrive asynchronously.
   function schedule() {
     clearTimers();
 
     [150, 450, 900, 1400].forEach(delay => {
-      timers.push(
-        setTimeout(tidyHistory, delay)
-      );
+      const id = setTimeout(() => {
+        timers = timers.filter(timer => timer !== id);
+        if (!profileOpen()) {
+          // The initial click can precede opening; allow later checks.
+          return;
+        }
+        tidyHistory();
+      }, delay);
+      timers.push(id);
     });
   }
 
@@ -313,7 +322,7 @@
 
     observer.observe(view, {
       attributes: true,
-      attributeFilter: ["class"]
+      attributeFilter: ["class", "hidden"]
     });
   }
 
