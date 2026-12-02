@@ -192,6 +192,34 @@
         -webkit-text-fill-color: ${SILVER} !important;
       }
 
+      /* The meal illustrations are square. Give them a square
+         column on desktop so the whole dish stays visible. */
+      @media (min-width: 651px) {
+        html body #${SHELL_ID}.${ACTIVE_CLASS}
+        #manaV1015Fuel .m1022-category-grid .m1022-category {
+          display: grid;
+          grid-template-columns: clamp(96px, 12vw, 152px) minmax(0, 1fr);
+          align-items: center;
+        }
+
+        html body #${SHELL_ID}.${ACTIVE_CLASS}
+        #manaV1015Fuel .m1022-category-grid .m1022-category > img {
+          width: 100%;
+          aspect-ratio: 1;
+          height: auto !important;
+          max-height: none !important;
+          object-fit: contain !important;
+        }
+
+        html body #${SHELL_ID}.${ACTIVE_CLASS}
+        #manaV1015Fuel .m1022-category-copy {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding-left: 12px;
+        }
+      }
+
       /* ======================================
          PROGRESS — REMOVE ALL YELLOW / GOLD LOOK
          ====================================== */
