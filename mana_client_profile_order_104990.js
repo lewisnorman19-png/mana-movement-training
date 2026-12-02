@@ -778,7 +778,12 @@
     const content = {
       health: {title:"Health & Medical Questionnaire", html:`<p>Before starting a training program, complete the appropriate pre-exercise screening with your coach.</p>
         <p>For adults aged 18 and over, Mana Movement plans to use the official Australian Adult Pre-Exercise Screening System (APSS), including its referral pathway and activity assessment.</p>
-        <p><a href="https://ausactive.org.au/policies-guidelines/adult-pre-exercise-screening-system/" target="_blank" rel="noopener noreferrer">Official APSS screening and guidance</a></p>
+        <h4>Official Australian screening</h4>
+        <p>APSS V2 (2019) — Exercise &amp; Sports Science Australia, AUSactive, Sports Medicine Australia and Exercise is Medicine Australia. This is an independent screening tool, not Mana Movement intellectual property.</p>
+        <p><a href="https://ausactive.org.au/policies-guidelines/adult-pre-exercise-screening-system/" target="_blank" rel="noopener noreferrer">Open the official APSS tool and user guide</a></p>
+        <ol><li>Complete compulsory Stage 1 using the original tool.</li><li>Follow the referral and activity guidance in the official tool; do not treat completion as medical clearance.</li><li>Arrange Stage 2 assessment with a qualified exercise professional where appropriate.</li></ol>
+        <p>Under 18? The adult tool is not applicable. <a href="https://ausactive.org.au/pss-yp" target="_blank" rel="noopener noreferrer">See the separate young-person screening guidance.</a></p>
+        <p>The supplementary preview below does not record completion of the official tool or authorise exercise.</p>
         <h4>Additional coaching information</h4><ul><li>Relevant diagnosed conditions and symptoms</li><li>Medication affecting exercise</li><li>Previous surgery, injuries, pain and mobility restrictions</li><li>Current activity, exercise experience and limitations</li><li>Relevant professional advice and exercise restrictions</li><li>Recovery, sleep and other relevant lifestyle factors</li></ul>
         <p>If screening indicates a need for professional advice, do not start a new training program until appropriate guidance is obtained. Screening is not medical clearance.</p>
         <p><strong>Preview only:</strong> online health information collection is not enabled. Please do not enter or send medical information through this screen.</p>`},
