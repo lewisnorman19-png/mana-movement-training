@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Bodyweight Squat",
+    "equipment": "Bodyweight",
+    "athlete": "male",
+    "review": {
+      "notes": "Heels stay grounded as the hips descend and the knees track with the feet.",
+      "sha256": "54e48945dc697270ec09f1c18d0fb3b2f8918a396da25fc0282374eb05e69d82"
+    }
+  },
+  {
+    "name": "Push Up",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Straight-arm plank lowers between the hands with elbows angled back.",
+      "sha256": "b6e4570e53b96185bcdddb6730b15cc6ae51910633b1905a0c5172d13c31345b"
+    }
+  },
+  {
+    "name": "Hammer Curl",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Neutral grip and close elbows are maintained as both dumbbells curl.",
+      "sha256": "89b24045966ec3c739bc21a842bc4cce79af3ec73c477dd93ec9b778e8e258a8"
+    }
+  },
+  {
+    "name": "Glute Bridge",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Feet and shoulders stay planted as the hips rise into line with the thighs.",
+      "sha256": "a750c5ca908220f20311262f59511747c7daaab1cd69eb84f8a7338e5f49fbd8"
+    }
+  },
+  {
+    "name": "Front Raise",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Both dumbbells rise forward to shoulder height with a stable upright torso.",
+      "sha256": "6d0bf6d3d084b855e4f35958f64f1cb818a14463b119f65eabe20473357dea5e"
+    }
+  },
+  {
+    "name": "Split Squat",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Fixed split stance lowers over the front foot with the rear knee hovering.",
+      "sha256": "0f88fad0def86c601b6858fe7fa10d03d483978cdce9096472ca50deb45e4ccd"
+    }
+  },
+  {
+    "name": "Dumbbell Shrug",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Shoulders elevate with straight arms and dumbbells by the thighs.",
+      "sha256": "b6399a20f648da82e4f7a17fc2881c892a8166a2db030c1d0a424f28dd0a322b"
+    }
+  },
+  {
+    "name": "Incline Push Up",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Hands remain on the bench while the straight body lowers as one unit.",
+      "sha256": "d0d8b103b25ea1bb649256cac3f87af4ea7f0d65fc0f65bad7f8b66cbfc7de7d"
+    }
+  },
+  {
+    "name": "Barbell Curl",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Underhand bar travels from thighs to chest with upper arms close to torso.",
+      "sha256": "e82414799cf24f936c6f4c066717514bd963fdcc658999f4ed9fcb86324e061f"
+    }
+  },
+  {
+    "name": "Reverse Lunge",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Rear foot steps back while front foot stays planted under load.",
+      "sha256": "c7d9e2826ffa5b6130df6fd921973d36c6940413c2924a0b3de5fdae11c42161"
+    }
+  },
+  {
+    "name": "DB Calf Raise",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Both heels rise while knees stay straight and dumbbells hang by the sides.",
+      "sha256": "ba2dcde2821927c46fa751f3da8e4ee9475aebfb3847a5163fdba27d433bb4cf"
+    }
+  },
+  {
+    "name": "Bird Dog",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "From quadruped, the opposite arm and leg reach long while the trunk stays steady.",
+      "sha256": "fc1db6374d698738f5312b9c7b13a6b81598b6bac9c9261bda8e87a5fa48a0d4"
+    }
+  },
+  {
+    "name": "Barbell Shoulder Press",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Bar travels from shoulder level to overhead with feet planted and knees straight.",
+      "sha256": "9ae23d4cebc7092609fa3eda03be5e9f7ab4d3eeb10594b97a0107b10f3b6fbc"
+    }
+  },
+  {
+    "name": "DB Split Squat",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Dumbbells hang by the sides as the athlete lowers in a fixed split stance.",
+      "sha256": "509bf1c508e3d853c388deea6246349cbf04875c74e35c6c7d0a92a39f82830a"
+    }
+  },
+  {
+    "name": "Dumbbell Chest Fly",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "On a flat bench, dumbbells open in a wide arc with elbows softly bent.",
+      "sha256": "def97990d3b4fce58e65648e2e602c01d6933166eb710614baf6b70e592eeaa8"
+    }
+  },
+  {
+    "name": "Dead Bug",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "From tabletop, one arm reaches overhead and the opposite leg extends just above the floor.",
+      "sha256": "3fa3f2f1e5ddc1da343e11c43f1d8c9938d3aacf080eec3de534e25d2a405648"
+    }
+  },
+  {
+    "name": "Dumbbell Incline Curl",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Back rests on incline bench while elbows flex and upper arms stay behind torso.",
+      "sha256": "14c81122c39143dc6b6013b7d58a02fc5284816d5537729cdf5c27d60235bfc0"
+    }
+  },
+  {
+    "name": "Child Pose",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Hips settle toward heels as the torso folds and both arms reach forward.",
+      "sha256": "f0d844f5f3c20275538c7b7ec5e920aac3813168dad0f888d9dd36ce066fe8a7"
+    }
+  },
+  {
+    "name": "Barbell Shrug",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Straight arms hold the bar in front while the shoulders lift vertically.",
+      "sha256": "d9347283bfdd9cdf0d3103aa5d147b8a29cdf7798f15bc513dca287807ef9a5d"
+    }
+  },
+  {
+    "name": "Dumbbell Glute Bridge",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Dumbbell stays secured at the hip crease while feet and shoulders stay planted.",
+      "sha256": "f527543022faf32c3b6b54016cd093a65314a599926697168744ab30938b074c"
+    }
+  }
+]
