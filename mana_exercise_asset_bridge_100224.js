@@ -308,7 +308,27 @@ wide-grip-seated-row`.trim().split(/\s+/));
     "Dumbbell Seal Row",
     "Thoracic Rotation",
     "Prone Row",
-    "Rear Delt Fly"
+    "Rear Delt Fly",
+    "Close Grip Lat Pulldown",
+    "Hip Adduction",
+    "Machine Seated Row",
+    "Hip Abduction",
+    "Hack Squat",
+    "Machine Biceps Curl",
+    "Machine Lateral Raise",
+    "Single Leg Extension",
+    "Smith Machine Squat",
+    "Decline Dumbbell Bench Press",
+    "Single Arm Cable Triceps Pressdown",
+    "Leg Press Calf Raise",
+    "Pendlay Row",
+    "Machine Rear Delt Fly",
+    "Landmine Press",
+    "Cable Hammer Curl",
+    "Wide Grip Lat Pulldown",
+    "Incline Machine Chest Press",
+    "Machine Chest Fly",
+    "Barbell Seal Row"
 ].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
 
   const clean = value =>

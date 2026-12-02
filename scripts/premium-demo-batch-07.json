@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Close Grip Lat Pulldown",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "The close handle travels from overhead to the upper chest with thighs braced and cable taut.",
+      "sha256": "109b2a831a55a2912cbfdf9862d5fb0ebf0f5b3fd3417cc99f3f95df6b3efb4e"
+    }
+  },
+  {
+    "name": "Hip Adduction",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The inner thighs draw the pads toward each other while the torso stays seated upright.",
+      "sha256": "15f04d7c9695449c7df0bf767f54834e5cb2c3c254e78cc411ed4925e33ba8a0"
+    }
+  },
+  {
+    "name": "Machine Seated Row",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "Chest stays supported as both handles move from arm extension toward the ribs.",
+      "sha256": "dec81c2469fb2b2fda3124ca94c62db3536fca1744cdf17e073c6321291f6167"
+    }
+  },
+  {
+    "name": "Hip Abduction",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The thighs press the outer pads apart while the torso remains upright.",
+      "sha256": "7f02b681e9883acd0f258e6b76bf293770d2b811d4e528f37b1be901c35ae90b"
+    }
+  },
+  {
+    "name": "Hack Squat",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "Back and shoulders stay on the sled pads as the knees bend with feet on the platform.",
+      "sha256": "0b39a7e81ee0d957ed71dde9e2182d971a1ec336589954a870b83bc92ced3563"
+    }
+  },
+  {
+    "name": "Machine Biceps Curl",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "Upper arms stay on the pad as the athlete curls the machine handles upward.",
+      "sha256": "6793490bb748f8f689b63476f41d316214be32a571a62a70dada4d3a3f657c3e"
+    }
+  },
+  {
+    "name": "Machine Lateral Raise",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "Upper arms press the machine pads outward to shoulder height while seated.",
+      "sha256": "fab57adde150515dc087fd97909b169a645012c8ffe24208528d34d0efde427c"
+    }
+  },
+  {
+    "name": "Single Leg Extension",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "One shin presses the roller upward while the other foot stays on the floor.",
+      "sha256": "93ee88b14b58ae2b82e3344945a65c06524f4bd01313f7c934ced3e3e5ed495a"
+    }
+  },
+  {
+    "name": "Smith Machine Squat",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "Bar follows the fixed guide rails while the athlete squats with feet planted.",
+      "sha256": "880eafaf5c8e53b545e09e7e8ded6a13135901b73aed9acb297cb4f66bf430ee"
+    }
+  },
+  {
+    "name": "Decline Dumbbell Bench Press",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Feet stay secured on the decline bench while two dumbbells press up from the chest.",
+      "sha256": "e9d326063aae647afc1536a4b050bef0e897b92ae98877868bd71e030c533f95"
+    }
+  },
+  {
+    "name": "Single Arm Cable Triceps Pressdown",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "Same hand extends down while the upper arm stays by the torso and the cable remains taut.",
+      "sha256": "e2fae9a723930bc2e961d218b5b26acf09eb6521b975933bd35270af6393de7d"
+    }
+  },
+  {
+    "name": "Leg Press Calf Raise",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The knees maintain their angle as the feet press through the forefoot against the sled.",
+      "sha256": "5a79edfb0718e8774e2ab3bbb4ffd513a4d75d1733ee16699abf2db225634da9"
+    }
+  },
+  {
+    "name": "Pendlay Row",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "Barbell starts on the floor and moves toward the lower ribs with the torso staying hinged.",
+      "sha256": "bf949f5e15f9c13c8dfdff8f548f5c325500af37567fab2891971ee696b7d671"
+    }
+  },
+  {
+    "name": "Machine Rear Delt Fly",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "Chest stays supported while the machine handles move from in front of the body to a wide position.",
+      "sha256": "56b758f8599fa5c38fea951178e32d65a5c3c6a7700ecc976a32e2961dc99419"
+    }
+  },
+  {
+    "name": "Landmine Press",
+    "equipment": "Barbell",
+    "athlete": "male",
+    "review": {
+      "notes": "The rigid bar pivots at floor level as the athlete presses it diagonally from the shoulder.",
+      "sha256": "ba99d647dd7b2c68aa25aa7f1a1d1757ab5e5697bdf0afcbb592f5b3b5b8e715"
+    }
+  },
+  {
+    "name": "Cable Hammer Curl",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "Rope ends stay in a neutral grip as the elbows bend with the low cable taut.",
+      "sha256": "976b07ff32f6edc2fe54fd7aaa4e1d30cb405e3d5e600926efbc29c47a700b1f"
+    }
+  },
+  {
+    "name": "Wide Grip Lat Pulldown",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "Wide grip stays fixed as the cable bar moves from overhead toward the upper chest with thighs braced.",
+      "sha256": "ea4d10170b69aad1beb7e4a9155da0664c301123ca734157b1d6c8225ca3d398"
+    }
+  },
+  {
+    "name": "Incline Machine Chest Press",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "Both handles press diagonally upward from the upper chest while the back stays on the incline pad.",
+      "sha256": "4dc187b15b42fc6306a36ee599806bf65322254d578b59df12eee92521ca7737"
+    }
+  },
+  {
+    "name": "Machine Chest Fly",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "Both handles arc inward to meet in front of the chest while the back stays against the pad.",
+      "sha256": "b56a198617c0610f86ca2e381f60ff7c190e22f491cf533cfe5bd92e5da1bcbb"
+    }
+  },
+  {
+    "name": "Barbell Seal Row",
+    "equipment": "Barbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Athlete stays prone on a high flat bench as the bar moves from hanging arms to below the chest.",
+      "sha256": "8a9f05ac84fa4f3dbf80c84e25e160d028f00e8d7345dc0bea78d15e42eb3dd0"
+    }
+  }
+]
