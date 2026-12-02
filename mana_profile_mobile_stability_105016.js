@@ -2,7 +2,7 @@
 /* ==========================================================
    MANA MOVEMENT TRAINING
    SAFARI DOB ALIGNMENT + MOBILE STABILITY
-   BUILD 105032
+   BUILD 105051
 
    COMPLETE REPLACEMENT:
    mana_profile_mobile_stability_105016.js
@@ -21,7 +21,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105032";
+  const BUILD = "105051";
   const FLAG = "MANA_PROFILE_MOBILE_105032";
   const STYLE = "manaProfileMobileStyle105032";
   const SCREEN = "manaProfileScreen";
@@ -76,6 +76,10 @@
       #${SCREEN} textarea:focus-visible {
         outline: 2px solid #FF7927 !important;
         outline-offset: 1px !important;
+      }
+
+      #${SCREEN} .mana-dob-display-105032 {
+        display: none;
       }
 
       @media(max-width:600px) {
@@ -266,6 +270,10 @@
           line-height: 1 !important;
         }
 
+        #${SCREEN} .mana-dob-text-105032[data-empty] {
+          color: #B4BCC6 !important;
+        }
+
         /* Native date input remains clickable
            above the display. Its own borders
            cannot overlap the Age box. */
@@ -301,6 +309,17 @@
           appearance: none !important;
 
           cursor: pointer !important;
+        }
+
+        #${SCREEN} #manaDobAgeRow104992
+        #me-dob::-webkit-calendar-picker-indicator {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          margin: 0;
+          padding: 0;
+          cursor: pointer;
         }
 
         #${SCREEN}
@@ -447,6 +466,8 @@
     if (output.textContent !== value) {
       output.textContent = value;
     }
+
+    output.toggleAttribute("data-empty", !input.value);
   }
 
   function setupDOB() {
@@ -503,6 +524,19 @@
 
     if (!input.dataset.manaDOB105032) {
       input.dataset.manaDOB105032 = "1";
+
+      input.autocomplete = "bday";
+      input.addEventListener("click", event => {
+        if (!window.matchMedia("(max-width: 600px)").matches ||
+            typeof input.showPicker !== "function") return;
+
+        try {
+          input.showPicker();
+          event.preventDefault();
+        } catch (_) {
+          // Let the browser handle the native control when showPicker is unavailable.
+        }
+      });
 
       input.addEventListener(
         "input",

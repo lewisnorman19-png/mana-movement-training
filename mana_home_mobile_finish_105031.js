@@ -1,12 +1,12 @@
 
 /* ============================================================
    MANA MOVEMENT — MOBILE HOME FINISH
-   BUILD 105041
+   BUILD 105050
 
    COMPLETE FILE REPLACEMENT:
    mana_home_mobile_finish_105031.js
 
-   ONLY NEW CHANGE:
+   MOBILE HOME:
    ManaLyfe heading is displayed in
    three separate block-level lines:
 
@@ -15,7 +15,6 @@
    Move Forward.
 
    PRESERVES BUILD 105040:
-   - Banner sizes and spacing
    - Mana28 orange icon
    - Mana Strength silver icon
    - ManaLyfe white icon
@@ -27,8 +26,8 @@
 (() => {
   "use strict";
 
-  const BUILD = "105041";
-  const ID = "mana-home-css-105041";
+  const BUILD = "105050";
+  const ID = "mana-home-css-" + BUILD;
 
   if (document.getElementById(ID)) return;
 
@@ -39,11 +38,11 @@
       /* HOME WIDTH */
 
       html body #manaV80Home {
-        width: calc(100vw - 12px) !important;
-        max-width: calc(100vw - 12px) !important;
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
         min-width: 0 !important;
         margin-left:
-          calc(50% - 50vw + 6px) !important;
+          calc(50% - 50vw + 12px) !important;
         margin-right: 0 !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
@@ -52,7 +51,7 @@
 
       html body #manaV80Home
       .mana-v8013-select {
-        margin-bottom: 34px !important;
+        margin-bottom: 18px !important;
       }
 
       /* THREE ORIGINAL PROGRAM BANNERS */
@@ -70,11 +69,11 @@
         width: 100% !important;
         max-width: 100% !important;
 
-        height: 290px !important;
-        min-height: 290px !important;
-        max-height: 290px !important;
+        height: 270px !important;
+        min-height: 270px !important;
+        max-height: 270px !important;
 
-        margin: 0 0 34px !important;
+        margin: 0 0 16px !important;
         padding: 20px 18px 16px !important;
 
         border: 1px solid #FF7927 !important;
@@ -96,6 +95,12 @@
         box-shadow:
           0 8px 22px rgba(0,0,0,.20)
           !important;
+      }
+
+      html body #manaV80Home
+      button.mana-v8013-program:focus-visible {
+        outline: 2px solid #FFFFFF !important;
+        outline-offset: 2px !important;
       }
 
       /* ORANGE PROGRAM HEADINGS */
@@ -511,7 +516,7 @@
 
       html body #manaV80Home
       #manaV80Life {
-        margin-bottom: 38px !important;
+        margin-bottom: 24px !important;
       }
     }
 
@@ -525,9 +530,9 @@
       button#manaV80Strength,
       html body #manaV80Home
       button#manaV80Life {
-        height: 312px !important;
-        min-height: 312px !important;
-        max-height: 312px !important;
+        height: 288px !important;
+        min-height: 288px !important;
+        max-height: 288px !important;
       }
 
       html body #manaV80Home
@@ -613,7 +618,7 @@
     window.MANA_HOME_MOBILE_BUILD = BUILD;
 
     console.log(
-      "[Mana Movement] Home 105041 ready"
+      "[Mana Movement] Home " + BUILD + " ready"
     );
   }
 
