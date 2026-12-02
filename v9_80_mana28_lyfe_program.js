@@ -38,7 +38,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105086";
+  const BUILD = "105097";
 
   const STYLE_ID =
     "mana-v980-program-style";
@@ -2821,23 +2821,27 @@
   }
 
 
+  // Build 105097: the capture-phase click and subsequent tab-change
+  // often request the same refresh. Keep only the latest retry batch.
+  // Retain the original three timing checkpoints for delayed mobile rendering.
+  let pendingRenderTimers = [];
+
+  function cancelScheduledRenders() {
+    pendingRenderTimers.forEach(id => clearTimeout(id));
+    pendingRenderTimers = [];
+  }
+
   function scheduleRender() {
+    cancelScheduledRenders();
 
-    [
-      140,
-      220,
-      360
-    ]
-      .forEach(
-        delay => {
-
-          setTimeout(
-            renderProgram,
-            delay
-          );
-
-        }
-      );
+    [140, 220, 360].forEach(delay => {
+      const id = setTimeout(() => {
+        pendingRenderTimers = pendingRenderTimers.filter(timer => timer !== id);
+        if (!shell()?.classList.contains("open")) return;
+        renderProgram();
+      }, delay);
+      pendingRenderTimers.push(id);
+    });
   }
 
 
