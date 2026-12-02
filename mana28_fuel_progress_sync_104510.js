@@ -12,7 +12,6 @@
    - Read recovery from the current Fuel recovery score
    - Preserve daily / weekly / monthly / to-date views
    - Orange progress bars throughout Mana28
-   - Restore branded Fuel heading with approved runner
    - Keep existing workout records and all saved data
 
    LOAD AFTER BUILD 104500
@@ -44,7 +43,6 @@
 
   const ORANGE = "#FF7927";
   const WHITE = "#FFFFFF";
-  const SILVER = "#C1C6CE";
 
   const $ = id => document.getElementById(id);
 
@@ -493,55 +491,6 @@
   }
 
   /* ============================================================
-     FUEL — APPROVED BRAND HEADER
-     ============================================================ */
-
-  function ensureFuelBrand() {
-    if (!isMana28()) return;
-    if (activeTab() !== "fuel") return;
-
-    const fuel = $(CONTENT)?.querySelector(
-      "#manaV1015Fuel"
-    );
-
-    if (!fuel) return;
-
-    if (fuel.querySelector(".m28-fuel-brand-104510")) {
-      return;
-    }
-
-    const brand = document.createElement("div");
-    brand.className = "m28-fuel-brand-104510";
-
-    brand.innerHTML = `
-      <img
-        src="ui/mana-runner-logo.png"
-        alt=""
-        aria-hidden="true"
-      >
-      <div class="m28-fuel-brand-copy">
-        <span class="m28-fuel-brand-kicker">
-          MANA MOVEMENT
-        </span>
-        <div class="m28-fuel-brand-title">
-          <span>MANA </span><strong>28</strong>
-        </div>
-        <div class="m28-fuel-brand-sub">
-          28 Days. Build Momentum.
-        </div>
-      </div>
-    `;
-
-    const hero = fuel.querySelector(".m1022-hero");
-
-    if (hero) {
-      hero.insertAdjacentElement("beforebegin", brand);
-    } else {
-      fuel.prepend(brand);
-    }
-  }
-
-  /* ============================================================
      CSS — FORCE ORANGE PROGRESS INDICATORS
      ============================================================ */
 
@@ -585,73 +534,6 @@
         background-image: none !important;
       }
 
-      /* Fuel uses the same black/orange/white/silver
-         branding as the other Mana28 screens. */
-
-      html body #${SHELL}.${CLASS}
-      #manaV1015Fuel .m28-fuel-brand-104510 {
-        display: flex !important;
-        align-items: center !important;
-        gap: 12px !important;
-        margin: 0 0 22px !important;
-        padding: 10px 0 14px !important;
-        border-bottom: 1px solid #454B54 !important;
-        color: ${WHITE} !important;
-        background: transparent !important;
-      }
-
-      html body #${SHELL}.${CLASS}
-      .m28-fuel-brand-104510 img {
-        display: block !important;
-        width: 67px !important;
-        height: 48px !important;
-        object-fit: contain !important;
-        flex: 0 0 67px !important;
-        filter: none !important;
-      }
-
-      html body #${SHELL}.${CLASS}
-      .m28-fuel-brand-copy {
-        min-width: 0 !important;
-      }
-
-      html body #${SHELL}.${CLASS}
-      .m28-fuel-brand-kicker {
-        display: block !important;
-        color: ${ORANGE} !important;
-        -webkit-text-fill-color: ${ORANGE} !important;
-        font-size: 10px !important;
-        font-weight: 850 !important;
-        letter-spacing: .12em !important;
-      }
-
-      html body #${SHELL}.${CLASS}
-      .m28-fuel-brand-title {
-        font-size: clamp(23px,4vw,30px) !important;
-        font-weight: 900 !important;
-        line-height: 1.15 !important;
-        white-space: nowrap !important;
-      }
-
-      html body #${SHELL}.${CLASS}
-      .m28-fuel-brand-title span {
-        color: ${WHITE} !important;
-        -webkit-text-fill-color: ${WHITE} !important;
-      }
-
-      html body #${SHELL}.${CLASS}
-      .m28-fuel-brand-title strong {
-        color: ${ORANGE} !important;
-        -webkit-text-fill-color: ${ORANGE} !important;
-      }
-
-      html body #${SHELL}.${CLASS}
-      .m28-fuel-brand-sub {
-        margin-top: 4px !important;
-        color: ${SILVER} !important;
-        font-size: 12px !important;
-      }
-
       html body #${SHELL}.${CLASS}
       #manaV1015Fuel .m1022-kicker {
         color: ${ORANGE} !important;
@@ -664,14 +546,6 @@
         -webkit-text-fill-color: ${WHITE} !important;
       }
 
-      @media (max-width:600px) {
-        html body #${SHELL}.${CLASS}
-        .m28-fuel-brand-104510 img {
-          width: 55px !important;
-          height: 42px !important;
-          flex-basis: 55px !important;
-        }
-      }
     `;
 
     document.head.appendChild(style);
@@ -692,10 +566,6 @@
     if (!active) return;
 
     const tab = activeTab();
-
-    if (tab === "fuel") {
-      ensureFuelBrand();
-    }
 
     if (tab === "progress") {
       updateProgressCards();
