@@ -1,7 +1,7 @@
 
 /*
  MANA MOVEMENT — GITHUB EXERCISE ASSET BRIDGE
- COMPLETE BUILD 100238
+ COMPLETE BUILD 100239
 
  FULL REPLACEMENT:
  mana_exercise_asset_bridge_100224.js
@@ -23,7 +23,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "100238";
+  const BUILD = "100239";
 
   if (window.MANA_EXERCISE_ASSETS?.build === BUILD) {
     return;
@@ -171,7 +171,8 @@ wide-grip-seated-row`.trim().split(/\s+/));
     "incline-dumbbell-bench-press": "incline-dumbbell-press"
   });
 
-  // Reviewed start/finish packages keyed by immutable exercise ID.
+  // Premium-only runtime packages keyed by immutable exercise ID.
+  // Legacy index remains for offline inventory only; never use it for playback.
   const PREMIUM_PACKAGES = Object.freeze({});
 
   const clean = value =>
@@ -257,12 +258,6 @@ wide-grip-seated-row`.trim().split(/\s+/));
     const premium = record ? PREMIUM_PACKAGES[String(record.id)] : null;
     if (premium?.start && premium?.finish) {
       return { format: "separate", start: premium.start, finish: premium.finish, status: "reviewed" };
-    }
-    const legacy = lookup(record?.name || value);
-    if (legacy.path) return { format: "paired", path: legacy.path, status: "legacy-unreviewed" };
-    const linked = record?.demoImage || "";
-    if (/^assets\/exercises\/[a-z0-9][a-z0-9_ .-]*\.(png|jpe?g|webp)$/i.test(linked) && !linked.includes("..")) {
-      return { format: "paired", path: linked, status: "legacy-unreviewed" };
     }
     return null;
   }
