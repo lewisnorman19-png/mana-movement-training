@@ -1169,62 +1169,32 @@
      PROFILE SAVED
      ========================================= */
 
-  function handleProfileSaved() {
+  // Build 105107: profile-synced also fires during cloud reads.
+  // Only an explicit Save & Continue action can end the login review.
+  function finishProfileReview(event) {
+    if (!profileGateOpen()) return;
+    const button = event.target?.closest?.("#manaProfileSave");
+    const screen = document.getElementById("manaProfileScreen");
+    if (!button || button.disabled || !screen?.classList.contains("open")) return;
+    // Allow the existing click handlers to save before closing; require
+    // the local save event rather than an unrelated background sync.
+    reviewSaveIntent = true;
+    queueMicrotask(() => { reviewSaveIntent = false; });
+  }
 
-    if (
-      !profileGateOpen()
-    ) {
+  let reviewSaveIntent = false;
 
-      return;
-    }
-
-
-    const screen =
-      document.getElementById(
-        "manaProfileScreen"
-      );
-
-
-    setTimeout(
-      () => {
-
-        screen
-          ?.classList
-          .remove(
-            "open"
-          );
-
-
-        document
-          .getElementById(
-            "manaV987LoginNote"
-          )
-          ?.remove();
-
-
-        const save =
-          document.getElementById(
-            "manaProfileSave"
-          );
-
-
-        if (save) {
-
-          save.textContent =
-            "SAVE PROFILE";
-        }
-
-
-        clearLoginGate();
-
-
-        document.body.style
-          .overflow =
-          "";
-
-      },
-      180
-    );
+  function handleProfileSaved(event) {
+    if (!reviewSaveIntent || !profileGateOpen() ||
+        event.detail?.source !== "explicit-profile-save") return;
+    reviewSaveIntent = false;
+    const screen = document.getElementById("manaProfileScreen");
+    clearLoginGate();
+    document.getElementById("manaV987LoginNote")?.remove();
+    const save = document.getElementById("manaProfileSave");
+    if (save) save.textContent = "SAVE PROFILE";
+    screen?.classList.remove("open");
+    document.body.style.overflow = "";
   }
 
 
@@ -1323,10 +1293,8 @@
     );
 
 
-    window.addEventListener(
-      "mana:profile-synced",
-      handleProfileSaved
-    );
+    document.addEventListener("click", finishProfileReview, true);
+    window.addEventListener("mana:profile-synced", handleProfileSaved);
 
 
     [
