@@ -1,7 +1,7 @@
 
 /*
  MANA MOVEMENT — GITHUB EXERCISE ASSET BRIDGE
- COMPLETE BUILD 100229
+ COMPLETE BUILD 100238
 
  FULL REPLACEMENT:
  mana_exercise_asset_bridge_100224.js
@@ -23,7 +23,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "100229";
+  const BUILD = "100238";
 
   if (window.MANA_EXERCISE_ASSETS?.build === BUILD) {
     return;
@@ -157,7 +157,9 @@ wide-grip-seated-row`.trim().split(/\s+/));
     quads: "muscle-quads.png",
     posterior: "muscle-glutes-hamstrings.png",
     calves: "muscle-calves.png",
-    fullbody: "muscle-full body.png"
+    biceps: "muscle-biceps.png",
+    core: "muscle-core.png",
+    fullbody: "muscle-full-body.svg"
   });
 
   const DEMO_ALIASES = Object.freeze({
@@ -168,6 +170,9 @@ wide-grip-seated-row`.trim().split(/\s+/));
     "dumbbell-lateral-raise": "db-lateral-raise",
     "incline-dumbbell-bench-press": "incline-dumbbell-press"
   });
+
+  // Reviewed start/finish packages keyed by immutable exercise ID.
+  const PREMIUM_PACKAGES = Object.freeze({});
 
   const clean = value =>
     String(value ?? "")
@@ -247,6 +252,21 @@ wide-grip-seated-row`.trim().split(/\s+/));
     };
   }
 
+  function packageFor(value) {
+    const record = reg()?.resolve?.(value) || null;
+    const premium = record ? PREMIUM_PACKAGES[String(record.id)] : null;
+    if (premium?.start && premium?.finish) {
+      return { format: "separate", start: premium.start, finish: premium.finish, status: "reviewed" };
+    }
+    const legacy = lookup(record?.name || value);
+    if (legacy.path) return { format: "paired", path: legacy.path, status: "legacy-unreviewed" };
+    const linked = record?.demoImage || "";
+    if (/^assets\/exercises\/[a-z0-9][a-z0-9_ .-]*\.(png|jpe?g|webp)$/i.test(linked) && !linked.includes("..")) {
+      return { format: "paired", path: linked, status: "legacy-unreviewed" };
+    }
+    return null;
+  }
+
   function inventory() {
     const all =
       reg()?.all?.() || [];
@@ -288,11 +308,7 @@ wide-grip-seated-row`.trim().split(/\s+/));
   let attachedAPI = null;
 
   function openDemo(name, ...args) {
-    const info = lookup(name);
-
-    const chosen = info.path
-      ? info.slug.replace(/-/g, " ")
-      : name;
+    const chosen = reg()?.resolve?.(name)?.name || name;
 
     if (
       typeof delegatedOpen === "function"
@@ -353,10 +369,8 @@ wide-grip-seated-row`.trim().split(/\s+/));
         attachedAPI &&
         attachedAPI.openDemo === openDemo
       ),
-      missingMuscleIllustrations: [
-        "muscle-biceps.png",
-        "muscle-core.png"
-      ],
+      missingMuscleIllustrations: [],
+      reviewedPremiumPackages: Object.keys(PREMIUM_PACKAGES).length,
       unmatchedNames:
         inv.missing.map(
           x => x.canonicalName
@@ -368,6 +382,7 @@ wide-grip-seated-row`.trim().split(/\s+/));
     Object.freeze({
       build: BUILD,
       lookup,
+      packageFor,
       inventory,
       stats,
       openDemo,
