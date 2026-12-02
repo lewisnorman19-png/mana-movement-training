@@ -634,6 +634,52 @@
      ===================================================== */
 
 
+  /* Non-persistent prototype: use fictional answers only. Official APSS remains separate. */
+  function mountHealthPreview(container) {
+    const form = document.createElement("form");
+    form.setAttribute("autocomplete","off");
+    form.innerHTML = `
+      <h4>Questionnaire preview — fictional answers only</h4>
+      <p>For development testing only. No answers are saved or sent. Complete the official APSS separately; these supplementary questions do not replace it.</p>
+      <fieldset><legend>Screening readiness</legend>
+      <label>Age group <select required name="age"><option value="">Select</option><option value="adult">18 or older</option><option value="minor">Under 18</option></select></label>
+      <label>Official APSS outcome <select required name="screen"><option value="">Select</option><option value="pending">Not completed / unsure</option><option value="refer">Professional guidance indicated</option><option value="review">Completed; no referral indicated</option></select></label>
+      </fieldset>
+      <fieldset><legend>Additional coaching information</legend>
+      <label>Relevant medical conditions <textarea name="conditions" maxlength="1000" rows="3" placeholder="Fictional details only"></textarea></label>
+      <label>Medication affecting exercise <textarea name="medication" maxlength="1000" rows="3"></textarea></label>
+      <label>Injuries, surgery, pain or mobility limitations <textarea name="limitations" maxlength="1000" rows="3"></textarea></label>
+      <label>Current professional advice and restrictions <textarea name="restrictions" maxlength="1000" rows="3"></textarea></label>
+      <label>Any other health concerns affecting exercise? <select name="concerns" required><option value="">Select</option><option value="yes">Yes / unsure</option><option value="no">No</option></select></label>
+      </fieldset>
+      <fieldset><legend>Activity and recovery</legend>
+      <label>Current activity level <select name="activity" required><option value="">Select</option><option>Sedentary</option><option>Lightly active</option><option>Moderately active</option><option>Highly active</option></select></label>
+      <label>Typical sleep per night (hours) <input name="sleep" type="number" min="0" max="24" step="0.5"></label>
+      <label>Current stress <select name="stress"><option value="">Select</option><option>Low</option><option>Moderate</option><option>High</option></select></label>
+      <label>Other relevant recovery considerations <textarea name="recovery" maxlength="1000" rows="3"></textarea></label>
+      </fieldset>
+      <label><input type="checkbox" required name="fictional"> I am using fictional test information only.</label>
+      <button type="submit">Preview screening status</button>
+      <button type="reset">Clear test answers</button>
+      <p role="status" aria-live="polite"></p>
+    `;
+    form.className = "mana-health-preview";
+    const output = form.querySelector('[role="status"]');
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const details = ["conditions","medication","limitations","restrictions"].some(key => String(data.get(key)||"").trim());
+      output.textContent = data.get("age") !== "adult" ? "Youth-specific screening required. Adult screening is not applicable."
+        : data.get("screen") === "pending" ? "Incomplete — official screening required."
+        : data.get("screen") === "refer" ? "Professional guidance required before commencing a new program."
+        : data.get("concerns") !== "no" || details ? "Coach review required — additional health information needs review."
+        : "Ready for coach review — not medical clearance.";
+    });
+    form.addEventListener("reset", () => { output.textContent = ""; });
+    container.appendChild(form);
+  }
+
   /* Profile menu refinement: presentation only. Existing fields stay mounted. */
   let menuView = null;
   function installProfileMenu(shell, personal, training, nutrition, photos, avatar) {
@@ -657,6 +703,13 @@
       #manaProfileScreen #manaProfileHealthInfo105076 .mana-health-copy {color:#d6d9de;line-height:1.65;font-size:15px;}
       #manaProfileScreen #manaProfileHealthInfo105076 a {color:#ff9b58;text-decoration:underline;}
       #manaProfileScreen #manaProfileHealthInfo105076 li {margin:8px 0;}
+      #manaProfileScreen .mana-health-preview {display:grid;gap:12px;}
+      #manaProfileScreen .mana-health-preview fieldset {border:1px solid #41454b;border-radius:12px;padding:12px;min-width:0;display:grid;gap:12px;}
+      #manaProfileScreen .mana-health-preview legend {color:#ff9b58;font-weight:700;}
+      #manaProfileScreen .mana-health-preview label {display:block;color:#ddd;font-size:14px;}
+      #manaProfileScreen .mana-health-preview select,#manaProfileScreen .mana-health-preview textarea,#manaProfileScreen .mana-health-preview input:not([type=checkbox]) {display:block;width:100%;max-width:100%;margin-top:6px;background:#101215;color:#fff;border:1px solid #4b535d;border-radius:10px;padding:10px;font-size:16px;}
+      #manaProfileScreen .mana-health-preview button {min-height:44px;border-radius:10px;border:1px solid #ff7927;background:#15171b;color:#ff9b58;font-weight:700;}
+      #manaProfileScreen .mana-health-preview [role=status] {color:#ff9b58;font-weight:700;}
       #manaProfileScreen #manaProfileMenuStatus105075 {font-size:13px;text-align:center;color:#ddd;overflow-wrap:anywhere;}
     `;
     document.head.appendChild(style);
@@ -740,6 +793,7 @@
         info.innerHTML = '<h3 id="manaProfileHealthTitle105076"></h3><div class="mana-health-copy"></div>';
         info.querySelector("h3").textContent = content[view].title;
         info.querySelector(".mana-health-copy").innerHTML = content[view].html;
+        if (view === "health") mountHealthPreview(info.querySelector(".mana-health-copy"));
       }
       hidden($("manaProfileSave"), !!content[view]);
       for (const child of personal.children) {
