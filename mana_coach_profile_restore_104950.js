@@ -510,6 +510,22 @@
 
         ${group("Emergency Details",emergency)}
 
+        <section class="mana-profile-group" aria-labelledby="manaCoachScreeningTitle105077">
+          <h3 id="manaCoachScreeningTitle105077">Health &amp; Exercise Readiness</h3>
+          <p class="mana-profile-note"><strong>Development preview — screening not connected</strong></p>
+          <p class="mana-profile-note">No client screening status or medical information is available through this panel yet. This is not a medical clearance or a training approval.</p>
+          <details>
+            <summary>Screening status guide</summary>
+            <dl>
+              <dt>Incomplete</dt><dd>Official screening and required acknowledgements are outstanding.</dd>
+              <dt>Coach review required</dt><dd>Relevant information needs review within the coach's scope of practice.</dd>
+              <dt>Professional guidance required</dt><dd>Do not commence a new exercise program until appropriate guidance is obtained.</dd>
+              <dt>Ready for coach review</dt><dd>Screening submitted; not medical clearance.</dd>
+            </dl>
+          </details>
+          <p class="mana-profile-note">Access to health details will require separate, current client authorisation for this specific coach.</p>
+        </section>
+
         <details class="mana-photo-fold">
           <summary>Starting & Progress Photos</summary>
           <div id="manaPhotos104972" class="mana-photo-grid"></div>
