@@ -34,7 +34,7 @@
     quads: ROOT + "muscle-quads.png",
     posterior: ROOT + "muscle-glutes-hamstrings.png",
     calves: ROOT + "muscle-calves.png",
-    fullbody: ROOT + "muscle-full-body.png"
+    fullbody: ROOT + "muscle-full-body.svg"
   };
 
   const EXERCISES = [
