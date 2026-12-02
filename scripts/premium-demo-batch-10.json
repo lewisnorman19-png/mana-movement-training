@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Cable Overhead Triceps Extension",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "The rope moves from behind the head to overhead as the elbows extend.",
+      "sha256": "49c0cacc4f1c67d9dd337067e27cddd41e5a02bbf006aefed73c60b8363b5f1e"
+    }
+  },
+  {
+    "name": "Cable Preacher Curl",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "The elbows bend with both upper arms supported against the preacher pad.",
+      "sha256": "777ec21cda100bcc64c95c626ea396acc73726c202c9427fcdc622535a2bc772"
+    }
+  },
+  {
+    "name": "Cable Shrug",
+    "equipment": "Cable",
+    "athlete": "male",
+    "review": {
+      "notes": "The shoulders rise while the straight arms hold the low-cable bar.",
+      "sha256": "c8c19e8303042d7ccf6e79eb50074d56035edc3bd05c02340304a8604bb83130"
+    }
+  },
+  {
+    "name": "Cable Rear Delt Fly",
+    "equipment": "Cable",
+    "athlete": "female",
+    "review": {
+      "notes": "The crossed cable handles open outward to shoulder level.",
+      "sha256": "7d4a12b093fa6e9b6202e50efef906a198264f1f57d859b56b44c9bead758e73"
+    }
+  },
+  {
+    "name": "Resistance Band Chest Fly",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "The anchored bands stay taut while the hands move from wide to forward.",
+      "sha256": "ccd829aef4e8b16b9c7cfa238aff552f24fc55b0de41d2b6ece3111353e183a0"
+    }
+  },
+  {
+    "name": "Resistance Band Face Pull",
+    "equipment": "Resistance Band",
+    "athlete": "female",
+    "review": {
+      "notes": "The band handles pull back toward the face with elbows apart.",
+      "sha256": "4d33b14f74f582fbcfd7d75a6f9769cf4b36a10d35218e13eca0dc39d9f86a54"
+    }
+  },
+  {
+    "name": "Resistance Band Leg Curl",
+    "equipment": "Resistance Band",
+    "athlete": "male",
+    "review": {
+      "notes": "One knee bends against band resistance while the pelvis stays on the mat.",
+      "sha256": "066ce35f3839866cf9b44140a1be2932d940b04af733d86288b8b031c06ef281"
+    }
+  },
+  {
+    "name": "Reverse Snow Angel",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "Both extended arms sweep from the sides to overhead in prone.",
+      "sha256": "c3faf9cdfa4f85b7f2bf47b52945c165bc9dd260aa18a226dd4280511275c197"
+    }
+  },
+  {
+    "name": "Step Up",
+    "equipment": "Dumbbell",
+    "athlete": "male",
+    "review": {
+      "notes": "The lead foot loads the step before both feet finish on the platform.",
+      "sha256": "cc54a4d7e4754f30a307082aceac0e6d7e4b1ee0701f7d00f52f0fbd18a525c9"
+    }
+  },
+  {
+    "name": "Walking Lunge",
+    "equipment": "Dumbbell",
+    "athlete": "female",
+    "review": {
+      "notes": "Dumbbells remain at the sides as the athlete moves into a forward lunge.",
+      "sha256": "7f53b06dfbb48c02f2ac5c11dc6f51b5e0d1da487ba066ae1f843b22b77ae14d"
+    }
+  },
+  {
+    "name": "Wall Lateral Press",
+    "equipment": "Bodyweight",
+    "athlete": "male",
+    "review": {
+      "notes": "The arm stays braced against the wall as the athlete leans laterally into the press.",
+      "sha256": "9add91511548ee69248edcb3edab14d8cc5d2adbc621757c688a58ab6e20f08a"
+    }
+  },
+  {
+    "name": "Self Resisted Curl",
+    "equipment": "Bodyweight",
+    "athlete": "female",
+    "review": {
+      "notes": "The assisting hand supplies resistance as the working elbow bends.",
+      "sha256": "dbfc6d2b38bd60fef689d04cc6d67b4ba97c2893c8ac9ff30c4ded7dd4b2f494"
+    }
+  },
+  {
+    "name": "Neutral Grip Pull Up",
+    "equipment": "Pull Up Bar",
+    "athlete": "male",
+    "review": {
+      "notes": "The athlete moves from a hang to a raised position using parallel handles.",
+      "sha256": "8442ddae2e05af3b5410bfbbc6d06a97e0003c61d763b67ebc4dedd2544c76d2"
+    }
+  },
+  {
+    "name": "Weighted Pull Up",
+    "equipment": "Pull Up Bar",
+    "athlete": "female",
+    "review": {
+      "notes": "A dip-belt plate remains suspended throughout the rise to the bar.",
+      "sha256": "6c33174361c0f739ea6512a3b2770bc141177f2ca741012bee977d4f768e85f7"
+    }
+  },
+  {
+    "name": "Medicine Ball Slam",
+    "equipment": "Medicine Ball",
+    "athlete": "male",
+    "review": {
+      "notes": "The medicine ball travels from overhead to the floor as hips and knees bend.",
+      "sha256": "b8fc127c7d07b820554c49f67d6745c908ff0036a611622d13f2f961a3783f84"
+    }
+  },
+  {
+    "name": "Battle Ropes",
+    "equipment": "Battle Ropes",
+    "athlete": "female",
+    "review": {
+      "notes": "The stance stays braced as the waves travel along the two anchored ropes.",
+      "sha256": "40adf8f87bb63ebb15bb02a15e499e08bd340a92f148c008cd2af2e6b373737d"
+    }
+  },
+  {
+    "name": "Smith Machine Bench Press",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The guided Smith bar lowers toward the chest on a flat bench.",
+      "sha256": "2e3423ced595f91d1b1064663ff69180651dd9fdfdc281f39bc19ddad9101eda"
+    }
+  },
+  {
+    "name": "Smith Machine Bulgarian Split Squat",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The rear foot stays on the bench while the athlete descends under the guided bar.",
+      "sha256": "46bd07ce6f84d5e6253dbb3d389776afc46f7a7b7d8521a1d0cfaba585ad5e4e"
+    }
+  },
+  {
+    "name": "Smith Machine Reverse Lunge",
+    "equipment": "Machine",
+    "athlete": "male",
+    "review": {
+      "notes": "The guided bar remains across the shoulders as one foot steps back into a lunge.",
+      "sha256": "b786fa84afe29b7265980b5d97b13b95e9bc12d9032acd846097b5cd5be36f49"
+    }
+  },
+  {
+    "name": "Standing Calf Raise",
+    "equipment": "Machine",
+    "athlete": "female",
+    "review": {
+      "notes": "The forefeet remain on the machine platform while the heels rise.",
+      "sha256": "5e94095d5da6eab4e7b0a7318db6ca0ff50634bad242c70d3b34c815a589fdf9"
+    }
+  }
+]
