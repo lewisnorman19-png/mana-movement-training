@@ -2081,6 +2081,7 @@
   const $ = id => document.getElementById(id);
 
   let stream = null;
+  let cameraRequest = 0;
   let facing = "user";
   let capturedFile = null;
   let capturedURL = null;
@@ -2262,6 +2263,7 @@
   }
 
   function stopCamera() {
+    cameraRequest++;
     if (stream) {
       stream.getTracks().forEach(track => {
         track.stop();
@@ -2295,6 +2297,7 @@
     if (!video) return;
 
     stopCamera();
+    const request = cameraRequest;
 
     try {
       const next = await navigator.mediaDevices
@@ -2305,7 +2308,7 @@
           }
         });
 
-      if (!video.isConnected) {
+      if (request !== cameraRequest || !video.isConnected || document.hidden) {
         next.getTracks().forEach(track => track.stop());
         return;
       }
@@ -2313,6 +2316,7 @@
       stream = next;
       video.srcObject = next;
       await video.play();
+      if (request !== cameraRequest) return;
 
       if (note) {
         note.textContent =
@@ -2320,6 +2324,8 @@
       }
 
     } catch (error) {
+      if (request !== cameraRequest) return;
+      stopCamera();
       if (note) {
         note.textContent =
           "Camera unavailable. Check permissions " +
@@ -2392,11 +2398,15 @@
       canvas.height
     );
 
+    const request = cameraRequest;
     const blob = await new Promise(resolve => {
       canvas.toBlob(resolve, "image/jpeg", .85);
     });
+    canvas.width = canvas.height = 0;
 
-    if (!blob) return;
+    if (!blob || request !== cameraRequest || !video.isConnected) return;
+    const image = $("manaCameraCaptured104996");
+    if (!image) return;
 
     capturedFile = new File(
       [blob],
@@ -2407,9 +2417,6 @@
     clearCapturedURL();
 
     capturedURL = URL.createObjectURL(blob);
-
-    const image = $("manaCameraCaptured104996");
-    if (!image) return;
 
     image.src = capturedURL;
 
