@@ -817,10 +817,24 @@
     const title = personal.querySelector("h3");
     const originalTitle = title?.textContent || "Personal Details";
     const buttons = new Map();
+    const previousDisplay = new WeakMap();
     const hidden = (node, value) => {
       if (!node) return;
-      if (value) node.dataset.manaMenuHidden = "true";
-      else delete node.dataset.manaMenuHidden;
+      if (value) {
+        if (!previousDisplay.has(node)) previousDisplay.set(node, [
+          node.style.getPropertyValue("display"), node.style.getPropertyPriority("display")
+        ]);
+        node.dataset.manaMenuHidden = "true";
+        node.style.setProperty("display", "none", "important");
+      } else {
+        delete node.dataset.manaMenuHidden;
+        if (previousDisplay.has(node)) {
+          const [display, priority] = previousDisplay.get(node);
+          if (display) node.style.setProperty("display", display, priority);
+          else node.style.removeProperty("display");
+          previousDisplay.delete(node);
+        }
+      }
     };
     const originalStatus = $("manaExtendedStatus104901");
     const statusMirror = document.createElement("p");
@@ -1237,9 +1251,12 @@
 
     screen.dataset.manaProfileOrder = BUILD;
 
-    complete = true;
     installProfileMenu(shell, personal, training, nutrition, photos, avatar);
-    stopJobs();
+    complete = Boolean(menuView && $("manaProfileMenu105075"));
+    if (complete) {
+      stopJobs();
+      stopMountWatch();
+    }
 
     console.log(
       "[Mana Profile] Layout applied " + BUILD
@@ -1277,17 +1294,42 @@
     });
   }
 
+  // Build 105105: mobile Safari can mount extended fields after the bounded retries.
+  // Watch only the open profile until the menu is actually mounted.
+  let mountWatch = null;
+  let mountQueued = false;
+  function stopMountWatch() {
+    mountWatch?.disconnect();
+    mountWatch = null;
+  }
+  function watchMount() {
+    if (complete || mountWatch || !profileOpen()) return;
+    const screen = $(SCREEN);
+    if (!screen) return;
+    mountWatch = new MutationObserver(() => {
+      if (mountQueued || complete || !profileOpen()) return;
+      mountQueued = true;
+      requestAnimationFrame(() => {
+        mountQueued = false;
+        if (!complete && profileOpen()) arrange();
+      });
+    });
+    mountWatch.observe(screen, {childList:true, subtree:true});
+  }
+
   function checkOpen() {
     const open = profileOpen();
 
     if (open && !wasOpen) {
       wasOpen = true;
       menuView?.reset();
+      watchMount();
       schedule();
     } else if (!open && wasOpen) {
       wasOpen = false;
       menuView?.clear();
       stopJobs();
+      stopMountWatch();
     }
   }
 
@@ -1314,6 +1356,7 @@
     });
 
     if (wasOpen && !complete) {
+      watchMount();
       schedule();
     }
   }
@@ -1323,8 +1366,17 @@
     watch();
 
     if (profileOpen()) {
+      watchMount();
       schedule();
     }
+
+    window.addEventListener("mana:profile-synced", () => {
+      if (!complete && profileOpen()) {
+        watch();
+        watchMount();
+        schedule();
+      }
+    });
 
     $(SCREEN)?.addEventListener(
       "focusout",
