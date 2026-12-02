@@ -38,7 +38,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105085";
+  const BUILD = "105086";
 
   const STYLE_ID =
     "mana-v980-program-style";
@@ -1671,18 +1671,18 @@
 
       .mana-v980-exercise.mana-v980-has-static-photos {
         display:grid !important;
-        grid-template-columns:minmax(0,1fr) clamp(82px,24%,120px);
+        grid-template-columns:minmax(0,1fr) minmax(0,48%);
         grid-template-rows:auto 1fr;
         column-gap:12px;
         align-items:start;
       }
       .mana-v980-has-static-photos .mana-v980-exercise-name {grid-column:1;grid-row:1;overflow-wrap:anywhere;}
       .mana-v980-has-static-photos .mana-v980-exercise-detail {grid-column:1;grid-row:2;}
-      .mana-v980-static-photos {grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:6px;min-width:0;}
+      .mana-v980-static-photos {grid-column:2;grid-row:1 / span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0;}
       .mana-v980-static-photos figure {margin:0;min-width:0;}
       .mana-v980-static-photos figcaption {font-size:9px;font-weight:800;letter-spacing:.08em;color:#ff7927;text-align:center;margin-bottom:3px;}
       .mana-v980-static-photos img {display:block;width:100%;height:auto;max-height:125px;object-fit:contain;border-radius:6px;background:#101010;}
-      .mana-v980-photo-variant {font-size:9px;line-height:1.2;text-align:center;color:#bbb;overflow-wrap:anywhere;}
+      .mana-v980-photo-variant {grid-column:1 / -1;font-size:9px;line-height:1.2;text-align:center;color:#bbb;overflow-wrap:anywhere;}
 
       /* COMPLETE */
 
@@ -2448,17 +2448,7 @@
           </button>
 
 
-          <div
-            class="mana-v980-day-label"
-          >
-            ${
-              kind === "mana28"
-                ? `DAY ${day} OF 28`
-                : `WEEK ${week} • SESSION ${
-                    ((day - 1) % 7) + 1
-                  }`
-            }
-          </div>
+
 
         </div>
 
