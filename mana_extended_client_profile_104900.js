@@ -2,7 +2,7 @@
 /* ============================================================
    MANA MOVEMENT TRAINING
    CLIENT PROFILE RESTORE + PREMIUM COACH CHAT
-   BUILD 105060
+   BUILD 105063
 
    COMPLETE REPLACEMENT:
    mana_extended_client_profile_104900.js
@@ -34,7 +34,7 @@
    - Saves Gender in the existing profile upsert
    - No separate asynchronous Gender save
 
-   DOB FIX 105060
+   DOB FIX 105063
    - Preserves a valid DOB if cloud data is empty
    - Restores DOB from account-scoped local storage
    - Prevents blank DOB overwriting cloud DOB
@@ -44,7 +44,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105060";
+  const BUILD = "105063";
   const FLAG = "MANA_EXT_CLIENT_104901";
 
   if (window[FLAG]) return;
@@ -720,35 +720,13 @@
      locally before they are uploaded.
     */
 
-    node.addEventListener(
-      "change",
-      event => {
-        const input = event.target;
-
-        if (
-          !(input instanceof HTMLInputElement) ||
-          input.type !== "file" ||
-          !input.files?.[0]
-        ) {
-          return;
-        }
-
-        const key = input.id.replace(
-          "me-file-",
-          ""
-        );
-
-        if (
-          !photoTypes.some(
-            entry => entry[0] === key
-          )
-        ) {
-          return;
-        }
-
-        previewFile(key, input.files[0]);
-      }
-    );
+    for (const [key] of photoTypes) {
+      const input = $("me-file-" + key);
+      input?.addEventListener("change", () => {
+        const file = input.files?.[0];
+        if (file) previewFile(key, file);
+      });
+    }
 
     return true;
   }
@@ -967,7 +945,8 @@
             photo.angle === angle
           );
 
-        if (!record?.storage_path) continue;
+        const input = $("me-file-" + key);
+        if (!record?.storage_path || input?.files?.length) continue;
 
         const { data: signed, error: signError } =
           await client.storage
@@ -980,7 +959,9 @@
         if (
           !signError &&
           signed?.signedUrl &&
-          ticket === loadTicket
+          ticket === loadTicket &&
+          generation === accountGeneration &&
+          !input?.files?.length
         ) {
           previewURL(
             key,
@@ -989,9 +970,10 @@
         }
       }
 
-      status("");
+      if (ticket === loadTicket && generation === accountGeneration) status("");
 
     } catch (error) {
+      if (ticket !== loadTicket || generation !== accountGeneration) return;
       status(
         "Could not load additional details: " +
         (error.message || error),
@@ -1107,6 +1089,8 @@
     const generation = accountGeneration;
     const editAtSave = dobEdit;
     saving = true;
+    // A read started before Save must not restore older fields or photos.
+    loadTicket++;
 
     status("Saving contact details and photos…");
 
@@ -1217,7 +1201,7 @@
           angle
         );
 
-        input.value = "";
+        if (input.files?.[0] === file) input.value = "";
       }
 
       status(
