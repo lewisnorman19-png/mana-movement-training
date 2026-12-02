@@ -422,7 +422,8 @@ wide-grip-seated-row`.trim().split(/\s+/));
     "Smith Machine Decline Press",
     "Stationary Bike",
     "T Bar Row",
-    "Treadmill Walk"
+    "Treadmill Walk",
+    "90 Hip Rotation"
 ].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
 
   const clean = value =>
