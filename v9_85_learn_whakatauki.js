@@ -45,64 +45,80 @@
       title:
         "Progressive overload",
 
-      body:
-        "Your body adapts when training gradually becomes more challenging. Add a little weight, an extra rep, better control or improved range of motion over time rather than trying to change everything at once."
+      paragraphs: [
+        "Your body adapts when training gradually becomes more challenging.",
+        "Add a little weight, an extra rep, better control or improved range of motion over time rather than trying to change everything at once."
+      ]
     },
 
     {
       title:
         "Train with intent",
 
-      body:
-        "Every session should have a purpose. Good technique, controlled movement and appropriate effort matter more than simply completing exercises as fast as possible."
+      paragraphs: [
+        "Every session should have a purpose.",
+        "Good technique, controlled movement and appropriate effort matter more than simply completing exercises as fast as possible."
+      ]
     },
 
     {
       title:
         "Recovery is part of training",
 
-      body:
-        "Strength and fitness improve when training is followed by enough sleep, food, hydration and lower-intensity recovery. More work is not always better work."
+      paragraphs: [
+        "Strength and fitness improve when training is followed by enough sleep, food, hydration and lower-intensity recovery.",
+        "More work is not always better work."
+      ]
     },
 
     {
       title:
         "Protein supports repair",
 
-      body:
-        "Protein provides the building blocks your body uses to repair and maintain muscle. Spread useful protein choices across the day rather than relying on one meal."
+      paragraphs: [
+        "Protein provides the building blocks your body uses to repair and maintain muscle.",
+        "Spread useful protein choices across the day rather than relying on one meal."
+      ]
     },
 
     {
       title:
         "Hydration affects performance",
 
-      body:
-        "Even mild dehydration can make training feel harder. Build a consistent hydration habit across the day instead of trying to catch up during the workout."
+      paragraphs: [
+        "Even mild dehydration can make training feel harder.",
+        "Build a consistent hydration habit across the day instead of trying to catch up during the workout."
+      ]
     },
 
     {
       title:
         "Consistency beats perfection",
 
-      body:
-        "One missed workout or imperfect meal does not undo your progress. The pattern you repeat across weeks matters much more than a single day."
+      paragraphs: [
+        "One missed workout or imperfect meal does not undo your progress.",
+        "The pattern you repeat across weeks matters much more than a single day."
+      ]
     },
 
     {
       title:
         "Cardio supports strength",
 
-      body:
-        "Cardiovascular fitness improves work capacity, recovery between sets and general health. Mana 28 combines strength and cardio because both contribute to long-term performance."
+      paragraphs: [
+        "Cardiovascular fitness improves work capacity, recovery between sets and general health.",
+        "Mana 28 combines strength and cardio because both contribute to long-term performance."
+      ]
     },
 
     {
       title:
         "Mobility should help movement",
 
-      body:
-        "Useful mobility work should improve positions you actually need. Focus on controlled movement and the areas that limit your training rather than stretching everything."
+      paragraphs: [
+        "Useful mobility work should improve positions you actually need.",
+        "Focus on controlled movement and the areas that limit your training rather than stretching everything."
+      ]
     }
 
   ];
@@ -493,7 +509,7 @@
 
         color:#fff;
 
-        font-size:31px;
+        font-size:clamp(25px, 5vw, 31px);
 
         font-weight:950;
 
@@ -504,15 +520,11 @@
 
       .mana-v985-head p{
 
-        max-width:620px;
-
+        max-width:60ch;
         margin:0;
-
-        color:#999;
-
-        font-size:13px;
-
-        line-height:1.55;
+        color:var(--mana-silver, #C1C6CE);
+        font-size:15px;
+        line-height:1.6;
 
       }
 
@@ -575,9 +587,9 @@
 
         color:#fff;
 
-        font-size:14px;
+        font-size:16px;
 
-        font-weight:950;
+        font-weight:800;
 
         line-height:1.35;
 
@@ -600,17 +612,29 @@
 
         display:none;
 
-        padding:
-          0 15px 16px;
-
-        color:#aaa;
-
-        font-size:13px;
-
+        padding:16px clamp(15px, 4vw, 26px) 20px;
+        border-top:1px solid var(--mana-border, #4A4E55);
+        color:var(--mana-silver, #C1C6CE);
+        font-size:16px;
         line-height:1.65;
 
       }
 
+
+      .mana-v985-learn-body p {
+        max-width:62ch;
+        margin:0;
+        overflow-wrap:anywhere;
+      }
+
+      .mana-v985-learn-body p + p {
+        margin-top:.75em;
+      }
+
+      .mana-v985-learn-button:focus-visible {
+        outline:2px solid var(--mana-orange, #FF7927);
+        outline-offset:-3px;
+      }
 
       .mana-v985-learn-card.open
       .mana-v985-learn-body{
@@ -697,6 +721,8 @@
     }
 
 
+    if (content.querySelector(".mana-v985-learn")) return true;
+
     content.innerHTML = `
 
       <div
@@ -745,6 +771,8 @@
                   class="mana-v985-learn-button"
 
                   data-v985-learn="${index}"
+                  aria-expanded="false"
+                  aria-controls="manaV985Lesson${index}"
                 >
 
                   <strong>
@@ -754,7 +782,7 @@
                   </strong>
 
 
-                  <span>
+                  <span aria-hidden="true">
                     ⌄
                   </span>
 
@@ -763,10 +791,9 @@
 
                 <div
                   class="mana-v985-learn-body"
+                  id="manaV985Lesson${index}"
                 >
-                  ${esc(
-                    item.body
-                  )}
+                  ${item.paragraphs.map(paragraph => `<p>${esc(paragraph)}</p>`).join("")}
                 </div>
 
               </div>
@@ -790,14 +817,9 @@
           button.onclick =
             () => {
 
-              button
-                .closest(
-                  ".mana-v985-learn-card"
-                )
-                ?.classList
-                .toggle(
-                  "open"
-                );
+              const card = button.closest(".mana-v985-learn-card");
+              const expanded = card.classList.toggle("open");
+              button.setAttribute("aria-expanded", String(expanded));
 
             };
 
