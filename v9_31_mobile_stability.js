@@ -26,7 +26,7 @@
   "use strict";
 
   const BUILD =
-    "93110";
+    "105098";
 
   const SHELL_ID =
     "manaV83ProgramShell";
@@ -199,59 +199,39 @@
     return fuelComplete();
   }
 
+  // Build 105098: cancel superseded retry callbacks, not just ignore them.
+  let fuelRepairTimers = [];
+
+  function cancelFuelRepairTimers() {
+    fuelRepairTimers.forEach(id => clearTimeout(id));
+    fuelRepairTimers = [];
+  }
+
   function scheduleFuelRepair() {
-    if (
-      !mobileLike() ||
-      !fuelOpen()
-    ) {
+    if (!mobileLike() || !fuelOpen()) {
+      cancelFuelRepairTimers();
       return;
     }
 
-    const runId =
-      ++repairRun;
+    cancelFuelRepairTimers();
+    const runId = ++repairRun;
 
-    [
-      100,
-      300,
-      700
-    ].forEach(
-      delay => {
+    [100, 300, 700].forEach(delay => {
+      const id = setTimeout(() => {
+        fuelRepairTimers = fuelRepairTimers.filter(timer => timer !== id);
+        if (runId !== repairRun) return;
+        if (!fuelOpen()) {
+          cancelFuelRepairTimers();
+          return;
+        }
 
-        setTimeout(
-          () => {
-
-            if (
-              runId !==
-              repairRun
-            ) {
-              return;
-            }
-
-            if (
-              !fuelOpen()
-            ) {
-              return;
-            }
-
-            if (
-              fuelComplete()
-            ) {
-              repairRun += 1;
-              return;
-            }
-
-            if (
-              repairFuel()
-            ) {
-              repairRun += 1;
-            }
-
-          },
-          delay
-        );
-
-      }
-    );
+        if (fuelComplete() || repairFuel()) {
+          repairRun += 1;
+          cancelFuelRepairTimers();
+        }
+      }, delay);
+      fuelRepairTimers.push(id);
+    });
   }
 
   function handleClick(
