@@ -173,7 +173,43 @@ wide-grip-seated-row`.trim().split(/\s+/));
 
   // Premium-only runtime packages keyed by immutable exercise ID.
   // Legacy index remains for offline inventory only; never use it for playback.
-  const PREMIUM_PACKAGES = Object.freeze(Object.fromEntries(["Dumbbell Bench Press","Incline Dumbbell Press","Dumbbell Shoulder Press","Lateral Raise","One Arm Dumbbell Row","Dumbbell Curl","Dumbbell Romanian Deadlift","Goblet Squat","Barbell Row","Bench Press","Cable Triceps Pressdown","Conventional Deadlift","Lat Pulldown","Leg Press","Back Squat"].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
+  const PREMIUM_PACKAGES = Object.freeze(Object.fromEntries([
+    "Dumbbell Bench Press",
+    "Incline Dumbbell Press",
+    "Dumbbell Shoulder Press",
+    "Lateral Raise",
+    "One Arm Dumbbell Row",
+    "Dumbbell Curl",
+    "Dumbbell Romanian Deadlift",
+    "Goblet Squat",
+    "Barbell Row",
+    "Bench Press",
+    "Cable Triceps Pressdown",
+    "Conventional Deadlift",
+    "Lat Pulldown",
+    "Leg Press",
+    "Back Squat",
+    "Bodyweight Squat",
+    "Push Up",
+    "Hammer Curl",
+    "Glute Bridge",
+    "Front Raise",
+    "Split Squat",
+    "Dumbbell Shrug",
+    "Incline Push Up",
+    "Barbell Curl",
+    "Reverse Lunge",
+    "DB Calf Raise",
+    "Bird Dog",
+    "Barbell Shoulder Press",
+    "DB Split Squat",
+    "Dumbbell Chest Fly",
+    "Dead Bug",
+    "Dumbbell Incline Curl",
+    "Child Pose",
+    "Barbell Shrug",
+    "Dumbbell Glute Bridge"
+].map(name => [name, ROOT + "premium/" + encodeURIComponent(name + ".png")])));
 
   const clean = value =>
     String(value ?? "")
