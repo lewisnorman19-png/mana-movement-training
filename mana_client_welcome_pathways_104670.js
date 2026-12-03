@@ -537,7 +537,7 @@
       intro: program.intro
     }, body, {
       cancel: "BACK",
-      confirm: card.id === "manaV80Mana28" ? "REVIEW PROGRAM PURCHASE" : "CONTINUE TO PROGRAM"
+      confirm: card.id === "manaV80Mana28" ? "REVIEW MEMBERSHIP" : "CONTINUE TO PROGRAM"
     });
   }
 
@@ -609,9 +609,9 @@
         kicker: "MANA28 · PROGRAM REVIEW",
         title: "Your 28-day pathway",
         intro: "Review your program before starting."
-      }, `<div class="mana-welcome-note"><strong>Payment preview only</strong><p>Purchase price and billing terms have not been verified. Checkout is not enabled. Existing preview access remains available without payment.</p></div>`, {
+      }, `<div class="mana-welcome-note"><strong style="color:#FF7927;font-size:24px">$14.99 AUD / month</strong><p>Enjoy free introductory access while payments are being prepared. No card or payment required.</p></div>`, {
         cancel: "BACK",
-        confirm: "CONTINUE EXISTING PREVIEW ACCESS"
+        confirm: "CONTINUE FOR FREE"
       });
       return;
     }
