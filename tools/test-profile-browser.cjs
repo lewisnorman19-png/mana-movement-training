@@ -74,6 +74,17 @@ const path = require('node:path');
    page.on('pageerror',err=>errors.push(err.message));
    await page.goto('http://127.0.0.1:'+server.address().port);
    const assert = require('node:assert/strict');
+   const signedOut = page.locator('#authView');
+   await signedOut.waitFor({state:'visible'});
+   await signedOut.getByRole('button',{name:'Log in',exact:true}).waitFor();
+   assert.equal(await signedOut.getByRole('button',{name:/^(Client|Coach)$/}).count(),0);
+   assert.equal(await signedOut.getByText(/MANA 28 is your first program/).count(),0);
+   await signedOut.locator('#forgotPasswordBtn').waitFor({timeout:5000});
+   const loginCard = signedOut.locator('#manaLoginCard');
+   assert.deepEqual(await loginCard.evaluate(el => ({
+     border:getComputedStyle(el).borderTopWidth,
+     shadow:getComputedStyle(el).boxShadow
+   })),{border:'0px',shadow:'none'});
    const openedWithMenu = await page.evaluate(() => {
     window.showClientProfileView();
     const menu = document.getElementById('manaProfileMenu105075');
@@ -252,6 +263,7 @@ const path = require('node:path');
    await page.locator('#authView').waitFor({timeout:1500});
    await page.waitForFunction(() => window.testSignOutCount === 1 && !window.isManaSigningOut());
    assert.equal(await page.locator('#authView').isVisible(),true);
+   assert.equal(await page.locator('#manaV97CoachLogout').isVisible(),false);
    assert.equal(await page.locator('#manaProfileScreen').isVisible(),false);
    assert.equal(await page.evaluate(() => window.testSignOutCount),1);
    assert.deepEqual(errors,[]);

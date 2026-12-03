@@ -35,8 +35,6 @@
 
   const STYLE_ID = "manaLoginSimpleStyle104930";
 
-  const ROLES_ID = "manaLoginRoles103880";
-
   /* ============================================================
      STYLING
      ============================================================ */
@@ -50,14 +48,6 @@
     style.id = STYLE_ID;
 
     style.textContent = `
-      /* Hide unnecessary workspace selection */
-
-      #${ROLES_ID},
-      #manaLoginRoleNote103880 {
-        display: none !important;
-        visibility: hidden !important;
-      }
-
       /* Keep login form clean */
 
       #authView #loginForm {
@@ -245,71 +235,10 @@
   }
 
   /* ============================================================
-     REMOVE CLIENT / COACH LOGIN SELECTION
-
-     Supabase already identifies the account's
-     authorised role after authentication.
-
-     Do not modify profile.role or grant
-     additional permissions.
-     ============================================================ */
-
-  function simplifyWorkspaceSelection() {
-
-    const roles = $(ROLES_ID);
-
-    if (!roles) return;
-
-    /*
-     The existing workspace-choice script uses
-     these buttons to capture a login preference.
-
-     Set Coach as the default for authorised
-     coach accounts, then hide the selector.
-
-     Normal client accounts continue through
-     their own role-based login route.
-    */
-
-    roles.querySelectorAll("[data-role]")
-      .forEach(button => {
-
-        const coach =
-          button.dataset.role === "coach";
-
-        button.setAttribute(
-          "aria-pressed",
-          String(coach)
-        );
-
-        button.tabIndex = -1;
-
-      });
-
-    roles.style.setProperty(
-      "display",
-      "none",
-      "important"
-    );
-
-    roles.setAttribute("aria-hidden", "true");
-
-    const note = $("manaLoginRoleNote103880");
-
-    if (note) {
-      note.style.display = "none";
-    }
-
-  }
-
-  /* ============================================================
      LOGIN SUBMISSION
 
      Keep the original Supabase login handler.
 
-     The older workspace-choice script reads the
-     selection on form submit. No changes to
-     the actual authentication request.
      ============================================================ */
 
   function prepareLoginForm() {
@@ -339,7 +268,6 @@
       "submit",
       () => {
 
-        simplifyWorkspaceSelection();
 
         /*
          Preserve whatever email the user
@@ -370,7 +298,6 @@
 
     prepareEmailField();
 
-    simplifyWorkspaceSelection();
 
     prepareLoginForm();
 

@@ -15,7 +15,6 @@
   const STYLE_ID = "manaLoginRunnerStyle103880";
   const HEADER_ID = "manaLoginRunnerHeader103880";
   const SHELL_ID = "manaLoginRunnerShell103880";
-  const ROLES_ID = "manaLoginRunnerRoles103880";
   const $ = id => document.getElementById(id);
 
   function installStyles() {
@@ -87,7 +86,7 @@
         letter-spacing:.20em;
         text-transform:uppercase;
       }
-      #${SHELL_ID}, #${SHELL_ID} > .card {
+      #${SHELL_ID}, #authView #${SHELL_ID} #manaLoginCard {
         width:100%!important;
         max-width:none!important;
         margin:0!important;
@@ -188,35 +187,9 @@
       #${SHELL_ID} > .card > p.tiny:last-child {
         display:none!important;
       }
-      #${ROLES_ID} {
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:10px;
-        margin-top:20px;
+      body:has(#authView:not(.hide)) #manaV97CoachLogout {
+        display:none!important;
       }
-      #${ROLES_ID} button {
-        min-height:44px;
-        border:1px solid #4A4E55;
-        border-radius:12px;
-        background:#15171B;
-        color:#C1C6CE;
-        font:750 14px system-ui,sans-serif;
-        cursor:pointer;
-      }
-      #${ROLES_ID} button[aria-pressed="true"] {
-        border-color:#FF7927;
-        color:#FFFFFF;
-        background:#1D2025;
-      }
-      #${ROLES_ID} p {
-        grid-column:1/-1;
-        text-align:center;
-        margin:0;
-        color:#A8AFB8;
-        font-size:11px;
-        line-height:1.5;
-      }
-      #${SHELL_ID} #resetPasswordPanel {padding-top:12px}
       #authView .hide {display:none!important}
       @media(max-width:520px) {
         #authView:not(.hide) {padding:24px 16px 45px!important;gap:17px!important}
@@ -255,30 +228,6 @@
     const loginButton = loginForm.querySelector(".btn.primary");
     if (loginButton) loginButton.textContent = "Log in";
 
-    let roles = $(ROLES_ID);
-    if (!roles) {
-      roles = document.createElement("div");
-      roles.id = ROLES_ID;
-      roles.innerHTML = `
-        <button type="button" data-role="client" aria-pressed="true">Client</button>
-        <button type="button" data-role="coach" aria-pressed="false">Coach</button>
-        <p id="manaLoginRoleNote103880">Access is determined by your account permissions.</p>
-      `;
-      card.appendChild(roles);
-      roles.addEventListener("click", event => {
-        const chosen = event.target.closest("[data-role]");
-        if (!chosen) return;
-        roles.querySelectorAll("button").forEach(b => {
-          b.setAttribute("aria-pressed", String(b === chosen));
-        });
-        const note = $("manaLoginRoleNote103880");
-        if (note) {
-          note.textContent = chosen.dataset.role === "coach"
-            ? "Coach workspace requires an authorised coach account."
-            : "Client workspace uses your existing membership.";
-        }
-      });
-    }
     window.MANA_LOGIN_RUNNER_BUILD = BUILD;
   }
 

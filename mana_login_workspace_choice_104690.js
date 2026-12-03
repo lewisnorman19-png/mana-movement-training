@@ -8,7 +8,6 @@
    mana_login_workspace_choice_104690.js
 
    PURPOSE:
-   - Make existing Client / Coach login options work
    - Allow an authorised coach to use Client mode
    - Restore the preferred workspace after refresh
    - Keep coach permissions account-controlled
@@ -27,12 +26,9 @@
 (() => {
   "use strict";
 
-  const BUILD = "104690";
 
   if (window.MANA_WORKSPACE_CHOICE_104690) return;
 
-  const ROLES_ID = "manaLoginRoles103880";
-  const PENDING_KEY = "mana:login-workspace-pending";
   const PREF_PREFIX = "mana:workspace:";
 
   const originalOpenCoach =
@@ -63,37 +59,6 @@
     } catch (_) {
       return fallback;
     }
-  }
-
-  function saveStored(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch (_) {}
-  }
-
-  function readPending() {
-    try {
-      return JSON.parse(
-        sessionStorage.getItem(PENDING_KEY) || "null"
-      );
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function writePending(value) {
-    try {
-      sessionStorage.setItem(
-        PENDING_KEY,
-        JSON.stringify(value)
-      );
-    } catch (_) {}
-  }
-
-  function clearPending() {
-    try {
-      sessionStorage.removeItem(PENDING_KEY);
-    } catch (_) {}
   }
 
   /* =====================================
@@ -132,32 +97,6 @@
 
   function selectedWorkspace(user) {
     if (!user?.id) return "coach";
-
-    const pending = readPending();
-
-    const email = String(
-      user.email || ""
-    ).trim().toLowerCase();
-
-    if (
-      pending &&
-      pending.email === email &&
-      (
-        pending.role === "client" ||
-        pending.role === "coach"
-      )
-    ) {
-      const selected = pending.role;
-
-      saveStored(
-        PREF_PREFIX + user.id,
-        selected
-      );
-
-      clearPending();
-
-      return selected;
-    }
 
     const saved = getStored(
       PREF_PREFIX + user.id
@@ -254,127 +193,5 @@
       arguments
     );
   };
-
-  /* =====================================
-     LOGIN ROLE SELECTOR
-
-     Keep the existing two buttons.
-     Capture the actual selection before
-     the original login submit handler runs.
-     ===================================== */
-
-  function rolesElement() {
-    return document.getElementById(ROLES_ID);
-  }
-
-  function setRole(role) {
-    const roles = rolesElement();
-    if (!roles) return;
-
-    roles.querySelectorAll("[data-role]")
-      .forEach(button => {
-        button.setAttribute(
-          "aria-pressed",
-          String(
-            button.dataset.role === role
-          )
-        );
-      });
-
-    const note = document.getElementById(
-      "manaLoginRoleNote103880"
-    );
-
-    if (note) {
-      note.textContent =
-        role === "coach"
-          ? "Coach Hub · Authorised coach accounts only."
-          : role === "client"
-            ? "Client App · Training, programs and wellbeing."
-            : "Choose your workspace: Client or Coach.";
-    }
-  }
-
-  function captureChoice() {
-    const roles = rolesElement();
-
-    const selected = roles?.querySelector(
-      '[data-role][aria-pressed="true"]'
-    );
-
-    const role = selected?.dataset.role || "";
-
-    const email = String(
-      document.getElementById("loginEmail")
-        ?.value || ""
-    ).trim().toLowerCase();
-
-    if (!email) {
-      clearPending();
-      return;
-    }
-
-    writePending({
-      email,
-      role: role === "client" ? "client" : "coach"
-    });
-  }
-
-  function install() {
-    const roles = rolesElement();
-    const form = document.getElementById(
-      "loginForm"
-    );
-
-    if (!roles || !form) {
-      console.warn(
-        "[Mana] Login workspace controls missing"
-      );
-      return;
-    }
-
-    /* Avoid treating the old visual-only
-       Client default as an explicit choice.
-       Without a choice, existing role-based
-       routing is preserved. */
-
-    setRole("");
-
-    roles.addEventListener(
-      "click",
-      event => {
-        const button = event.target.closest(
-          "[data-role]"
-        );
-
-        if (!button) return;
-
-        setRole(button.dataset.role);
-      }
-    );
-
-    /* Capture the selected workspace before
-       the existing Supabase login handler. */
-
-    form.addEventListener(
-      "submit",
-      captureChoice,
-      true
-    );
-
-    console.log(
-      "[Mana] Login workspace choice " + BUILD
-    );
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      install,
-      { once: true }
-    );
-  } else {
-    install();
-  }
 
 })();
