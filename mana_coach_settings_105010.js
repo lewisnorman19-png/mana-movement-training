@@ -844,6 +844,30 @@
         </div>
       </details>
 
+      <details class="mcs-card" id="mcsCoachReference">
+        <summary>
+          <span class="mcs-icon" aria-hidden="true">▤</span>
+          <span class="mcs-summary-copy">
+            <strong>Coach Reference</strong>
+            <small>Screening, programming, effort and recovery</small>
+          </span>
+          <span class="mcs-chevron" aria-hidden="true">›</span>
+        </summary>
+        <div class="mcs-content">
+          <p class="mcs-note">General coaching reference. Individualise all recommendations to the client's goals, experience, screening and professional advice.</p>
+          <h3>Client screening &amp; safety</h3>
+          <p>Review pre-exercise screening, relevant injuries, medications and restrictions before prescribing training. Seek appropriate medical clearance when indicated. Stop exercise for chest pain, faintness or unusual severe breathlessness and seek urgent medical assistance as appropriate.</p>
+          <h3>Programming fundamentals</h3>
+          <p>Strength: lower repetitions with adequate rest. Hypertrophy: moderate repetitions and sufficient weekly volume. Beginners: prioritise technique, manageable loads and consistency. Progress gradually when technique and recovery support it.</p>
+          <h3>Effort &amp; progression</h3>
+          <p>Resistance-training RPE 7, 8 and 9 approximately correspond to 3, 2 and 1 repetitions in reserve. RPE 10 means no further repetitions in reserve. These are estimates, not targets for every set.</p>
+          <h3>Exercise selection</h3>
+          <p>Match substitutions to the intended movement pattern, angle and training goal. Review the exercise demo and coaching cues before prescribing unfamiliar movements.</p>
+          <h3>Recovery &amp; nutrition</h3>
+          <p>Review sleep, hydration, soreness, energy and training history. Adjust workload when recovery is poor. Provide nutrition guidance within your qualifications and refer clinical or specialised dietary needs to an appropriate professional.</p>
+        </div>
+      </details>
+
       <div class="mcs-note">
         Settings are stored locally in this
         browser for your signed-in coach account.
