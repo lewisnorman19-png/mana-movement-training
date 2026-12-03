@@ -514,8 +514,11 @@
         border:0;
         border-radius:16px;
         margin-top:8px;
-        background:#f3d875;
-        color:#111;
+        -webkit-appearance:none;
+        appearance:none;
+        background:#ff7927;
+        color:#101215;
+        -webkit-text-fill-color:#101215;
         font-size:17px;
         font-weight:900;
       }
@@ -525,7 +528,8 @@
         min-height:22px;
         margin-top:8px;
         text-align:center;
-        color:#f3d875;
+        color:#ff7927;
+        -webkit-text-fill-color:#ff7927;
         font-size:13px;
       }
 

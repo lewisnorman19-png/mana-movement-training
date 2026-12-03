@@ -63,6 +63,7 @@
       }
       #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-name {
         margin:0!important;
+        background:none!important;
         color:#FFFFFF!important;
         -webkit-text-fill-color:#FFFFFF!important;
         font:900 clamp(31px,7vw,46px)/1.05 system-ui,sans-serif!important;
@@ -70,6 +71,7 @@
         white-space:nowrap!important;
       }
       #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-name span {
+        background:none!important;
         color:#FF7927!important;
         -webkit-text-fill-color:#FF7927!important;
       }
@@ -173,7 +175,9 @@
         color:#FF7927!important;
         -webkit-text-fill-color:#FF7927!important;
       }
-      #${SCREEN_ID} .mana-profile-save {
+      #${SCREEN_ID} #manaProfileSave {
+        -webkit-appearance:none!important;
+        appearance:none!important;
         background:#FF7927!important;
         border:1px solid #FF7927!important;
         color:#08090B!important;

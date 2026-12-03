@@ -73,6 +73,14 @@ const path = require('node:path');
    const menu = page.locator('#manaProfileMenu105075');
    await menu.waitFor({timeout:7000});
    assert.equal(await menu.getByRole('button').count(),8);
+   const brand = page.locator('#manaProfileBrand104000 .mana-profile-brand-name');
+   assert.equal(await brand.evaluate(el=>getComputedStyle(el).webkitTextFillColor),'rgb(255, 255, 255)');
+   assert.equal(await brand.locator('span').evaluate(el=>getComputedStyle(el).webkitTextFillColor),'rgb(255, 121, 39)');
+   const saveBackground = await page.locator('#manaProfileSave').evaluate(el=>({
+     color:getComputedStyle(el).backgroundColor,
+     image:getComputedStyle(el).backgroundImage
+   }));
+   assert.deepEqual(saveBackground,{color:'rgb(255, 121, 39)',image:'none'});
    const header = page.locator('#manaProfileScreen .mana-profile-head');
    assert.equal(await header.innerText().then(text => text.match(/profile/gi)?.length),1);
    await header.getByRole('heading',{name:'Profile',exact:true}).waitFor();
