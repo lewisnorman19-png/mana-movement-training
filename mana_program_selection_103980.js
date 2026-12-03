@@ -403,6 +403,25 @@
         isolation:isolate!important;
       }
 
+      /* Build 105109: on narrow screens show the artwork itself in each
+         banner rather than cropping the lower, darker parts of the login image.
+         Move the motif progressively left to retain the diagonal flow. */
+      @media(max-width:600px) {
+        html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel::before {
+          background-size:cover!important;
+          opacity:.26!important;
+        }
+        html body #${HOME_ID} #manaV80Mana28 > .mana-selection-panel::before {
+          background-position:right top!important;
+        }
+        html body #${HOME_ID} #manaV80Strength > .mana-selection-panel::before {
+          background-position:center top!important;
+        }
+        html body #${HOME_ID} #manaV80Life > .mana-selection-panel::before {
+          background-position:left top!important;
+        }
+      }
+
       /* Internal card layout */
 
       #${HOME_ID}
