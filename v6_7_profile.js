@@ -1094,7 +1094,10 @@
   }
 
 
+  window.populateManaProfile = populateProfile;
+
   function handleSave() {
+    window.syncManaProfileName?.();
     const previous =
       loadProfile();
 

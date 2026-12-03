@@ -907,6 +907,8 @@
         }
       }
 
+      window.syncManaProfileName?.();
+
       const consent = $("me-share-coach");
 
       if (consent) {

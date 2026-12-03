@@ -39,7 +39,6 @@
   let saving = false;
   let dirty = false;
   let generation = 0;
-  let saveButton = null;
 
   function read(key) {
     try {
@@ -258,12 +257,7 @@
   function refreshIdle() {
     if (!screenOpen() || editing()) return;
 
-    if (
-      typeof window.openManaProfile ===
-      "function"
-    ) {
-      window.openManaProfile();
-    }
+    window.populateManaProfile?.();
   }
 
   /* =====================================================
@@ -274,7 +268,7 @@
      ===================================================== */
 
   async function reconcileProfile() {
-    if (syncing) return;
+    if (syncing || saving) return;
 
     syncing = true;
 
@@ -379,6 +373,8 @@
   async function saveProfileCloud() {
     if (saving) return;
     saving = true;
+    generation++;
+    const profile = read(LEGACY);
 
     try {
       const session = await getSession();
@@ -402,8 +398,6 @@
         );
         return;
       }
-
-      const profile = read(LEGACY);
 
       if (!hasProfile(profile)) {
         status("Complete your profile first.");
@@ -450,33 +444,9 @@
     }
   }
 
-  /* =====================================================
-     SAVE BUTTON — PRESERVE ORIGINAL HANDLER
-     ===================================================== */
-
-  function wireSave() {
-    const button = $("manaProfileSave");
-
-    if (!button || button === saveButton) {
-      return;
-    }
-
-    saveButton = button;
-
-    button.addEventListener(
-      "click",
-      () => {
-        /*
-         Original v6.7 handler saves to
-         the existing browser key first.
-        */
-
-        setTimeout(() => {
-          void saveProfileCloud();
-        }, 150);
-      }
-    );
-  }
+  window.addEventListener("mana:profile-synced", event => {
+    if (event.detail?.source === "explicit-profile-save") void saveProfileCloud();
+  });
 
   /* =====================================================
      INIT
@@ -489,7 +459,7 @@
       "input",
       event => {
         if (
-          event.target?.matches(
+          event.isTrusted && event.target?.matches(
             "input,select,textarea"
           )
         ) {
@@ -503,7 +473,7 @@
       "change",
       event => {
         if (
-          event.target?.matches(
+          event.isTrusted && event.target?.matches(
             "input,select,textarea"
           )
         ) {
@@ -512,10 +482,6 @@
       },
       true
     );
-
-    [0,250,700].forEach(delay => {
-      setTimeout(wireSave,delay);
-    });
 
     await reconcileProfile();
 
@@ -549,7 +515,6 @@
     window.addEventListener(
       "pageshow",
       () => {
-        wireSave();
         void reconcileProfile();
       }
     );

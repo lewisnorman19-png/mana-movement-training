@@ -268,6 +268,7 @@
 
 
   function missingFields() {
+    window.syncManaProfileName?.();
 
     return REQUIRED_FIELDS
       .filter(
@@ -1149,11 +1150,13 @@
 
     const first =
       document.getElementById(
-        missing[0]?.id
+        missing[0]?.id === "manaProfileName" && document.getElementById("me-first_name")
+          ? "me-first_name" : missing[0]?.id
       );
 
 
     if (first) {
+      window.revealManaProfileField?.(first);
 
       first.scrollIntoView({
         behavior:

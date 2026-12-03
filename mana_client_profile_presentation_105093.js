@@ -457,32 +457,32 @@
      NAME SAVE COMPATIBILITY
      ===================================================== */
 
-  function connectNames() {
+  function syncName() {
     const first = $("me-first_name");
     const last = $("me-last_name");
     const full = $("manaProfileName");
+    if (!full) return "";
 
-    if (!first || !last || !full) return;
+    const name = [first?.value.trim(), last?.value.trim()].filter(Boolean).join(" ");
+    if (name) full.value = name;
+    return full.value.trim();
+  }
 
-    if (first.dataset.manaNames105022) return;
+  window.syncManaProfileName = syncName;
+
+  function connectNames() {
+    const first = $("me-first_name");
+    const last = $("me-last_name");
+    if (!first || !last || first.dataset.manaNames105022) return;
     first.dataset.manaNames105022 = "1";
 
-    const sync = () => {
-      const name = [
-        first.value.trim(),
-        last.value.trim()
-      ].filter(Boolean).join(" ");
-
-      if (full.value !== name) {
-        full.value = name;
-      }
-    };
-
-    first.addEventListener("input",sync);
-    last.addEventListener("input",sync);
-    first.addEventListener("change",sync);
-    last.addEventListener("change",sync);
+    for (const input of [first, last]) {
+      input.addEventListener("input", syncName);
+      input.addEventListener("change", syncName);
+    }
+    syncName();
   }
+
 
   /* =====================================================
      AGE FROM DATE OF BIRTH
@@ -897,11 +897,18 @@
     // Repeat-login review must use the same section menu as ordinary Profile.
     // Keep the existing Save & Continue action; do not use its label to expose the legacy form.
     menuView = {
+      reveal: input => {
+        const section = [[personal,"personal"], [training,"fitness"], [nutrition,"nutrition"]]
+          .find(([card]) => card.contains(input));
+        if (section && current !== section[1]) show(section[1]);
+      },
       reset: () => show("menu"),
       clear: () => info.replaceChildren()
     };
     menuView.reset();
   }
+
+  window.revealManaProfileField = input => menuView?.reveal(input);
 
   function arrange() {
     if (complete || !profileOpen() || editing()) {

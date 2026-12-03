@@ -260,6 +260,42 @@ const path = require('node:path');
    await screen.waitFor({state:'hidden'});
    await home.locator('#manaV80Strength').waitFor({state:'visible'});
 
+   // Exercise onboarding save with cloud-filled names and an empty legacy name.
+   await page.evaluate(async () => {
+     await window.manaSyncProfile();
+     window.openManaOnboardingStep1();
+   });
+   await onboarding.waitFor();
+   await page.waitForFunction(() => document.querySelector('#me-account-email')?.value === 'b@example.test');
+   await page.evaluate(() => {
+     document.getElementById('me-first_name').value = 'Fixture';
+     document.getElementById('me-last_name').value = 'Client';
+     document.getElementById('manaProfileName').value = '';
+     document.getElementById('manaProfileAge').value = '30';
+     document.getElementById('manaProfileHeight').value = '172';
+     document.getElementById('manaProfileWeight').value = '69.5';
+     for (const id of ['Gender','Goal','Days','Experience','Equipment','FuelGoal']) {
+       const select = document.getElementById('manaProfile'+id);
+       select.value = [...select.options].filter(option=>option.value).at(-1).value;
+     }
+   });
+   const expectedGoals = await page.evaluate(() => ({
+     goal:document.getElementById('manaProfileGoal').value,
+     fuelGoal:document.getElementById('manaProfileFuelGoal').value
+   }));
+   await save.evaluate(el=>el.click());
+   await page.waitForFunction(() => window.testCalls.some(({row}) =>
+     row?.user_id === 'synthetic-b' && row.name === 'Fixture Client' &&
+     row.height_cm === 172 && row.weight_kg === 69.5));
+   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mana-profile-v67')));
+   assert.equal(saved.goal,expectedGoals.goal);
+   assert.equal(saved.fuelGoal,expectedGoals.fuelGoal);
+   await screen.waitFor({state:'hidden'});
+   await page.evaluate(()=>window.openManaProfile());
+   await menu.getByRole('button',{name:/personal details/i}).click();
+   assert.equal(await page.locator('#manaProfileHeight').inputValue(),'172');
+   assert.equal(await page.locator('#manaProfileWeight').inputValue(),'69.5');
+
    const immediateLogout = await page.evaluate(() => {
      document.getElementById('authView').classList.add('hide');
      const logout = document.createElement('button');
