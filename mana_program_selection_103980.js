@@ -373,6 +373,36 @@
       }
 
 
+      /* Build 105108: continuous diagonal koru watermark.
+         Each card shows a different section of the same artwork.
+         No layout, click handlers or foreground elements change. */
+      html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel::before {
+        content:""!important;
+        display:block!important;
+        position:absolute!important;
+        inset:0!important;
+        z-index:-1!important;
+        pointer-events:none!important;
+        background-image:url("assets/exercises/mana-ngaitakoto-koru-login.png?v=1002")!important;
+        background-repeat:no-repeat!important;
+        background-size:165% 330%!important;
+        filter:grayscale(1) contrast(1.15)!important;
+        opacity:.22!important;
+        border-radius:inherit!important;
+      }
+      html body #${HOME_ID} #manaV80Mana28 > .mana-selection-panel::before {
+        background-position:100% 0%!important;
+      }
+      html body #${HOME_ID} #manaV80Strength > .mana-selection-panel::before {
+        background-position:50% 50%!important;
+      }
+      html body #${HOME_ID} #manaV80Life > .mana-selection-panel::before {
+        background-position:0% 100%!important;
+      }
+      html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel {
+        isolation:isolate!important;
+      }
+
       /* Internal card layout */
 
       #${HOME_ID}
