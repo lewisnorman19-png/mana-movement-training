@@ -738,6 +738,9 @@
     const style = document.createElement("style");
     style.textContent = `
       #manaProfileScreen [data-mana-menu-hidden="true"] {display:none !important;}
+      #manaProfileScreen[data-mana-profile-view]:not([data-mana-profile-view="menu"]) #manaV968Step1Hero {display:none!important;}
+      #manaProfileScreen #manaProfileMenuHome105075 {display:block;width:100%;min-height:44px;margin:0 0 12px;padding:10px 15px;border:1px solid #41454b;border-radius:12px;background:#15171b;color:#ff7927;font:700 14px system-ui;text-align:left;cursor:pointer;}
+      #manaProfileScreen.open {padding-top:calc(env(safe-area-inset-top, 0px) + 18px)!important;}
       #manaProfileScreen #manaProfileMenu105075 {display:grid;gap:10px;margin:16px 0;}
       #manaProfileScreen #manaProfileMenu105075 button,
       #manaProfileScreen #manaProfileMenuBack105075 {font:inherit;color:#fff;background:#15171b;border:1px solid #41454b;border-radius:14px;min-height:54px;text-align:left;cursor:pointer;}
@@ -775,6 +778,18 @@
     back.id = "manaProfileMenuBack105075";
     back.type = "button";
     back.textContent = "‹  Back to profile menu";
+    const home = document.createElement("button");
+    home.id = "manaProfileMenuHome105075";
+    home.type = "button";
+    home.textContent = "‹  Home";
+    shell.prepend(home);
+    home.addEventListener("click", () => {
+      // Use the established close handler so the repeat-login gate is cleared.
+      $("manaProfileClose")?.click();
+      if ($(SCREEN)?.classList.contains("open")) return;
+      if (typeof window.openManaOnboardingStep2 === "function") window.openManaOnboardingStep2();
+      $("manaV80HomeBtn")?.click();
+    });
     personal.before(menu,back);
     const sections = [
       ["photo","◉","Profile Photo","Update your profile photograph"],
@@ -851,6 +866,8 @@
     function show(view, focus = false) {
       const previous = current;
       current = view;
+      $(SCREEN).dataset.manaProfileView = view;
+      hidden(home, view !== "menu");
       const all = view === "all";
       hidden(menu, view !== "menu");
       hidden(back, view === "menu" || all);
