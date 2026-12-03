@@ -1635,6 +1635,11 @@
           );
 
 
+    document.getElementById("manaV80HomeBtn").onclick = () => {
+      window.scrollTo({ top:0, behavior:"instant" });
+    };
+
+
     document
       .getElementById(
         "manaV80ProfileSetup"
