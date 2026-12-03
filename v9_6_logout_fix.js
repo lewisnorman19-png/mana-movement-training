@@ -329,73 +329,17 @@
     }
 
 
-    /*
-      Close the visual app immediately.
-      The client should never be left
-      staring at a frozen logout button.
-    */
-
     resetModernScreens();
-
     hideAppViews();
-
-
-    /*
-      Clear route first so the route guard
-      cannot reopen the previous screen.
-    */
-
     clearSavedRoute();
 
-
-    /*
-      Give Supabase a short opportunity
-      to end the session normally.
-    */
+    currentUser = null;
+    mode = null;
+    showLogin();
+    window.dispatchEvent(new Event("mana:logout"));
 
     await safeSupabaseSignOut();
-
-
-    /*
-      Safety fallback:
-      remove any persisted local auth token.
-    */
-
     clearSupabaseLocalSession();
-
-
-    try {
-
-      if (
-        typeof currentUser !==
-        "undefined"
-      ) {
-
-        currentUser =
-          null;
-
-      }
-
-    } catch (_) {}
-
-
-    try {
-
-      if (
-        typeof mode !==
-        "undefined"
-      ) {
-
-        mode =
-          null;
-
-      }
-
-    } catch (_) {}
-
-
-    showLogin();
-
 
     if (button) {
 
@@ -414,79 +358,19 @@
   }
 
 
-  function wireLogout() {
-
-    const button =
-      document.getElementById(
-        BUTTON_ID
-      );
-
-
-    if (!button) {
-      return false;
-    }
-
-
-    /*
-      Replace the older Home logout handler.
-    */
-
-    button.onclick =
-      event => {
-
-        event.preventDefault();
-
-        event.stopPropagation();
-
-        logout();
-
-      };
-
-
-    return true;
-  }
-
-
   function init() {
-
-    [
-      300,
-      700,
-      1200,
-      2200
-    ].forEach(
-      delay => {
-
-        setTimeout(
-          wireLogout,
-          delay
-        );
-
-      }
-    );
-
-
-    const observer =
-      new MutationObserver(
-        () => {
-
-          wireLogout();
-
-        }
+    document.addEventListener("click", event => {
+      const button = event.target.closest?.(
+        "#manaV80LogoutBtn, #manaV97CoachLogout, #coachLogoutButton, #clientLogoutBtn"
       );
-
-
-    observer.observe(
-      document.body,
-      {
-        childList:true,
-        subtree:true
-      }
-    );
-
+      if (!button) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      void logout();
+    }, true);
   }
 
-
+  window.isManaSigningOut = () => signingOut;
   window.logoutManaSafe =
     logout;
 

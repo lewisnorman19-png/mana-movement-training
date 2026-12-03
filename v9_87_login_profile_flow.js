@@ -1072,10 +1072,10 @@
      OPEN PROFILE AFTER INTRO
      ========================================= */
 
-  function openRepeatLoginProfile() {
+  function openRepeatLoginProfile(continued) {
 
     if (
-      !explicitLoginPending()
+      !continued && !explicitLoginPending()
     ) {
 
       return;
@@ -1132,36 +1132,8 @@
   }
 
 
-  function handleIntroExit(
-    event
-  ) {
-
-    const button =
-      event.target.closest(
-        "#manaV81Enter, " +
-        "#manaV81Close"
-      );
-
-
-    if (!button) {
-
-      return;
-    }
-
-
-    if (
-      !explicitLoginPending() ||
-      !onboardingComplete()
-    ) {
-
-      return;
-    }
-
-
-    setTimeout(
-      openRepeatLoginProfile,
-      120
-    );
+  function handleIntroExit(event) {
+    openRepeatLoginProfile(event.detail.continued);
   }
 
 
@@ -1279,11 +1251,8 @@
     protectSessionRestore();
 
 
-    document.addEventListener(
-      "click",
-      handleIntroExit,
-      true
-    );
+    window.addEventListener("mana:intro-exit", handleIntroExit);
+    window.addEventListener("mana:logout", clearLoginGate);
 
 
     document.addEventListener(

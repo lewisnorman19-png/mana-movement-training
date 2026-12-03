@@ -930,6 +930,8 @@
     }
 
 
+    if (!onboardingActive() || !screen.classList.contains("open")) return;
+
     screen.classList.add(
       "mana-v968-step1"
     );
@@ -1408,34 +1410,10 @@
      INTRO
      ========================================= */
 
-  function handleIntroEnter(
-    event
-  ) {
-
-    if (
-      !event.target.closest(
-        "#manaV81Enter"
-      )
-    ) {
-
-      return;
-
+  function handleIntroEnter(event) {
+    if (!onboardingComplete() && (event.detail.continued || clientIsLoggedIn())) {
+      openStep1();
     }
-
-
-    if (
-      onboardingComplete()
-    ) {
-
-      return;
-
-    }
-
-
-    setTimeout(
-      openStep1,
-      100
-    );
   }
 
 
@@ -1443,7 +1421,8 @@
      PROFILE SAVED
      ========================================= */
 
-  function handleProfileSaved() {
+  function handleProfileSaved(event) {
+    if (event.detail?.source !== "explicit-profile-save") return;
 
     if (
       !onboardingActive()
@@ -1464,7 +1443,9 @@
 
 
     setTimeout(
-      showStep2,
+      () => {
+        if (onboardingActive() && profileScreen()?.classList.contains("open")) showStep2();
+      },
       140
     );
   }
@@ -1551,7 +1532,7 @@
 
 
     if (
-      introOpen()
+      introOpen() || profileScreen()?.classList.contains("open")
     ) {
 
       return;
@@ -1611,11 +1592,7 @@
     );
 
 
-    document.addEventListener(
-      "click",
-      handleIntroEnter,
-      true
-    );
+    window.addEventListener("mana:intro-exit", handleIntroEnter);
 
 
     document.addEventListener(

@@ -476,6 +476,8 @@
      ========================================= */
 
   function restoreManaApp() {
+    if (window.isManaSigningOut?.() ||
+        document.getElementById("manaProfileScreen")?.classList.contains("open")) return;
 
     if (
       !loginConfirmed
@@ -1059,16 +1061,14 @@
               clearEnteredMana();
 
 
-              setTimeout(
-                showLogin,
-                30
-              );
-
+              if (!window.isManaSigningOut?.()) setTimeout(showLogin, 30);
 
               return;
 
             }
 
+
+            if (window.isManaSigningOut?.()) return;
 
             if (
               (

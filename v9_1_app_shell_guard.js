@@ -479,6 +479,8 @@
   function restoreRoute(
     force = false
   ) {
+    if (window.isManaSigningOut?.() ||
+        document.getElementById(PROFILE_ID)?.classList.contains("open")) return;
     /*
       INTRO HAS ABSOLUTE PRIORITY.
     */
@@ -700,31 +702,15 @@
 
 
   function enterFromIntro() {
-    /*
-      Entering Mana Movement from Intro
-      should ALWAYS land on Home.
+    saveRoute({ screen:"home" });
 
-      It must not restore the program
-      the client used previously.
-    */
-
-    saveRoute({
-      screen:"home"
-    });
-
-
-    setTimeout(
-      () => {
-
-        hideOldClientUI();
-
-        hideModernOverlaysForHome();
-
-        showHome();
-
-      },
-      80
-    );
+    setTimeout(() => {
+      if (window.isManaSigningOut?.() ||
+          document.getElementById(PROFILE_ID)?.classList.contains("open")) return;
+      hideOldClientUI();
+      hideModernOverlaysForHome();
+      showHome();
+    }, 80);
   }
 
 

@@ -33,6 +33,8 @@ const path = require('node:path');
       const results = {data:[], error:null};
       window.testCalls = [];
       window.testSaveError = false;
+      window.testSignOutCount = 0;
+      window.testAuthListeners = [];
       const builder = new Proxy({}, {get(target,key) {
         if(key === 'then') return resolve=>resolve(results);
         if(key === 'maybeSingle') return async()=>({ data: null });
@@ -46,7 +48,16 @@ const path = require('node:path');
         auth: {
           getUser: async () => ({data:{user:window.testUser}}),
           getSession: async () => ({data:{session:null}}),
-          onAuthStateChange: () => ({data:{subscription:{unsubscribe(){}}}})
+          onAuthStateChange: listener => {
+            window.testAuthListeners.push(listener);
+            return {data:{subscription:{unsubscribe(){}}}};
+          },
+          signOut: async () => {
+            window.testSignOutCount++;
+            await new Promise(resolve => setTimeout(resolve, 500));
+            for (const listener of window.testAuthListeners) listener('SIGNED_OUT',null);
+            return {error:null};
+          }
         },
         from: ()=>builder,
         storage: {from: () => ({
@@ -175,6 +186,49 @@ const path = require('node:path');
    assert.deepEqual(await save.evaluate(el => ({
      color:getComputedStyle(el).backgroundColor, image:getComputedStyle(el).backgroundImage
    })),{color:'rgb(255, 121, 39)',image:'none'});
+   await page.evaluate(() => {
+     document.getElementById('manaProfileScreen').classList.remove('open');
+     window.openManaIntroduction();
+     document.getElementById('manaV81Enter').click();
+   });
+   await onboarding.waitFor();
+   await page.evaluate(() => window.dispatchEvent(new CustomEvent('mana:profile-synced')));
+   await page.waitForTimeout(250);
+   assert.equal(await page.locator('#manaProfileScreen').isVisible(), true);
+
+   await page.evaluate(() => {
+     document.getElementById('manaProfileScreen').classList.remove('open');
+     localStorage.setItem('mana-onboarding-complete-v9683','1');
+     localStorage.removeItem('mana-onboarding-active-v9683');
+     sessionStorage.removeItem('mana-v987-explicit-login-pending');
+     window.openManaIntroduction();
+     document.getElementById('manaV81Enter').click();
+   });
+   await page.waitForFunction(() => sessionStorage.getItem('mana-v987-profile-gate-open') === '1');
+   await page.waitForTimeout(250);
+   assert.equal(await page.locator('#manaProfileScreen').isVisible(), true);
+
+   const immediateLogout = await page.evaluate(() => {
+     document.getElementById('authView').classList.add('hide');
+     const logout = document.createElement('button');
+     logout.id = 'coachLogoutButton';
+     // Rename the hidden legacy control so this fixture simulates a replaced button.
+     document.getElementById(logout.id).removeAttribute('id');
+     document.body.append(logout);
+     logout.onclick = () => { throw Error('Stale logout handler executed'); };
+     logout.click();
+     for (const callback of window.testAuthListeners) callback('TOKEN_REFRESHED',{user:window.testUser});
+     return window.isManaSigningOut() &&
+       !document.getElementById('authView').classList.contains('hide') &&
+       !document.getElementById('manaProfileScreen').classList.contains('open');
+   });
+   assert.equal(immediateLogout,true);
+   await page.locator('#authView').waitFor({timeout:1500});
+   await page.waitForFunction(() => window.testSignOutCount === 1 && !window.isManaSigningOut());
+   assert.equal(await page.locator('#authView').isVisible(),true);
+   assert.equal(await page.locator('#manaProfileScreen').isVisible(),false);
+   assert.equal(await page.evaluate(() => window.testSignOutCount),1);
+   assert.deepEqual(errors,[]);
    await page.close();
   }
  } finally { await browser?.close();server.close(); }
