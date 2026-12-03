@@ -133,7 +133,22 @@ const path = require('node:path');
    }
    await menu.getByRole('button',{name:/personal details/i}).click();
    await page.waitForFunction(()=>document.querySelector('#me-account-email')?.value === 'a@example.test');
+   if (viewport.width === 390) {
+    const date = page.locator('#me-dob');
+    const dateDisplay = page.locator('.mana-dob-display-105032');
+    await dateDisplay.waitFor();
+    // If the phone's visual date box is missing, the native input must still be visible.
+    await dateDisplay.evaluate(el=>el.remove());
+    assert.equal(await date.evaluate(el=>getComputedStyle(el).opacity),'1');
+    await page.evaluate(() => window.openManaProfile());
+    await menu.getByRole('button',{name:/personal details/i}).click();
+    await dateDisplay.waitFor();
+    assert.equal(await dateDisplay.count(),1);
+   }
    await page.locator('#me-dob').fill('1990-01-01');
+   if (viewport.width === 390) {
+    assert.equal(await page.locator('.mana-dob-text-105032').textContent(),'01/01/1990');
+   }
    assert.equal(await page.locator('#manaProfileAge').inputValue(),String(new Date().getFullYear()-1990));
    await back.click();
    await menu.getByRole('button',{name:/progression photos/i}).click();

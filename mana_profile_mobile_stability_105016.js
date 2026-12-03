@@ -280,7 +280,7 @@
 
         #${SCREEN}
         #manaDobAgeRow104992
-        #me-dob {
+        .mana-dob-display-105032 + #me-dob {
           position: absolute !important;
           z-index: 2 !important;
           left: 0 !important;
@@ -312,7 +312,7 @@
         }
 
         #${SCREEN} #manaDobAgeRow104992
-        #me-dob::-webkit-calendar-picker-indicator {
+        .mana-dob-display-105032 + #me-dob::-webkit-calendar-picker-indicator {
           position: absolute;
           inset: 0;
           width: 100%;
@@ -519,7 +519,7 @@
         </svg>
       `;
 
-      field.appendChild(display);
+      input.before(display);
     }
 
     if (!input.dataset.manaDOB105032) {
@@ -720,6 +720,11 @@
     refreshDOB();
 
     scheduleDOBRefresh([150,500,1100]);
+
+    window.addEventListener("mana:profile-open", () => {
+      connect();
+      refreshDOB();
+    });
 
     document.addEventListener(
       "click",
