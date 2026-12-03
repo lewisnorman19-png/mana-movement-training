@@ -184,6 +184,26 @@
         flex-shrink: 0;
       }
 
+      #${SHELL}.${CIRCUIT} .mana-circuits-brand .mana-profile-brand-name {
+        white-space: nowrap !important;
+      }
+
+      @media (max-width:650px) {
+        #${SHELL}.${CIRCUIT} .mana-v83-head {
+          display: grid !important;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 8px;
+        }
+
+        #${SHELL}.${CIRCUIT} .mana-circuits-brand .mana-profile-brand-name {
+          font-size: clamp(20px, 7vw, 35px) !important;
+        }
+
+        #${SHELL}.${CIRCUIT} #manaV83Back {
+          justify-self: end;
+        }
+      }
+
       /* Hide extra Profile in program
          header, retain Home. */
 
