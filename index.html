@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="MANA 28"/>
-  <link rel="manifest" href="manifest.json?v=105119"/>
+  <link rel="manifest" href="manifest.json?v=105120"/>
   <link rel="apple-touch-icon" href="icon-192.svg"/>
   <title>Mana Movement Training v5.4.0</title>
   <style>
@@ -16,6 +16,18 @@
     a{color:inherit}.wrap{max-width:520px;margin:auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(90px + env(safe-area-inset-bottom))}
     .brand{display:flex;align-items:center;gap:14px;margin:6px 0 28px}.mark{width:52px;height:52px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font:700 36px Georgia,serif}
     .brand h1{font-size:20px;letter-spacing:.26em;margin:0}.brand small{display:block;color:var(--gold2);letter-spacing:.25em;margin-top:5px}
+    /* Profile owns its heading and actions even if an older theme layer is still present. */
+    body:has(> #manaProfileScreen.open) > .wrap > header.brand,
+    #manaProfileScreen #manaProfileBrand103990 {
+      display:none!important;
+    }
+    html body #manaProfileScreen button#manaProfileSave {
+      -webkit-appearance:none!important;
+      appearance:none!important;
+      background:#ff7927!important;
+      color:#101215!important;
+      -webkit-text-fill-color:#101215!important;
+    }
     .card{background:linear-gradient(145deg,#121212,#090909);border:1px solid #292310;border-radius:26px;padding:22px;margin:14px 0;box-shadow:0 16px 40px #0007}
     .hero h2{font-size:42px;line-height:.95;margin:10px 0}.gold{color:var(--gold2)} .muted{color:var(--muted)}
     input,select,textarea{width:100%;padding:15px 14px;border-radius:14px;border:1px solid #333;background:#0a0a0a;color:white;font-size:16px;margin:7px 0 14px}
