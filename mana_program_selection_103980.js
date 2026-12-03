@@ -403,18 +403,28 @@
         isolation:isolate!important;
       }
 
-      /* Build 105111: identical proven Mana28 crop on all mobile cards.
-         Use the panel background itself, not a pseudo-element or negative layer.
-         Desktop retains the approved diagonal artwork. */
+      /* Build 105112: three distinct crops of the original koru.
+         Neutralize the gold using luminosity blending over charcoal.
+         Keep the proven direct-panel background on mobile. */
       @media(max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1000px) {
         html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel::before {
           display:none!important;
         }
         html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel {
-          background-image:linear-gradient(rgba(8,9,11,.74),rgba(8,9,11,.74)),url("assets/exercises/mana-ngaitakoto-koru-login.png?v=1002")!important;
-          background-size:100% 100%,165% 330%!important;
-          background-position:center,100% 0%!important;
+          background-color:#15171B!important;
+          background-image:linear-gradient(rgba(8,9,11,.72),rgba(8,9,11,.72)),url("assets/exercises/mana-ngaitakoto-koru-login.png?v=1002")!important;
+          background-blend-mode:normal,luminosity!important;
+          background-size:100% 100%,165% 300%!important;
           background-repeat:no-repeat!important;
+        }
+        html body #${HOME_ID} #manaV80Mana28 > .mana-selection-panel {
+          background-position:center,100% 16%!important;
+        }
+        html body #${HOME_ID} #manaV80Strength > .mana-selection-panel {
+          background-position:center,55% 48%!important;
+        }
+        html body #${HOME_ID} #manaV80Life > .mana-selection-panel {
+          background-position:center,0% 79%!important;
         }
       }
 
