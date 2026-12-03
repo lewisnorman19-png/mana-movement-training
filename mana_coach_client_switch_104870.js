@@ -26,7 +26,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "104872";
+  const BUILD = "105108";
   const FLAG = "MANA_WORKSPACE_SWITCH_104872";
 
   if (window[FLAG]) return;
@@ -518,9 +518,21 @@
 
         closeClientScreens();
 
-        await window.openConnectedCoach();
-
+        // The login router reads the saved workspace before opening Coach Hub.
+        // Persist the explicit choice first so the first click cannot redirect
+        // back into the Client App.
         savePreference("coach");
+
+        try {
+          await window.openConnectedCoach();
+
+          if (workspace() !== "coach" || !coachVisible()) {
+            throw new Error("Coach Hub did not open.");
+          }
+        } catch (error) {
+          if (workspace() !== "coach") savePreference("client");
+          throw error;
+        }
 
         /* FIX:
            Reopen the actual Coach Hub
