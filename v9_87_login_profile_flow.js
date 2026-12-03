@@ -1160,13 +1160,11 @@
     if (!reviewSaveIntent || !profileGateOpen() ||
         event.detail?.source !== "explicit-profile-save") return;
     reviewSaveIntent = false;
-    const screen = document.getElementById("manaProfileScreen");
     clearLoginGate();
     document.getElementById("manaV987LoginNote")?.remove();
     const save = document.getElementById("manaProfileSave");
     if (save) save.textContent = "SAVE PROFILE";
-    screen?.classList.remove("open");
-    document.body.style.overflow = "";
+    window.dispatchEvent(new Event("mana:profile-home"));
   }
 
 

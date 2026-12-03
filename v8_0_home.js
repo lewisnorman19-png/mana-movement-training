@@ -1719,8 +1719,11 @@
     buildHome();
 
     updateCurrentProgramUI();
+    return document.getElementById(HOME_ID);
   }
 
+
+  window.ensureManaHome = enforceHome;
 
   /* =========================================
      INIT

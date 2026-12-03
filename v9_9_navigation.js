@@ -821,24 +821,6 @@
      PROFILE / INTRO / COACH BACK
      ========================================= */
 
-  function wireProfileBack() {
-
-    const button =
-      document.getElementById(
-        "manaProfileClose"
-      );
-
-
-    if (button) {
-
-      button.textContent =
-        "← Back";
-
-    }
-
-  }
-
-
   function wireIntroBack() {
 
     const button =
@@ -887,7 +869,6 @@
 
     wireMembershipBack();
 
-    wireProfileBack();
 
     wireIntroBack();
 

@@ -95,7 +95,8 @@ const path = require('node:path');
    const header = page.locator('#manaProfileScreen .mana-profile-head');
    assert.equal(await header.innerText().then(text => text.match(/profile/gi)?.length),1);
    await header.getByRole('heading',{name:'Profile',exact:true}).waitFor();
-   const close = header.getByRole('button',{name:'Close profile'});
+   const close = header.getByRole('button',{name:'Home',exact:true});
+   assert.equal(await page.locator('#manaProfileScreen').getByRole('button',{name:'Home',exact:true}).count(),1);
    const bounds = await close.boundingBox();
    assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44);
    assert.equal(await close.evaluate(el => getComputedStyle(el).fontSize),'13px');
@@ -207,6 +208,31 @@ const path = require('node:path');
    await page.waitForFunction(() => sessionStorage.getItem('mana-v987-profile-gate-open') === '1');
    await page.waitForTimeout(250);
    assert.equal(await page.locator('#manaProfileScreen').isVisible(), true);
+
+   const home = page.locator('#manaV80Home');
+   await page.evaluate(() => {
+     currentUser = window.testUser;
+     mode = 'client';
+     document.getElementById('authView').classList.add('hide');
+     document.getElementById('coachClientDetailView').classList.add('hide');
+     document.getElementById('manaV80Home').style.display = 'none';
+   });
+   await close.click();
+   await screen.waitFor({state:'hidden'});
+   await home.locator('#manaV80Strength').waitFor({state:'visible'});
+   assert.equal(await page.evaluate(() =>
+     sessionStorage.getItem('mana-v987-profile-gate-open')), null);
+   assert.equal(await home.isVisible(),true);
+
+   await page.evaluate(() => {
+     localStorage.removeItem('mana-onboarding-complete-v9683');
+     window.openManaOnboardingStep1();
+   });
+   await onboarding.waitFor();
+   assert.equal(await screen.getByRole('button',{name:'Home',exact:true}).count(),1);
+   await close.click();
+   await screen.waitFor({state:'hidden'});
+   await home.locator('#manaV80Strength').waitFor({state:'visible'});
 
    const immediateLogout = await page.evaluate(() => {
      document.getElementById('authView').classList.add('hide');

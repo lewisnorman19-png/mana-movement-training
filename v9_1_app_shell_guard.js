@@ -147,10 +147,7 @@
 
 
   function showHome() {
-    const home =
-      document.getElementById(
-        HOME_ID
-      );
+    const home = document.getElementById(HOME_ID) || window.ensureManaHome?.();
 
 
     if (!home) {
@@ -715,6 +712,14 @@
 
 
   function wireRouteTracking() {
+    window.addEventListener("mana:profile-home", () => {
+      if (window.isManaSigningOut?.()) return;
+      clearTimeout(restoreTimer);
+      saveRoute({ screen:"home" });
+      showHome();
+      window.scrollTo({ top:0, behavior:"instant" });
+    });
+
     window.addEventListener(
       "mana:program-tab-change",
       () => {

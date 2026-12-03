@@ -461,22 +461,6 @@
       }
 
 
-      #manaProfileScreen.mana-v968-step1
-      .mana-profile-head{
-
-        display:
-          none !important;
-      }
-
-
-      #manaProfileScreen.mana-v968-step1
-      #manaProfileClose{
-
-        display:
-          none !important;
-      }
-
-
       .mana-v968-step1-hero {
         margin:0 0 16px;
       }
@@ -1246,25 +1230,8 @@
      ========================================= */
 
   function showStep2() {
-
-    profileScreen()
-      ?.classList
-      .remove(
-        "open"
-      );
-
-
-    document.body.style.overflow =
-      "";
-
-
     cleanHome();
-
-
-    window.scrollTo({
-      top:0,
-      behavior:"instant"
-    });
+    window.dispatchEvent(new Event("mana:profile-home"));
   }
 
 

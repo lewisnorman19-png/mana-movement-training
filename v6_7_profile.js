@@ -22,10 +22,6 @@
   const TARGET_KEY =
     "mana-fuel-v58-targets";
 
-  let returnTo =
-    "home";
-
-
   function safeJson(raw, fallback) {
     try {
       return JSON.parse(raw);
@@ -587,9 +583,9 @@
             type="button"
             class="mana-profile-close"
             id="manaProfileClose"
-            aria-label="Close profile"
+            aria-label="Home"
           >
-            ×
+            Home
           </button>
 
         </div>
@@ -1255,42 +1251,8 @@
   }
 
 
-  function strengthIsOpen() {
-    const shell =
-      document.getElementById(
-        "manaV83ProgramShell"
-      );
-
-    const title =
-      document.getElementById(
-        "manaV83Title"
-      );
-
-
-    return Boolean(
-      shell
-        ?.classList
-        .contains(
-          "open"
-        ) &&
-
-      title
-        ?.textContent
-        .trim()
-        .toUpperCase() ===
-        "MANA STRENGTH"
-    );
-  }
-
-
   function openProfile() {
     ensureProfileScreen();
-
-
-    returnTo =
-      strengthIsOpen()
-        ? "strength"
-        : "home";
 
 
     populateProfile();
@@ -1313,33 +1275,7 @@
 
 
   function closeProfile() {
-    document
-      .getElementById(
-        PROFILE_ID
-      )
-      ?.classList
-      .remove(
-        "open"
-      );
-
-
-    if (
-      returnTo ===
-      "strength" &&
-      typeof
-        window
-          .openManaProgram ===
-      "function"
-    ) {
-
-      window.openManaProgram(
-        "strength"
-      );
-    }
-
-
-    returnTo =
-      "home";
+    window.dispatchEvent(new Event("mana:profile-home"));
   }
 
 
