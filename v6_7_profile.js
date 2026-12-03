@@ -1300,6 +1300,7 @@
       .add(
         "open"
       );
+    window.dispatchEvent(new Event("mana:profile-open"));
   }
 
 

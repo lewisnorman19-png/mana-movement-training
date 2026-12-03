@@ -1360,18 +1360,19 @@
       schedule();
     }
 
-    // Explicit repeat-login entry must reset the section menu even when
-    // Safari coalesces close/open class mutations into one observer delivery.
-    window.addEventListener("mana:profile-review-open", () => {
+    function showProfileMenu() {
       if (!profileOpen()) return;
       watch();
       if (complete && $("manaProfileMenu105075")) {
         menuView?.reset();
-      } else {
+      } else if (!arrange()) {
         watchMount();
         schedule();
       }
-    });
+    }
+
+    window.addEventListener("mana:profile-open", showProfileMenu);
+    window.addEventListener("mana:profile-review-open", showProfileMenu);
 
     window.addEventListener("mana:profile-synced", () => {
       if (!complete && profileOpen()) {

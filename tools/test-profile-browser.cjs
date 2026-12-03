@@ -63,7 +63,13 @@ const path = require('node:path');
    page.on('pageerror',err=>errors.push(err.message));
    await page.goto('http://127.0.0.1:'+server.address().port);
    const assert = require('node:assert/strict');
-   await page.evaluate(() => window.openManaProfile());
+   const openedWithMenu = await page.evaluate(() => {
+    window.showClientProfileView();
+    const menu = document.getElementById('manaProfileMenu105075');
+    return Boolean(menu?.getClientRects().length) &&
+      document.getElementById('clientProfileView').classList.contains('hide');
+   });
+   require('node:assert/strict').equal(openedWithMenu, true);
    const menu = page.locator('#manaProfileMenu105075');
    await menu.waitFor({timeout:7000});
    assert.equal(await menu.getByRole('button').count(),8);

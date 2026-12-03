@@ -1280,37 +1280,10 @@
      opener. Never wrap View Client.
      ============================================================ */
 
-  function connectProfileOpen() {
-    const original =
-      window.openManaProfile;
-
-    if (typeof original !== "function") {
-      return;
-    }
-
-    if (original.__mana104901) return;
-
-    function openWithDetails(...args) {
-      const result =
-        original.apply(this, args);
-
-      setTimeout(() => {
-        void loadExtra();
-      }, 100);
-
-      return result;
-    }
-
-    openWithDetails.__mana104901 = true;
-
-    window.openManaProfile =
-      openWithDetails;
-  }
-
   function init() {
     installStyles();
 
-    connectProfileOpen();
+    window.addEventListener("mana:profile-open", loadExtra);
 
     /*
      If Profile is already open when this
