@@ -44,7 +44,7 @@
 
       /* Same heading typography as the Login screen.
          Compact runner sits to its left. */
-      #${SCREEN_ID} #${BRAND_ID} {
+      .mana-app-brand {
         display:flex!important;
         align-items:center!important;
         flex-wrap:nowrap!important;
@@ -52,16 +52,16 @@
         margin:0 0 22px!important;
         padding:0!important;
       }
-      #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-runner {
+      .mana-app-brand .mana-profile-brand-runner {
         flex:0 0 76px!important;
         width:76px!important;
         height:56px!important;
         background:transparent url("ui/mana-runner-logo.png?v=104000") center/contain no-repeat!important;
       }
-      #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-copy {
+      .mana-app-brand .mana-profile-brand-copy {
         min-width:0!important;
       }
-      #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-name {
+      .mana-app-brand .mana-profile-brand-name {
         margin:0!important;
         background:none!important;
         color:#FFFFFF!important;
@@ -70,12 +70,12 @@
         letter-spacing:.035em!important;
         white-space:nowrap!important;
       }
-      #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-name span {
+      .mana-app-brand .mana-profile-brand-name span {
         background:none!important;
         color:#FF7927!important;
         -webkit-text-fill-color:#FF7927!important;
       }
-      #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-sub {
+      .mana-app-brand .mana-profile-brand-sub {
         margin:4px 0 0!important;
         color:#C1C6CE!important;
         -webkit-text-fill-color:#C1C6CE!important;
@@ -230,18 +230,18 @@
           padding-left:12px!important;
           padding-right:12px!important;
         }
-        #${SCREEN_ID} #${BRAND_ID} {gap:7px!important}
-        #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-runner {
+        .mana-app-brand {gap:7px!important}
+        .mana-app-brand .mana-profile-brand-runner {
           flex:0 0 48px!important;
           width:48px!important;
           height:39px!important;
         }
-        #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-name {
+        .mana-app-brand .mana-profile-brand-name {
           font-size:clamp(22px,6.6vw,31px)!important;
           letter-spacing:-.015em!important;
           white-space:normal!important;
         }
-        #${SCREEN_ID} #${BRAND_ID} .mana-profile-brand-sub {
+        .mana-app-brand .mana-profile-brand-sub {
           font-size:9px!important;
         }
       }
@@ -249,14 +249,9 @@
     document.head.appendChild(style);
   }
 
-  function ensureBrand() {
-    const screen = $(SCREEN_ID);
-    const shell = screen?.querySelector(".mana-profile-shell");
-    const head = shell?.querySelector(".mana-profile-head");
-    if (!shell || !head || $(BRAND_ID)) return;
-
+  window.createManaAppBrand = () => {
     const brand = document.createElement("div");
-    brand.id = BRAND_ID;
+    brand.className = "mana-app-brand";
     brand.setAttribute("aria-label", "Mana Movement — Move with Purpose");
     brand.innerHTML = `
       <div class="mana-profile-brand-runner" aria-hidden="true"></div>
@@ -265,6 +260,17 @@
         <div class="mana-profile-brand-sub">TRAINING · MOVE WITH PURPOSE</div>
       </div>
     `;
+    return brand;
+  };
+
+  function ensureBrand() {
+    const screen = $(SCREEN_ID);
+    const shell = screen?.querySelector(".mana-profile-shell");
+    const head = shell?.querySelector(".mana-profile-head");
+    if (!shell || !head || $(BRAND_ID)) return;
+
+    const brand = window.createManaAppBrand();
+    brand.id = BRAND_ID;
     shell.insertBefore(brand, head);
   }
 

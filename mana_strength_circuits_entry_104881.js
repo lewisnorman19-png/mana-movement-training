@@ -169,6 +169,21 @@
         color: #C1C6CE !important;
       }
 
+      #${SHELL} .mana-circuits-brand,
+      #${SHELL}.${CIRCUIT} .mana-v83-brand-wrap {
+        display: none !important;
+      }
+
+      #${SHELL}.${CIRCUIT} .mana-circuits-brand {
+        display: flex !important;
+        min-width: 0;
+        margin: 0 !important;
+      }
+
+      #${SHELL}.${CIRCUIT} #manaV83Back {
+        flex-shrink: 0;
+      }
+
       /* Hide extra Profile in program
          header, retain Home. */
 
@@ -629,6 +644,14 @@
       CIRCUIT,
       circuits
     );
+
+    if (circuits && !shell.querySelector(".mana-circuits-brand")) {
+      const brand = window.createManaAppBrand?.();
+      if (brand) {
+        brand.classList.add("mana-circuits-brand");
+        shell.querySelector(".mana-v83-head")?.prepend(brand);
+      }
+    }
 
     $("manaCircuitsEntry104881")?.remove();
 
