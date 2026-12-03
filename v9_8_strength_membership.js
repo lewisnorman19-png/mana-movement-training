@@ -1169,12 +1169,25 @@
     }
 
 
-    savePlan(
-      plan
-    );
-
-
-    openStrength();
+    // Payment review is a preview until server-verified billing is ready.
+    const selected = PLANS[plan];
+    const holder = document.getElementById("manaV98Plans");
+    if (!holder) return;
+    holder.innerHTML = `
+      <div class="mana-v981-plan" style="grid-column:1/-1;max-width:540px;width:100%;margin:0 auto;box-sizing:border-box">
+        <div class="mana-v981-plan-label">MEMBERSHIP REVIEW · PREVIEW</div>
+        <h2>${esc(selected.title)}</h2>
+        <div class="mana-v981-price"><strong>${esc(selected.price)}</strong><span>AUD / month</span></div>
+        <p class="mana-v981-description">Recurring membership. Secure checkout and verified activation are not enabled yet. No payment will be taken here.</p>
+        <button type="button" class="mana-v981-button" id="manaReviewContinue">CONTINUE EXISTING PREVIEW ACCESS</button>
+        <button type="button" class="mana-v981-button" id="manaReviewBack" style="margin-top:10px;background:#252629;color:#fff;border:1px solid #626262">BACK TO MEMBERSHIPS</button>
+      </div>`;
+    document.getElementById("manaReviewBack").onclick = renderPlans;
+    document.getElementById("manaReviewContinue").onclick = () => {
+      savePlan(plan);
+      openStrength();
+    };
+    document.getElementById("manaReviewBack").focus();
   }
 
 
