@@ -27,7 +27,7 @@ async function test() {
       'select (auth.jwt()->>''sub'')::uuid';
       create table public.client_extended_profiles(user_id uuid primary key, details jsonb);
       create table public.profiles(id uuid primary key, role text);
-      create table public.client_program_assignments(client_id uuid, coach_id uuid);
+      create table public.client_program_assignments(client_id uuid, coach_id uuid, status text not null default 'active');
     `);
     for (const user of [a, b, coach, other, youth]) {
       const role = [coach, other].includes(user) ? 'coach' : 'client';
@@ -100,7 +100,7 @@ async function test() {
     assert.equal((await read(a))[0].review_state,'referral_required');
     assert.equal(await state(coach),null);
     await assert.rejects(grant(a,coach,true),{code:'42501'});
-    await db.query('insert into public.client_program_assignments values($1,$2),($1,$3)',[id(a),id(coach),id(other)]);
+    await db.query('insert into public.client_program_assignments(client_id,coach_id) values($1,$2),($1,$3)',[id(a),id(coach),id(other)]);
     assert.equal(await state(coach),null);
     await assert.rejects(grant(a,coach,true,'forged'),{code:'42501'});
     assert.equal((await grant(a,coach,true))[0].changed,true);
@@ -118,11 +118,15 @@ async function test() {
     assert.equal(await state(coach),null);
     await db.query('insert into auth.sessions(id,user_id) values($1,$2)',[id(coach+10),id(coach)]);
     assert.equal(await state(coach),'referral_required');
+    await db.query("update public.client_program_assignments set status='inactive' where coach_id=$1",[id(coach)]);
+    assert.equal(await state(coach),null);
+    await db.query("update public.client_program_assignments set status='active' where coach_id=$1",[id(coach)]);
+    assert.equal(await state(coach),'referral_required');
     await db.query('delete from public.client_program_assignments where coach_id=$1',[id(coach)]);
     assert.equal(await state(coach),null);
     assert.equal((await grant(a,coach,false))[0].changed,true);
     assert.equal((await grant(a,coach,false))[0].changed,false);
-    await db.query('insert into public.client_program_assignments values($1,$2)',[id(a),id(coach)]);
+    await db.query('insert into public.client_program_assignments(client_id,coach_id) values($1,$2)',[id(a),id(coach)]);
     assert.equal(await state(coach),null);
     const audit = await db.query("select coach_id,action from public.client_health_consent_events where purpose='coach_health_sharing' order by recorded_at");
     assert.deepEqual(audit.rows,[{coach_id:id(coach),action:'accepted'},{coach_id:id(coach),action:'withdrawn'}]);
