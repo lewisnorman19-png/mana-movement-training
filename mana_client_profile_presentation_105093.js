@@ -569,84 +569,6 @@
   }
 
   /* =====================================================
-     DAILY ACTIVITY COMPATIBILITY
-     ===================================================== */
-
-  function normaliseActivity(text) {
-    text = String(text || "").toLowerCase();
-
-    if (/very.active|extremely/.test(text))
-      return "very_active";
-
-    if (/sedentary|sitting/.test(text))
-      return "sedentary";
-
-    if (/moderate/.test(text))
-      return "moderate";
-
-    if (/light/.test(text))
-      return "light";
-
-    if (/active/.test(text))
-      return "active";
-
-    return "";
-  }
-
-  function connectActivity() {
-    const screen = $(SCREEN);
-    const custom = $("manaPremiumActivity104981");
-
-    if (!screen || !custom) return;
-
-    const existing = Array.from(
-      screen.querySelectorAll(
-        ".mana-profile-field,.me-field"
-      )
-    ).find(wrapper =>
-      wrapper.querySelector("label")
-        ?.textContent.trim()
-        .toLowerCase() === "daily activity" &&
-      wrapper.querySelector("select") !== custom
-    )?.querySelector("select");
-
-    if (!existing) return;
-
-    const customWrapper = custom.closest(
-      ".mana-premium-activity"
-    );
-
-    if (customWrapper) {
-      customWrapper.style.display = "none";
-    }
-
-    if (existing.dataset.manaActivity105022) return;
-
-    existing.dataset.manaActivity105022 = "1";
-
-    const sync = () => {
-      const value = normaliseActivity(
-        existing.value + " " +
-        (existing.selectedOptions?.[0]
-          ?.textContent || "")
-      );
-
-      if (value && value !== custom.value) {
-        custom.value = value;
-
-        custom.dispatchEvent(
-          new Event("change",{
-            bubbles:true
-          })
-        );
-      }
-    };
-
-    existing.addEventListener("change",sync);
-    sync();
-  }
-
-  /* =====================================================
      ONE PERMANENT ARRANGEMENT
      ===================================================== */
 
@@ -1247,7 +1169,6 @@
 
     connectNames();
     connectAge();
-    connectActivity();
 
     screen.dataset.manaProfileOrder = BUILD;
 
@@ -1484,7 +1405,7 @@
   let observedScreen = null;
 
   let savedGender = "";
-  let savedActivity = "";
+  let savedActivity;
 
   const activityFactors = {
     sedentary: 1.2,
@@ -1547,7 +1468,7 @@
         userId = nextId;
 
         savedGender = "";
-        savedActivity = "";
+        savedActivity = undefined;
 
         ready = false;
       }
@@ -1561,102 +1482,6 @@
   }
 
   /* ========================================================
-     FIND THE EXISTING DAILY ACTIVITY DROPDOWN
-     ======================================================== */
-
-  function activitySelect() {
-    const screen = $(SCREEN);
-    if (!screen) return null;
-
-    const fields = Array.from(
-      screen.querySelectorAll(
-        ".mana-profile-field, .me-field"
-      )
-    );
-
-    for (const field of fields) {
-      const label =
-        field.querySelector("label");
-
-      const select =
-        field.querySelector("select");
-
-      if (
-        label &&
-        select &&
-        label.textContent
-          .trim()
-          .toLowerCase() ===
-          "daily activity"
-      ) {
-        return select;
-      }
-    }
-
-    return $(ACTIVITY_ID);
-  }
-
-  function normaliseActivity(value, label = "") {
-    const text = (
-      String(value || "") +
-      " " +
-      String(label || "")
-    ).toLowerCase();
-
-    if (
-      /very.active|extremely|extra.active/.test(
-        text
-      )
-    ) return "very_active";
-
-    if (
-      /sedentary|mostly.sitting/.test(text)
-    ) return "sedentary";
-
-    if (/moderate/.test(text)) {
-      return "moderate";
-    }
-
-    if (/light/.test(text)) {
-      return "light";
-    }
-
-    if (/active/.test(text)) {
-      return "active";
-    }
-
-    return "";
-  }
-
-  function selectedActivity(select) {
-    if (!select) return "";
-
-    return normaliseActivity(
-      select.value,
-      select.selectedOptions?.[0]?.textContent
-    );
-  }
-
-  function setActivity(select, value) {
-    if (!select || !value) return;
-
-    const options = Array.from(
-      select.options
-    );
-
-    const match = options.find(option =>
-      normaliseActivity(
-        option.value,
-        option.textContent
-      ) === value
-    );
-
-    if (match) {
-      select.value = match.value;
-    }
-  }
-
-  /* ========================================================
      SAVE SELECTIONS WITHOUT SAVING WHOLE PROFILE
      ======================================================== */
 
@@ -1666,11 +1491,10 @@
     const gender =
       $("manaProfileGender")?.value || "";
 
-    const activity =
-      selectedActivity(activitySelect());
+    const activity = $(ACTIVITY_ID)?.value;
 
     if (gender) savedGender = gender;
-    if (activity) savedActivity = activity;
+    if (activity !== undefined) savedActivity = activity;
 
     const profile = readJSON(PROFILE_KEY);
 
@@ -1682,7 +1506,7 @@
     }
 
     if (
-      savedActivity &&
+      savedActivity !== undefined &&
       profile.dailyActivity !== savedActivity
     ) {
       profile.dailyActivity = savedActivity;
@@ -1724,10 +1548,9 @@
         "";
 
       const activity =
-        savedActivity ||
-        backup.dailyActivity ||
-        profile.dailyActivity ||
-        "";
+        savedActivity ?? window.normalizeManaDailyActivity(
+          backup.dailyActivity ?? profile.dailyActivity
+        );
 
       const genderSelect =
         $("manaProfileGender");
@@ -1740,41 +1563,16 @@
         genderSelect.value = gender;
       }
 
-      const activityField =
-        activitySelect();
-
-      if (
-        activityField &&
-        activity &&
-        selectedActivity(activityField) !==
-          activity
-      ) {
-        setActivity(
-          activityField,
-          activity
-        );
-      }
-
-      const custom =
-        $(ACTIVITY_ID);
-
-      if (
-        custom &&
-        activity &&
-        custom.value !== activity
-      ) {
-        custom.value = activity;
-      }
+      const activityField = $(ACTIVITY_ID);
+      if (activityField) activityField.value = activity;
 
       if (gender) {
         profile.gender = gender;
         savedGender = gender;
       }
 
-      if (activity) {
-        profile.dailyActivity = activity;
-        savedActivity = activity;
-      }
+      profile.dailyActivity = activity;
+      savedActivity = activity;
 
       writeJSON(PROFILE_KEY, profile);
 
@@ -1863,8 +1661,7 @@
       days === 4 ? 1.6 :
       days === 3 ? 1.5 : 1.4;
 
-    const activity =
-      selectedActivity(activitySelect());
+    const activity = $(ACTIVITY_ID)?.value;
 
     if (activityFactors[activity]) {
       factor = activityFactors[activity];
@@ -1910,8 +1707,7 @@
 
     if (
       field.id === "manaProfileGender" ||
-      field.id === ACTIVITY_ID ||
-      field === activitySelect()
+      field.id === ACTIVITY_ID
     ) {
       rememberSelections();
     }
@@ -1925,8 +1721,7 @@
         "manaProfileDays",
         "manaProfileFuelGoal",
         ACTIVITY_ID
-      ].includes(field.id) ||
-      field === activitySelect()
+      ].includes(field.id)
     ) {
       updatePreview();
     }
@@ -2014,9 +1809,9 @@
         "";
 
       savedActivity =
-        backup.dailyActivity ||
-        profile.dailyActivity ||
-        "";
+        window.normalizeManaDailyActivity(
+          backup.dailyActivity ?? profile.dailyActivity
+        );
 
       ready = true;
     }

@@ -67,6 +67,20 @@
     very_active: 1.9
   };
 
+  function normalizeDailyActivity(value) {
+    const legacyValues = {
+      mostlySeated: "sedentary",
+      lightlyActive: "light",
+      veryActive: "active",
+      physicalJob: "very_active"
+    };
+
+    if (Object.hasOwn(activityFactors, value)) return value;
+    return Object.hasOwn(legacyValues, value) ? legacyValues[value] : "";
+  }
+
+  window.normalizeManaDailyActivity = normalizeDailyActivity;
+
   const escapeHTML = value =>
     String(value ?? "").replace(
       /[&<>"']/g,
@@ -211,7 +225,7 @@
       days === 3 ? 1.5 : 1.4;
 
     const selectedFactor =
-      activityFactors[profile.dailyActivity];
+      activityFactors[normalizeDailyActivity(profile.dailyActivity)];
 
     if (selectedFactor) {
       factor = selectedFactor;
@@ -316,7 +330,7 @@
     if (!select) return;
 
     select.value =
-      read(PROFILE_KEY).dailyActivity || "";
+      normalizeDailyActivity(read(PROFILE_KEY).dailyActivity);
 
     select.addEventListener("change", () => {
       const profile = read(PROFILE_KEY);

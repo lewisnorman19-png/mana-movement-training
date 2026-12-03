@@ -45,14 +45,6 @@
     "mana-strength-v947-body-weight";
 
 
-  const ACTIVITY_WRAP_ID =
-    "manaV10162ActivityWrap";
-
-
-  const ACTIVITY_ID =
-    "manaV10162DailyActivity";
-
-
   let refreshTimer =
     null;
 
@@ -263,6 +255,11 @@
   ) {
 
     const map = {
+
+      sedentary: 1.20,
+      light: 1.30,
+      moderate: 1.40,
+      very_active: 1.60,
 
       mostlySeated:
         1.20,
@@ -674,55 +671,7 @@
       }
 
 
-      /* =====================================
-         PROFILE — DAILY ACTIVITY
-         ===================================== */
 
-      #${ACTIVITY_WRAP_ID}{
-
-        margin-top:
-          14px;
-
-      }
-
-
-      #${ACTIVITY_WRAP_ID}
-      label{
-
-        display:
-          block;
-
-        margin-bottom:
-          7px;
-
-      }
-
-
-      #${ACTIVITY_WRAP_ID}
-      select{
-
-        width:
-          100%;
-
-      }
-
-
-      #${ACTIVITY_WRAP_ID}
-      .m10162-activity-help{
-
-        margin-top:
-          7px;
-
-        color:
-          #777;
-
-        font-size:
-          10px;
-
-        line-height:
-          1.45;
-
-      }
 
 
       /* =====================================
@@ -1114,212 +1063,6 @@
 
 
   /* =========================================
-     PROFILE DAILY ACTIVITY FIELD
-     ========================================= */
-
-  function addActivityField() {
-
-    const profileScreen =
-      document.getElementById(
-        "manaProfileScreen"
-      );
-
-
-    if (
-      !profileScreen
-    ) {
-
-      return;
-
-    }
-
-
-    const existing =
-      document.getElementById(
-        ACTIVITY_WRAP_ID
-      );
-
-
-    if (
-      existing
-    ) {
-
-      populateActivity();
-
-      return;
-
-    }
-
-
-    const fuelCard =
-      profileScreen.querySelector(
-        ".mana-profile-fuel"
-      );
-
-
-    const targetGrid =
-      fuelCard
-        ?.querySelector(
-          ".mana-profile-fuel-targets"
-        );
-
-
-    if (
-      !fuelCard ||
-      !targetGrid
-    ) {
-
-      return;
-
-    }
-
-
-    const wrapper =
-      document.createElement(
-        "div"
-      );
-
-
-    wrapper.id =
-      ACTIVITY_WRAP_ID;
-
-
-    wrapper.className =
-      "mana-profile-field";
-
-
-    wrapper.innerHTML = `
-
-      <label>
-        Daily activity
-      </label>
-
-
-      <select
-        id="${ACTIVITY_ID}"
-      >
-
-        <option value="">
-          Select daily activity
-        </option>
-
-
-        <option value="mostlySeated">
-          Mostly seated
-        </option>
-
-
-        <option value="lightlyActive">
-          Lightly active
-        </option>
-
-
-        <option value="active">
-          Active day-to-day
-        </option>
-
-
-        <option value="veryActive">
-          Very active
-        </option>
-
-
-        <option value="physicalJob">
-          Physical job / highly active
-        </option>
-
-      </select>
-
-
-      <div
-        class="m10162-activity-help"
-      >
-        Think about work, walking and
-        normal movement outside your
-        planned workouts.
-      </div>
-
-    `;
-
-
-    targetGrid
-      .insertAdjacentElement(
-        "beforebegin",
-        wrapper
-      );
-
-
-    populateActivity();
-
-  }
-
-
-  function populateActivity() {
-
-    const field =
-      document.getElementById(
-        ACTIVITY_ID
-      );
-
-
-    if (
-      !field
-    ) {
-
-      return;
-
-    }
-
-
-    const profile =
-      loadProfile();
-
-
-    field.value =
-      profile.dailyActivity ||
-      "";
-
-  }
-
-
-  /* =========================================
-     SAVE DAILY ACTIVITY
-     ========================================= */
-
-  function saveActivityIntoProfile() {
-
-    const field =
-      document.getElementById(
-        ACTIVITY_ID
-      );
-
-
-    if (
-      !field
-    ) {
-
-      return;
-
-    }
-
-
-    const profile =
-      loadProfile();
-
-
-    profile.dailyActivity =
-      field.value ||
-      "";
-
-
-    saveProfile(
-      profile
-    );
-
-  }
-
-
-  /* =========================================
      UPDATE PROFILE TARGET PREVIEW
      ========================================= */
 
@@ -1436,49 +1179,6 @@
 
 
   /* =========================================
-     LIVE ACTIVITY PREVIEW
-     ========================================= */
-
-  function previewActivity() {
-
-    const field =
-      document.getElementById(
-        ACTIVITY_ID
-      );
-
-
-    if (
-      !field
-    ) {
-
-      return;
-
-    }
-
-
-    const profile =
-      loadProfile();
-
-
-    profile.dailyActivity =
-      field.value ||
-      "";
-
-
-    const targets =
-      calculateTargets(
-        profile
-      );
-
-
-    updateProfilePreview(
-      targets
-    );
-
-  }
-
-
-  /* =========================================
      WORKOUT ARROWS
      ========================================= */
 
@@ -1513,8 +1213,6 @@
   function refresh() {
 
     installStyles();
-
-    addActivityField();
 
     restoreWorkoutArrows();
 
@@ -1562,48 +1260,6 @@
   function bindClicks() {
 
     /*
-      PROFILE OPENING
-    */
-
-    document.addEventListener(
-      "click",
-      event => {
-
-        if (
-          event.target.closest(
-            [
-              "#manaV989ProfileButton",
-              "#manaV80ProfileBtn",
-              "#manaV80ProfileSetup",
-              "[data-page='profile']"
-            ].join(",")
-          )
-        ) {
-
-          [
-            40,
-            120,
-            300
-          ]
-            .forEach(
-              delay => {
-
-                setTimeout(
-                  addActivityField,
-                  delay
-                );
-
-              }
-            );
-
-        }
-
-      },
-      true
-    );
-
-
-    /*
       PROFILE SAVE
     */
 
@@ -1621,8 +1277,6 @@
 
         }
 
-
-        saveActivityIntoProfile();
 
 
         setTimeout(
@@ -1669,48 +1323,10 @@
 
 
   /* =========================================
-     CHANGE EVENTS
-     ========================================= */
-
-  function bindChanges() {
-
-    document.addEventListener(
-      "change",
-      event => {
-
-        if (
-          event.target.id ===
-          ACTIVITY_ID
-        ) {
-
-          previewActivity();
-
-        }
-
-      }
-    );
-
-  }
-
-
-  /* =========================================
      APP EVENTS
      ========================================= */
 
   function bindEvents() {
-
-    window.addEventListener(
-      "mana:profile-synced",
-      () => {
-
-        setTimeout(
-          addActivityField,
-          80
-        );
-
-      }
-    );
-
 
     [
       "mana:program-tab-change",
@@ -1755,11 +1371,6 @@
 
 
     window
-      .refreshManaProfileActivity =
-      addActivityField;
-
-
-    window
       .MANA_COMPATIBILITY_BUILD =
       BUILD;
 
@@ -1777,8 +1388,6 @@
     expose();
 
     bindClicks();
-
-    bindChanges();
 
     bindEvents();
 

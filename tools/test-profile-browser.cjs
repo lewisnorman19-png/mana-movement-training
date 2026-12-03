@@ -296,6 +296,22 @@ const path = require('node:path');
    assert.equal(await page.locator('#manaProfileHeight').inputValue(),'172');
    assert.equal(await page.locator('#manaProfileWeight').inputValue(),'69.5');
 
+   await back.click();
+   await menu.getByRole('button',{name:'Nutrition Goals',exact:false}).click();
+   const activity = screen.getByLabel('Daily activity outside workouts');
+   await activity.waitFor();
+   assert.equal(await screen.locator('#manaV10162DailyActivity').count(),0);
+   const calories = screen.locator('#manaProfileFuelCalories');
+   await activity.selectOption('sedentary');
+   const sedentaryCalories = await calories.innerText();
+   await activity.selectOption('very_active');
+   assert.notEqual(await calories.innerText(),sedentaryCalories);
+   await activity.selectOption('');
+   await back.click();
+   await menu.getByRole('button',{name:'Nutrition Goals',exact:false}).click();
+   assert.equal(await activity.inputValue(),'');
+   assert.equal(await page.evaluate(() => window.normalizeManaDailyActivity('physicalJob')),'very_active');
+
    const immediateLogout = await page.evaluate(() => {
      document.getElementById('authView').classList.add('hide');
      const logout = document.createElement('button');
