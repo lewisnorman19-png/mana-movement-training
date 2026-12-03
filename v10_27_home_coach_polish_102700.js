@@ -1050,38 +1050,6 @@
 
 
     /* =====================================
-       ORDER
-       ===================================== */
-
-    if (
-      strength &&
-      lyfe &&
-      mana28
-    ) {
-
-      const parent =
-        strength.parentElement;
-
-
-      if (parent) {
-
-        parent.insertBefore(
-          strength,
-          lyfe
-        );
-
-
-        parent.insertBefore(
-          lyfe,
-          mana28
-        );
-
-      }
-
-    }
-
-
-    /* =====================================
        MANA STRENGTH
        ===================================== */
 
