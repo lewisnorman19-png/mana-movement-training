@@ -1180,7 +1180,7 @@
         <div class="mana-v981-price"><strong>${esc(selected.price)}</strong><span>AUD / month</span></div>
         <p class="mana-v981-description">Monthly membership. Enjoy free introductory access while payments are being prepared. No card or payment required.</p>
         <button type="button" class="mana-v981-button" id="manaReviewContinue" style="background:#FF7927 !important;color:#111 !important;border:1px solid #FF7927 !important;box-shadow:none !important;outline-color:#FF7927 !important">CONTINUE FOR FREE</button>
-        <button type="button" class="mana-v981-button" id="manaReviewBack" style="margin-top:10px;background:#252629 !important;color:#fff !important;border:1px solid #626262 !important;box-shadow:none !important;outline-color:#FF7927 !important">BACK TO MEMBERSHIPS</button>
+        <button type="button" class="mana-v981-button" id="manaReviewBack" style="margin-top:12px !important;background:#252629 !important;color:#fff !important;border:1px solid #626262 !important;box-shadow:none !important;outline-color:#FF7927 !important"><span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-weight:900">BACK TO MEMBERSHIPS</span></button>
       </div>`;
     document.getElementById("manaReviewBack").onclick = renderPlans;
     document.getElementById("manaReviewContinue").onclick = () => {
