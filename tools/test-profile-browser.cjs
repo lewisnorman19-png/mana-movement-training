@@ -118,12 +118,16 @@ const path = require('node:path');
    await page.waitForFunction(()=>document.querySelector('#me-account-email')?.value === 'b@example.test' && !document.querySelector('#me-dob')?.value);
    assert.equal(await photo.inputValue(),'');
    assert.equal(await page.locator('#me-preview-baseline-front img').count(),0);
-   await save.evaluate(el=>{el.textContent='SAVE & CONTINUE →';});
-   await menu.waitFor({state:'hidden'});
-   assert.equal(await back.isVisible(),false);
-   assert.equal(await page.locator('#me-dob').isVisible(),true);
-   await save.evaluate(el=>{el.textContent='Save Profile';});
+   await menu.getByRole('button',{name:/personal details/i}).click();
+   await save.evaluate(el=>{
+     el.textContent='SAVE & CONTINUE →';
+     window.dispatchEvent(new CustomEvent('mana:profile-review-open'));
+   });
    await menu.waitFor({state:'visible'});
+   assert.equal(await back.isVisible(),false);
+   assert.equal(await page.locator('#me-dob').isVisible(),false);
+   assert.equal(await save.textContent(),'SAVE & CONTINUE →');
+   await save.evaluate(el=>{el.textContent='Save Profile';});
    await page.locator('#manaProfileClose').evaluate(el=>el.click());
    await page.evaluate(() => {
     const view = document.getElementById('coachClientDetailView');

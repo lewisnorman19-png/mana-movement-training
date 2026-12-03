@@ -2266,8 +2266,23 @@ function closeClientReport(){
 async function openCoachClientDetail(userId, clientName){
   hideQuickCoachPanels();
   renderSessionHistory("");
-  selectedCoachClient = {userId, clientName};
+  const selection = {userId, clientName};
+  const coachId = currentUser?.id;
+  selectedCoachClient = selection;
   currentClientReportData = null;
+  const isCurrent = () => selectedCoachClient === selection && currentUser?.id === coachId &&
+    !document.getElementById("coachClientDetailView").classList.contains("hide");
+  const noteDraft = document.getElementById("coachNoteDraft");
+  const noteStatus = document.getElementById("coachNoteStatus");
+  const noteActions = ["saveCoachNote", "quickSetFocusBtn", "quickRecordSessionBtn"]
+    .map(id => document.getElementById(id));
+  ["quickFocusInput", "quickSessionDuration", "quickSessionRpe", "quickSessionTitle", "quickSessionNotes"]
+    .forEach(id => { document.getElementById(id).value = ""; });
+  noteDraft.value = "";
+  noteStatus.textContent = "Loading note…";
+  noteDraft.disabled = true;
+  noteActions.forEach(button => { button.disabled = true; });
+  document.getElementById("requestCheckinStatus").textContent = "";
 
   coach.classList.add("hide");
   document.getElementById("coachClientDetailView").classList.remove("hide");
@@ -2294,12 +2309,15 @@ async function openCoachClientDetail(userId, clientName){
   try{
     const c = await supabaseClient();
 
-    const [progressRes, habitsRes, checkinsRes, strengthRes] = await Promise.all([
+    const [progressRes, habitsRes, checkinsRes, strengthRes, noteRes, reqRes] = await Promise.all([
       c.from("day_progress").select("day_number,completed,completed_at").eq("user_id",userId).order("day_number"),
       c.from("habit_logs").select("log_date,habit_key,completed").eq("user_id",userId).order("log_date",{ascending:false}),
       c.from("checkins").select("created_at,weight_kg,waist_cm,energy,note").eq("user_id",userId).order("created_at",{ascending:false}),
-      c.from("exercise_logs").select("day_number,exercise_name,weight_kg,updated_at").eq("user_id",userId).order("day_number",{ascending:false}).order("exercise_name")
+      c.from("exercise_logs").select("day_number,exercise_name,weight_kg,updated_at").eq("user_id",userId).order("day_number",{ascending:false}).order("exercise_name"),
+      c.from("coach_notes").select("note,updated_at").eq("client_id",userId).eq("coach_id",coachId).maybeSingle(),
+      c.from("checkin_requests").select("requested_at,status").eq("client_id",userId).eq("coach_id",coachId).order("requested_at",{ascending:false}).limit(1)
     ]);
+    if(!isCurrent()) return;
 
     if(progressRes.error) throw progressRes.error;
     if(habitsRes.error) throw habitsRes.error;
@@ -2592,11 +2610,9 @@ async function openCoachClientDetail(userId, clientName){
     }
 
     // Cloud coach note
-    const noteRes = await c.from("coach_notes")
-      .select("note,updated_at")
-      .eq("client_id",userId)
-      .maybeSingle();
-
+    noteDraft.disabled = Boolean(noteRes.error);
+    noteActions.forEach(button => { button.disabled = noteDraft.disabled; });
+    noteStatus.textContent = noteRes.error ? "Could not load this client’s note." : "";
     if(!noteRes.error && noteRes.data){
       const loadedCoachNote = noteRes.data.note || "";
       document.getElementById("coachNoteDraft").value = loadedCoachNote;
@@ -2611,12 +2627,6 @@ async function openCoachClientDetail(userId, clientName){
     }
 
     // Check-in request status
-    const reqRes = await c.from("checkin_requests")
-      .select("requested_at,status")
-      .eq("client_id",userId)
-      .order("requested_at",{ascending:false})
-      .limit(1);
-
     if(!reqRes.error && reqRes.data && reqRes.data.length){
       const latestReq=reqRes.data[0];
       document.getElementById("requestCheckinStatus").textContent =
@@ -2626,6 +2636,8 @@ async function openCoachClientDetail(userId, clientName){
     }
 
   }catch(err){
+    if(!isCurrent()) return;
+    noteStatus.textContent = "Could not load this client’s note.";
     document.getElementById("detailLatestCheckin").innerHTML =
       '<p class="muted">Could not load client details: '+esc(err?.message || String(err))+'</p>';
     document.getElementById("detailCheckinHistory").innerHTML = "";
@@ -2651,21 +2663,13 @@ document.getElementById("backToCoachClients").onclick = function(){
 };
 
 document.getElementById("saveCoachNote").onclick = async function(){
-  if(!selectedCoachClient) return;
+  const selection = selectedCoachClient;
   const status = document.getElementById("coachNoteStatus");
   status.textContent = "Saving…";
   try{
-    const c = await supabaseClient();
-    const {error} = await c.from("coach_notes").upsert({
-      client_id:selectedCoachClient.userId,
-      coach_id:currentUser.id,
-      note:document.getElementById("coachNoteDraft").value || "",
-      updated_at:new Date().toISOString()
-    },{onConflict:"coach_id,client_id"});
-    if(error) throw error;
-    status.textContent = "Saved to Mana cloud ✓";
-    if(currentClientReportData) currentClientReportData.coachNote = document.getElementById("coachNoteDraft").value || "";
+    await persistCoachNoteFromDraft(status);
   }catch(err){
+    if(selection !== selectedCoachClient) return;
     status.textContent = "Could not save: " + (err?.message || String(err));
   }
 };
@@ -2962,7 +2966,6 @@ async function saveSessionHistoryEdit(index){
     if(updated == null) throw new Error("Session entry not found");
     document.getElementById("coachNoteDraft").value = updated;
     await persistCoachNoteFromDraft(status);
-    renderSessionHistory(updated);
   }catch(err){
     if(status) status.textContent = "Could not save: " + (err?.message || String(err));
   }
@@ -2977,22 +2980,25 @@ async function deleteSessionHistoryEntry(index){
     document.getElementById("coachNoteDraft").value = updated;
     const tempStatus = document.createElement("span");
     await persistCoachNoteFromDraft(tempStatus);
-    renderSessionHistory(updated);
   }catch(err){
     alert("Could not delete session: " + (err?.message || String(err)));
   }
 }
 
 async function persistCoachNoteFromDraft(statusEl){
-  if(!selectedCoachClient) return false;
+  const selection = selectedCoachClient;
+  const coachId = currentUser?.id;
+  const draft = document.getElementById("coachNoteDraft");
+  if(!selection || !coachId || draft.disabled) return false;
+  const note = draft.value;
   const c = await supabaseClient();
-  const note = document.getElementById("coachNoteDraft").value || "";
   const {error} = await c.from("coach_notes").upsert({
-    client_id:selectedCoachClient.userId,
-    coach_id:currentUser.id,
+    client_id:selection.userId,
+    coach_id:coachId,
     note,
     updated_at:new Date().toISOString()
   },{onConflict:"coach_id,client_id"});
+  if(selection !== selectedCoachClient || coachId !== currentUser?.id) return false;
   if(error) throw error;
   if(currentClientReportData) currentClientReportData.coachNote = note;
   renderSessionHistory();
@@ -3024,8 +3030,7 @@ document.getElementById("saveQuickFocusBtn").onclick = async function(){
   status.textContent = "Saving…";
   try{
     appendStructuredCoachNote("NEXT FOCUS", value);
-    await persistCoachNoteFromDraft(status);
-    input.value = "";
+    if(await persistCoachNoteFromDraft(status)) input.value = "";
   }catch(err){
     status.textContent = "Could not save: " + (err?.message || String(err));
   }
@@ -3116,8 +3121,7 @@ document.getElementById("saveQuickSessionBtn").onclick = async function(){
     const meta = metaBits.length ? `[META:${metaBits.join(";")}] ` : "";
     const body = `[TYPE:${type}] ${meta}` + [title,notes].filter(Boolean).join(" — ");
     appendStructuredCoachNote("SESSION", body);
-    await persistCoachNoteFromDraft(status);
-    renderSessionHistory();
+    if(!await persistCoachNoteFromDraft(status)) return;
     document.getElementById("quickSessionDuration").value = "";
     document.getElementById("quickSessionRpe").value = "";
     document.getElementById("quickSessionTitle").value = "";
@@ -3182,19 +3186,23 @@ document.getElementById("copyQuickMessageBtn").onclick = async function(){
 
 
 document.getElementById("requestCheckinBtn").onclick = async function(){
-  if(!selectedCoachClient) return;
+  const selection = selectedCoachClient;
+  const coachId = currentUser?.id;
+  if(!selection || !coachId) return;
   const status = document.getElementById("requestCheckinStatus");
   status.textContent = "Sending request…";
   try{
     const c = await supabaseClient();
     const {error} = await c.from("checkin_requests").insert({
-      client_id:selectedCoachClient.userId,
-      coach_id:currentUser.id,
+      client_id:selection.userId,
+      coach_id:coachId,
       status:"requested"
     });
+    if(selection !== selectedCoachClient || coachId !== currentUser?.id) return;
     if(error) throw error;
     status.textContent = "Check-in requested ✓";
   }catch(err){
+    if(selection !== selectedCoachClient || coachId !== currentUser?.id) return;
     status.textContent = "Could not request: " + (err?.message || String(err));
   }
 };
@@ -4136,7 +4144,6 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v9_14_strength_ui_polish.js?v=91400"></script>
   <script src="v9_15_workout_complete.js?v=91501"></script>
   <script src="v9_16_exercise_coach.js?v=91600"></script>
-  <script src="v9_17_workout_exit_fix.js?v=91700"></script>
   <script src="v9_19_phone_resume.js?v=91902"></script>
   <script src="v9_20_workout_in_progress.js?v=92020"></script>
   <script src="v9_21_training_percentage.js?v=92100"></script>
