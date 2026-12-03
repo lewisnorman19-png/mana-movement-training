@@ -80,7 +80,7 @@
     coaching:{
       id:"coaching",
       title:"Personal Coaching",
-      price:"$149.99",
+      price:"$169.99",
       description:
         "Higher-touch coaching, accountability and personalised support.",
 
