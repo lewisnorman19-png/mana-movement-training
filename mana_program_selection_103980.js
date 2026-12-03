@@ -403,27 +403,18 @@
         isolation:isolate!important;
       }
 
-      /* Build 105110: mobile uses a separate positive-layer watermark.
-         Preserve desktop artwork exactly; avoid negative stacking in Safari. */
-      @media(max-width:600px) {
+      /* Build 105111: identical proven Mana28 crop on all mobile cards.
+         Use the panel background itself, not a pseudo-element or negative layer.
+         Desktop retains the approved diagonal artwork. */
+      @media(max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1000px) {
         html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel::before {
-          z-index:0!important;
-          background-size:auto 155%!important;
-          opacity:.32!important;
-          filter:grayscale(1) brightness(1.35)!important;
+          display:none!important;
         }
-        html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel > * {
-          position:relative!important;
-          z-index:1!important;
-        }
-        html body #${HOME_ID} #manaV80Mana28 > .mana-selection-panel::before {
-          background-position:85% 0%!important;
-        }
-        html body #${HOME_ID} #manaV80Strength > .mana-selection-panel::before {
-          background-position:50% 0%!important;
-        }
-        html body #${HOME_ID} #manaV80Life > .mana-selection-panel::before {
-          background-position:15% 0%!important;
+        html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel {
+          background-image:linear-gradient(rgba(8,9,11,.74),rgba(8,9,11,.74)),url("assets/exercises/mana-ngaitakoto-koru-login.png?v=1002")!important;
+          background-size:100% 100%,165% 330%!important;
+          background-position:center,100% 0%!important;
+          background-repeat:no-repeat!important;
         }
       }
 
