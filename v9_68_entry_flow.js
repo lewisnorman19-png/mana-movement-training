@@ -477,165 +477,15 @@
       }
 
 
-      .mana-v968-step1-hero{
-
-        position:
-          relative;
-
-        overflow:
-          hidden;
-
-        margin:
-          0
-          0
-          22px;
-
-        padding:
-          26px;
-
-        border:
-          1px solid
-          #766223;
-
-        border-radius:
-          27px;
-
-        background:
-          linear-gradient(
-            145deg,
-            #211c0d,
-            #121009 52%,
-            #080808
-          );
-
-        box-shadow:
-          0
-          18px
-          42px
-          rgba(
-            0,
-            0,
-            0,
-            .24
-          );
-      }
-
-
-      .mana-v968-step1-hero::before{
-
-        content:"";
-
-        position:
-          absolute;
-
-        top:0;
-        left:24px;
-        right:24px;
-
-        height:
-          3px;
-
-        background:
-          linear-gradient(
-            90deg,
-            transparent,
-            #f3d875,
-            transparent
-          );
-      }
-
-
-      .mana-v968-brand-row{
-
-        display:
-          flex;
-
-        align-items:
-          center;
-
-        gap:
-          14px;
-
-        margin-bottom:
-          24px;
-      }
-
-
-      .mana-v968-mark{
-
-        width:
-          54px;
-
-        height:
-          54px;
-
-        flex:
-          0
-          0
-          54px;
-
-        display:
-          grid;
-
-        place-items:
-          center;
-
-        border:
-          2px solid
-          #d4af37;
-
-        background:
-          #080808;
-
-        color:
-          #f3d875;
-
-        font:
-          700
-          35px
-          Georgia,
-          serif;
-      }
-
-
-      .mana-v968-brand-title{
-
-        color:#fff;
-
-        font-size:
-          17px;
-
-        font-weight:
-          950;
-
-        letter-spacing:
-          .15em;
-      }
-
-
-      .mana-v968-brand-kicker{
-
-        margin-top:
-          5px;
-
-        color:
-          #d4b85b;
-
-        font-size:
-          10px;
-
-        font-weight:
-          950;
-
-        letter-spacing:
-          .15em;
+      .mana-v968-step1-hero {
+        margin:0 0 16px;
       }
 
 
       .mana-v968-step-number{
 
         color:
-          #f3d875;
+          #ff7927;
 
         font-size:
           12px;
@@ -662,9 +512,9 @@
 
         font-size:
           clamp(
-            35px,
-            7vw,
-            50px
+            24px,
+            5vw,
+            32px
           );
 
         line-height:
@@ -723,16 +573,6 @@
         border-radius:
           17px !important;
 
-        background:
-          linear-gradient(
-            135deg,
-            #f3d875,
-            #bc8d28
-          ) !important;
-
-        color:
-          #090909 !important;
-
         font-size:
           14px !important;
 
@@ -757,7 +597,7 @@
       select{
 
         border-color:
-          #d9b646 !important;
+          #ff7927 !important;
 
         box-shadow:
           0
@@ -765,9 +605,9 @@
           0
           2px
           rgba(
-            243,
-            216,
-            117,
+            255,
+            121,
+            39,
             .10
           ) !important;
       }
@@ -788,16 +628,16 @@
 
         border:
           1px solid
-          #826c25;
+          #a95629;
 
         border-radius:
           15px;
 
         background:
-          #181409;
+          #211a15;
 
         color:
-          #ecd678;
+          #ffab78;
 
         font-size:
           13px;
@@ -1120,37 +960,6 @@
       hero.innerHTML = `
 
         <div
-          class="mana-v968-brand-row"
-        >
-
-          <div
-            class="mana-v968-mark"
-          >
-            M
-          </div>
-
-
-          <div>
-
-            <div
-              class="mana-v968-brand-title"
-            >
-              MANA MOVEMENT
-            </div>
-
-
-            <div
-              class="mana-v968-brand-kicker"
-            >
-              TRAINING • MOVE WITH PURPOSE
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div
           class="mana-v968-step-number"
         >
           STEP 1 • PROFILE & GOALS
@@ -1172,9 +981,9 @@
       `;
 
 
-      shell.prepend(
-        hero
-      );
+      const header = shell.querySelector(".mana-profile-head");
+      if (header) header.after(hero);
+      else shell.prepend(hero);
     }
 
 

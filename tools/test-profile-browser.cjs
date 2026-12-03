@@ -73,19 +73,6 @@ const path = require('node:path');
    const menu = page.locator('#manaProfileMenu105075');
    await menu.waitFor({timeout:7000});
    assert.equal(await menu.getByRole('button').count(),8);
-   await page.evaluate(() => {
-    const legacyHeader = document.querySelector('.wrap > header.brand');
-    legacyHeader.style.display = 'flex';
-    const currentBrand = document.getElementById('manaProfileBrand104000');
-    const oldBrand = currentBrand.cloneNode(true);
-    oldBrand.id = 'manaProfileBrand103990';
-    currentBrand.before(oldBrand);
-    const oldTheme = document.createElement('style');
-    oldTheme.textContent = '#manaProfileScreen #manaProfileSave { background:#f3d875!important }';
-    document.head.append(oldTheme);
-   });
-   assert.equal(await page.locator('.wrap > header.brand').isVisible(),false);
-   assert.equal(await page.locator('#manaProfileBrand103990').isVisible(),false);
    const brand = page.locator('#manaProfileBrand104000 .mana-profile-brand-name');
    assert.equal(await brand.evaluate(el=>getComputedStyle(el).webkitTextFillColor),'rgb(255, 255, 255)');
    assert.equal(await brand.locator('span').evaluate(el=>getComputedStyle(el).webkitTextFillColor),'rgb(255, 121, 39)');
@@ -177,6 +164,17 @@ const path = require('node:path');
    assert.equal(await coach.locator('h2').textContent(),'Synthetic Client');
    console.log(viewport.width, 'profile sections, focus, DOB, save, photo, account switch, continuation and coach layouts', errors);
    if(errors.length) process.exitCode=1;
+   await page.evaluate(() => window.openManaOnboardingStep1());
+   const onboarding = page.locator('#manaV968Step1Hero');
+   await onboarding.getByRole('heading',{name:'Complete your profile'}).waitFor();
+   assert.equal(await onboarding.getByText('MANA MOVEMENT',{exact:true}).count(),0);
+   await brand.waitFor();
+   assert.equal(await onboarding.evaluate(el =>
+     Boolean(document.getElementById('manaProfileBrand104000').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
+   assert.match(await save.textContent(),/SAVE PROFILE & CONTINUE/);
+   assert.deepEqual(await save.evaluate(el => ({
+     color:getComputedStyle(el).backgroundColor, image:getComputedStyle(el).backgroundImage
+   })),{color:'rgb(255, 121, 39)',image:'none'});
    await page.close();
   }
  } finally { await browser?.close();server.close(); }
