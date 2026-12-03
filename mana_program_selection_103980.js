@@ -387,7 +387,7 @@
         background-repeat:no-repeat!important;
         background-size:165% 330%!important;
         filter:grayscale(1) contrast(1.15)!important;
-        opacity:.22!important;
+        opacity:.16!important;
         border-radius:inherit!important;
       }
       html body #${HOME_ID} #manaV80Mana28 > .mana-selection-panel::before {
@@ -412,7 +412,7 @@
         }
         html body #${HOME_ID} button.mana-v8013-program > .mana-selection-panel {
           background-color:#15171B!important;
-          background-image:linear-gradient(rgba(8,9,11,.72),rgba(8,9,11,.72)),url("assets/exercises/mana-home-koru.webp")!important;
+          background-image:linear-gradient(rgba(8,9,11,.88),rgba(8,9,11,.88)),url("assets/exercises/mana-home-koru.webp")!important;
           background-blend-mode:normal,luminosity!important;
           background-size:100% 100%,165% 300%!important;
           background-repeat:no-repeat!important;
