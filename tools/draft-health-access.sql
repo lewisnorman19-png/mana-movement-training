@@ -19,6 +19,7 @@ as $$
     join public.client_program_assignments a on a.coach_id = u.id
     join public.profiles p on p.id = u.id
     where u.id = p_coach and a.client_id = p_client
+      and a.status = 'active'
       and u.raw_app_meta_data->>'role' = 'coach' and p.role::text = 'coach'
       and u.is_anonymous is false
       and (u.banned_until is null or u.banned_until <= statement_timestamp())
