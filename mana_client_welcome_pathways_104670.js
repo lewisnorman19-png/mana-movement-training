@@ -419,6 +419,7 @@
     modal.removeAttribute("aria-modal");
 
     pendingCard = null;
+    mana28Review = false;
 
     if (lastFocus?.isConnected) {
       lastFocus.focus({preventScroll:true});
@@ -513,6 +514,7 @@
   }
 
   function showPathway(card) {
+    mana28Review = false;
     const program = PROGRAMS[card.id];
     if (!program) return;
 
@@ -535,7 +537,7 @@
       intro: program.intro
     }, body, {
       cancel: "BACK",
-      confirm: "CONTINUE TO PROGRAM"
+      confirm: card.id === "manaV80Mana28" ? "REVIEW PROGRAM PURCHASE" : "CONTINUE TO PROGRAM"
     });
   }
 
@@ -598,8 +600,22 @@
      EXISTING PROGRAM NAVIGATION
      ===================================== */
 
+  let mana28Review = false;
   function continueToProgram() {
     const card = pendingCard;
+    if (card?.id === "manaV80Mana28" && !mana28Review) {
+      mana28Review = true;
+      showModal({
+        kicker: "MANA28 · PROGRAM REVIEW",
+        title: "Your 28-day pathway",
+        intro: "Review your program before starting."
+      }, `<div class="mana-welcome-note"><strong>Payment preview only</strong><p>Purchase price and billing terms have not been verified. Checkout is not enabled. Existing preview access remains available without payment.</p></div>`, {
+        cancel: "BACK",
+        confirm: "CONTINUE EXISTING PREVIEW ACCESS"
+      });
+      return;
+    }
+    mana28Review = false;
 
     closeModal();
 
