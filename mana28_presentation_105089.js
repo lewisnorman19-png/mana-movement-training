@@ -1729,30 +1729,7 @@
   }
 
   function runnerMarkup() {
-    return `
-      <span class="mana28-runner-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" role="img" aria-hidden="true">
-          <defs>
-            <filter id="mana28RunnerGlow104430" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="1.2" result="blur"></feGaussianBlur>
-              <feMerge>
-                <feMergeNode in="blur"></feMergeNode>
-                <feMergeNode in="SourceGraphic"></feMergeNode>
-              </feMerge>
-            </filter>
-          </defs>
-          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M23.5 8.2c2.4.4 3.8 1.1 5 2.1" stroke="#FF7927" stroke-width="1.8" opacity=".9"/>
-            <path d="M21.3 5.5c2.8.2 5 .9 7.1 2.4" stroke="#FF9854" stroke-width="1.6" opacity=".8"/>
-            <circle cx="19.8" cy="6.4" r="2.4" fill="#FFFFFF" stroke="none"/>
-            <path d="M18.7 8.9l-3.1 4.1 4.2 2.4 2.9 4.7" stroke="#FFFFFF" stroke-width="2.4" filter="url(#mana28RunnerGlow104430)"/>
-            <path d="M16.3 12.1l-4.1-.5-2.6 3.6" stroke="#FFFFFF" stroke-width="2.2"/>
-            <path d="M19.1 15.2l-4.4 4.5-4.2.9" stroke="#FFFFFF" stroke-width="2.2"/>
-            <path d="M22.4 19.8l3.2 4.9" stroke="#FFFFFF" stroke-width="2.2"/>
-          </g>
-        </svg>
-      </span>
-    `;
+    return '<span class="mana28-runner-mark" aria-hidden="true" style="background:url(ui/mana-koru-logo.svg?v=105137) center/contain no-repeat"></span>';
   }
 
   function titleMarkup() {
@@ -2038,7 +2015,7 @@
   const TITLE_ID = "manaV83Title";
   const TABS_ID = "manaV83Tabs";
 
-  const RUNNER = "ui/mana-runner-logo.png";
+  const RUNNER = "ui/mana-koru-logo.svg?v=105137";
 
   const ASSETS = {
     program: "ui/tab-workout.png",
