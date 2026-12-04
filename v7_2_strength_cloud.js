@@ -444,7 +444,7 @@
       const user = await getUser(client);
       if (expectedUserId && user?.id !== expectedUserId) return false;
 
-      if (client && user) await deleteCloudHistory(client, user);
+      if (client && user) {await deleteCloudHistory(client, user);localStorage.removeItem(LOCAL_KEY+'-pending:'+user.id);}
       if (expectedUserId && currentUser?.id !== expectedUserId) return false;
 
       /*
@@ -531,7 +531,7 @@
 
       const rawLocal=loadLocal();
       activeOwner=user.id;
-      let localLogs=[...rawLocal,...safeJson(localStorage.getItem(LOCAL_KEY+'-pending:'+user.id)||'[]',[])];
+      let localLogs=mergeLogs(safeJson(localStorage.getItem(LOCAL_KEY+'-pending:'+user.id)||'[]',[]),rawLocal);
 
       const cloudLogs =
         await loadCloud(
