@@ -1031,33 +1031,7 @@
     startOnboarding();
 
 
-    if (
-      typeof
-        window
-          .openManaProfile ===
-      "function"
-    ) {
-
-      window
-        .openManaProfile();
-
-    }
-
-
-    [
-      20,
-      100,
-      240
-    ].forEach(
-      delay => {
-
-        setTimeout(
-          decorateStep1,
-          delay
-        );
-
-      }
-    );
+    window.openManaProfile?.({ onboarding: true });
   }
 
 
@@ -1327,51 +1301,11 @@
      PROFILE BOTTOM TAB
      ========================================= */
 
-  function handleProfileNav(
-    event
-  ) {
-
-    if (
-      !event.target.closest(
-        "#manaV80ProfileBtn"
-      )
-    ) {
-
-      return;
-
-    }
-
-
-    /*
-      During first setup, Profile means
-      go back to Step 1.
-
-      After onboarding, the existing
-      Profile handler remains normal.
-    */
-
-    if (
-      onboardingActive()
-    ) {
-
-      setTimeout(
-        decorateStep1,
-        20
-      );
-
-
-      setTimeout(
-        decorateStep1,
-        120
-      );
-
+  function handleProfileOpen(event) {
+    if (event.detail?.onboarding) {
+      decorateStep1();
     } else {
-
-      setTimeout(
-        restoreNormalProfile,
-        20
-      );
-
+      restoreNormalProfile();
     }
   }
 
@@ -1394,30 +1328,13 @@
   function handleProfileSaved(event) {
     if (event.detail?.source !== "explicit-profile-save") return;
 
-    if (
-      !onboardingActive()
-    ) {
+    const screen = profileScreen();
+    if (!onboardingActive() || !screen?.classList.contains("mana-v968-step1")) return;
+    if (!savedProfileComplete()) return;
 
-      return;
-
-    }
-
-
-    if (
-      !savedProfileComplete()
-    ) {
-
-      return;
-
-    }
-
-
-    setTimeout(
-      () => {
-        if (onboardingActive() && profileScreen()?.classList.contains("open")) showStep2();
-      },
-      140
-    );
+    setTimeout(() => {
+      if (onboardingActive() && screen.matches(".open.mana-v968-step1")) showStep2();
+    }, 140);
   }
 
 
@@ -1565,11 +1482,7 @@
     window.addEventListener("mana:intro-exit", handleIntroEnter);
 
 
-    document.addEventListener(
-      "click",
-      handleProfileNav,
-      true
-    );
+    window.addEventListener("mana:profile-open", handleProfileOpen);
 
 
     document.addEventListener(

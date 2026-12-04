@@ -260,6 +260,15 @@ const path = require('node:path');
    await screen.waitFor({state:'hidden'});
    await home.locator('#manaV80Strength').waitFor({state:'visible'});
 
+   assert.equal(await page.evaluate(() =>
+     localStorage.getItem('mana-onboarding-active-v9683')), '1');
+   await home.locator('#manaV80ProfileBtn').click();
+   await screen.waitFor();
+   assert.equal(await onboarding.count(),0);
+   assert.match(await save.textContent(),/^SAVE PROFILE$/);
+   await close.click();
+   await screen.waitFor({state:'hidden'});
+
    // Exercise onboarding save with cloud-filled names and an empty legacy name.
    await page.evaluate(async () => {
      await window.manaSyncProfile();

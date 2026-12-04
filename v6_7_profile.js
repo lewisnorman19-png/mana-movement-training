@@ -1254,7 +1254,7 @@
   }
 
 
-  function openProfile() {
+  function openProfile({ onboarding = false } = {}) {
     ensureProfileScreen();
 
 
@@ -1269,7 +1269,7 @@
       .add(
         "open"
       );
-    window.dispatchEvent(new Event("mana:profile-open"));
+    window.dispatchEvent(new CustomEvent("mana:profile-open", { detail: { onboarding } }));
   }
 
 
