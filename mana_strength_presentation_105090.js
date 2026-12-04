@@ -3903,17 +3903,18 @@
   }
 
   function keepTickOrange() {
-    const workout = document.getElementById('manaStrengthV64Workout');
-    if (!workout) return;
-    /* Only the button with this exact text inside the feedback area. */
     const feedback = document.getElementById('manaV922Feedback');
-    const scopes = feedback ? [feedback] : [workout];
-    for (const scope of scopes) {
-      scope.querySelectorAll('button').forEach(button => {
-        if (!/^\s*✓?\s*TICK ALL SETS\s*$/i.test(button.textContent || '')) return;
-        button.classList.add('mana-tidy-tick-104400');
-      });
-    }
+    if (!feedback) return;
+    feedback.querySelectorAll('button').forEach(button => {
+      const label = (button.textContent || '').toUpperCase().replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').trim();
+      if (label !== 'TICK ALL SETS' && label !== 'TICK ALL WORKOUT SETS' && !button.matches('.mana-v920-workout-all,.mana-v920-tick-all')) return;
+      const done = button.classList.contains('done') || button.getAttribute('aria-pressed') === 'true';
+      const values = {color:done?'#08090B':'#FF7927','-webkit-text-fill-color':done?'#08090B':'#FF7927',background:done?'#FF7927':'#15171B','background-image':'none','border-color':'#FF7927','box-shadow':'none'};
+      for (const [key,value] of Object.entries(values)) {
+        if (button.style.getPropertyValue(key) !== value || button.style.getPropertyPriority(key) !== 'important') button.style.setProperty(key,value,'important');
+      }
+      button.classList.add('mana-tidy-tick-104400');
+    });
   }
 
   function keepOverviewWhite() {
