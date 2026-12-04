@@ -1063,7 +1063,7 @@
     if (save) {
 
       save.textContent =
-        "SAVE & CONTINUE →";
+        ["menu","all",undefined].includes(screen.dataset.manaProfileView) ? "SAVE & CONTINUE →" : "SAVE PROFILE";
     }
   }
 
@@ -1148,6 +1148,7 @@
     const button = event.target?.closest?.("#manaProfileSave");
     const screen = document.getElementById("manaProfileScreen");
     if (!button || button.disabled || !screen?.classList.contains("open")) return;
+    if (screen.dataset.manaProfileView && screen.dataset.manaProfileView !== "menu" && screen.dataset.manaProfileView !== "all") return;
     // Allow the existing click handlers to save before closing; require
     // the local save event rather than an unrelated background sync.
     reviewSaveIntent = true;
