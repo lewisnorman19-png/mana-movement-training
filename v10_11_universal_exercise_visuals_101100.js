@@ -1406,6 +1406,7 @@
 
     img.loading =
       "lazy";
+    img.decoding = "async";
 
     img.alt =
       exercise.target;
