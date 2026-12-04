@@ -3903,10 +3903,14 @@
   function keepTickOrange() {
     const feedback = document.getElementById('manaV922Feedback');
     if (!feedback) return;
+    const checks = [...document.querySelectorAll('#manaV64Exercises [data-v64-check]')];
+    const allDone = checks.length > 0 && checks.every(check => check.classList.contains('done'));
     feedback.querySelectorAll('button').forEach(button => {
       const label = (button.textContent || '').toUpperCase().replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').trim();
-      if (label !== 'TICK ALL SETS' && label !== 'TICK ALL WORKOUT SETS' && !button.matches('.mana-v920-workout-all,.mana-v920-tick-all')) return;
-      const done = button.classList.contains('done') || button.getAttribute('aria-pressed') === 'true';
+      if (!button.classList.contains('mana-tidy-tick-104400') && label !== 'TICK ALL SETS' && label !== 'TICK ALL WORKOUT SETS' && !button.matches('.mana-v920-workout-all,.mana-v920-tick-all')) return;
+      const done = allDone;
+      button.classList.toggle('mana-feedback-all-done',done);
+      button.setAttribute('aria-pressed',String(done));
       const values = {color:done?'#08090B':'#FF7927','-webkit-text-fill-color':done?'#08090B':'#FF7927',background:done?'#FF7927':'#15171B','background-image':'none','border-color':'#FF7927','box-shadow':'none'};
       for (const [key,value] of Object.entries(values)) {
         if (button.style.getPropertyValue(key) !== value || button.style.getPropertyPriority(key) !== 'important') button.style.setProperty(key,value,'important');
@@ -3952,7 +3956,7 @@
     }
     document.addEventListener('click', event => {
       if (!(event.target instanceof Element)) return;
-      if (event.target.closest('#manaV83Tabs,[class*="tick-all"],#manaV922Feedback')) schedule();
+      if (event.target.closest('#manaV83Tabs,[class*="tick-all"],#manaV922Feedback,#manaV64Exercises [data-v64-check]')) schedule();
     });
     schedule();
     window.MANA_STRENGTH_FINAL_TIDY_BUILD = '104400';
