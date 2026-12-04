@@ -1585,7 +1585,7 @@
           class="m1002-finisher-save"
           data-m1002-core-save
           ${allDone ? "" : "disabled"}>
-          FINISH & SAVE CORE ✓
+          ${allDone ? 'FINISH WORKOUT' : 'FINISH & SAVE CORE ✓'}
         </button>
 
         <button type="button"
@@ -2990,7 +2990,14 @@
     }
 
     if (el.closest("[data-m1002-core-save]")) {
-      void persistFinisher("core");
+      void (async () => {
+        if (!session || !coreTicks.every(row => row.length === coreRoutine().length)) return;
+        await persistFinisher("core");
+        if (session && finishers.core?.completed) {
+          const panel = $("m1002FinisherPanel");
+          if (panel && !panel.querySelector('[data-m1002-retry]')) await completeWorkout();
+        }
+      })();
       return;
     }
 
