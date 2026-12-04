@@ -6,7 +6,7 @@
    Presentation only. Reuses the existing introduction made by
    v8_1_introduction.js and sound/entry handling from v8_2_intro_access.js.
    Does not replace buttons, click handlers, login or client data.
-   Runner asset: ui/mana-runner-logo.png
+   Runner asset: ui/mana-koru-logo.svg?v=105137
    ============================================================= */
 (() => {
   "use strict";
@@ -45,7 +45,7 @@
         padding:0!important;
         margin:10px auto 12px!important;
         border:0!important;
-        background:transparent url("ui/mana-runner-logo.png?v=103890") center/contain no-repeat!important;
+        background:transparent url("ui/mana-koru-logo.svg?v=105137") center/contain no-repeat!important;
         font-size:0!important;
         color:transparent!important;
         box-shadow:none!important;
