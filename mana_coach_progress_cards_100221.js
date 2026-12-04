@@ -114,9 +114,9 @@
     }
     // Preserve Coach's own card values if present; use the automated
     // cards to supply only missing template cards.
-    order.forEach(name => {
-      const card = existing.get(name);
-      if (card && card.parentElement === coachGrid) coachGrid.appendChild(card);
+    const desired = order.map(name => existing.get(name)).filter(Boolean);
+    desired.forEach((card,index) => {
+      if (coachGrid.children[index] !== card) coachGrid.insertBefore(card,coachGrid.children[index] || null);
     });
     window.manaRefreshPeriodMetrics?.();
     const total = coachTotals();
