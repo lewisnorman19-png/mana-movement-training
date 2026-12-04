@@ -922,7 +922,7 @@
         border:1px solid #6d5b1f;
         border-radius:999px;
         background:#181509;
-        color:#f3d875;
+        color:#FF7927;
         font-size:10px;
         font-weight:900;
         letter-spacing:.08em;
@@ -938,10 +938,10 @@
         width:100%;
         min-height:44px;
         margin-top:10px;
-        border:1px solid #4c421e;
+        border:1px solid #FF7927;
         border-radius:13px;
-        background:#121008;
-        color:#f3d875;
+        background:#15171B;
+        color:#FF7927;
         font-size:12px;
         font-weight:900;
       }
@@ -950,10 +950,10 @@
         width:100%;
         min-height:50px;
         margin-top:18px;
-        border:1px solid #6b5920;
+        border:1px solid #FF7927;
         border-radius:15px;
-        background:#151208;
-        color:#f3d875;
+        background:#15171B;
+        color:#FF7927;
         font-size:13px;
         font-weight:900;
         transition:
@@ -964,12 +964,12 @@
       }
 
       .mana-v920-workout-all.done{
-        background:#f3d875;
-        border-color:#f3d875;
+        background:#FF7927;
+        border-color:#FF7927;
         color:#111;
         box-shadow:
-          0 0 0 1px rgba(243,216,117,.18),
-          0 8px 24px rgba(243,216,117,.10);
+          0 0 0 1px rgba(255,121,39,.18),
+          0 8px 24px rgba(255,121,39,.10);
       }
 
       .mana-v920-workout-all.done:active{
@@ -990,7 +990,7 @@
 
       .mana-v920-resume-note{
         margin-top:9px;
-        color:#f3d875;
+        color:#FF7927;
         font-size:11px;
         font-weight:800;
         line-height:1.4;
