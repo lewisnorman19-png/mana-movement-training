@@ -378,15 +378,6 @@
     if (!screen) return;
 
     const ids = [
-      "manaProfileName",
-      "manaProfileAge",
-      "manaProfileGender",
-      "manaProfileHeight",
-      "manaProfileWeight",
-      "manaProfileGoal",
-      "manaProfileDays",
-      "manaProfileExperience",
-      "manaProfileEquipment",
       "me-first_name",
       "me-last_name",
       "me-dob",
@@ -472,7 +463,7 @@
 
       lastAccount = id;
 
-      // Account hydration now owns base profile field cleanup. Do not clear the newly restored form from this delayed observer.
+      if (wasSignedIn) clearVisibleProfile();
 
     } catch (error) {
       console.warn(
