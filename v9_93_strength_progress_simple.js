@@ -3493,7 +3493,7 @@
 
 
     window.mountManaPilotReset?.(
-      holder.querySelector("#" + ROOT_ID),
+      holder,
       "Mana Strength",
       "All your Strength and Coach workout history, circuits, nutrition, water, recovery and weight logs on this device will be cleared. Profile and targets are retained.",
       async ownerId => {
