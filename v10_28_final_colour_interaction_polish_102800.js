@@ -130,7 +130,9 @@
     }
 
     .m1028-learning-icon {
-      color: ${GOLD};
+      color: #FF7927;
+      border-color: #FF7927;
+      background: #15171B;
     }
 
     /* COACH AND UPGRADE ACTIONS */
