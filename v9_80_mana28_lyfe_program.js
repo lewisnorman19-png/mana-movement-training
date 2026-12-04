@@ -2447,7 +2447,7 @@
         class="mana-v980-session"
       >
 
-        <div
+        ${kind === "mana28" && document.getElementById("manaV83Back") ? "" : `        <div
           class="mana-v980-session-top"
         >
 
@@ -2466,6 +2466,8 @@
 
         </div>
 
+
+`}
 
         <div
           class="mana-v980-workout-head"
