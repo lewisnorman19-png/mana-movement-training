@@ -98,7 +98,7 @@
         flex:0 0 76px!important;
         width:76px!important;
         height:56px!important;
-        background:transparent url("ui/mana-runner-logo.png?v=104080") center/contain no-repeat!important;
+        background:transparent url("ui/mana-koru-logo.svg?v=105137") center/contain no-repeat!important;
       }
       html body #${LAUNCH_ID} .mana-hub-brand-copy {min-width:0!important}
       html body #${LAUNCH_ID} .mana-hub-brand-name {
