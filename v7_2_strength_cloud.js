@@ -531,7 +531,7 @@
 
       const rawLocal=loadLocal();
       activeOwner=user.id;
-      let localLogs=rawLocal;
+      let localLogs=[...rawLocal,...safeJson(localStorage.getItem(LOCAL_KEY+'-pending:'+user.id)||'[]',[])];
 
       const cloudLogs =
         await loadCloud(
@@ -603,7 +603,8 @@
       }
 
       if((await getUser(client))?.id!==user.id||myGeneration!==syncGeneration)return;
-      if(rawLocal.some(l=>!localLogs.includes(l)))localStorage.setItem(LOCAL_KEY+'-legacy-backup-105192',JSON.stringify(rawLocal));
+      if(rawLocal.some(l=>!localLogs.includes(l))&&!localStorage.getItem(LOCAL_KEY+'-legacy-backup-105192'))localStorage.setItem(LOCAL_KEY+'-legacy-backup-105192',JSON.stringify(rawLocal));
+      localStorage.removeItem(LOCAL_KEY+'-pending:'+user.id);
       saveLocal(
         merged
       );
@@ -713,7 +714,7 @@
         .onAuthStateChange(
           (event,session) => {
             const id=session?.user?.id||'';
-            if(event==='SIGNED_OUT'||(activeOwner&&id!==activeOwner)){syncGeneration++;const old=loadLocal();if(old.length)localStorage.setItem(LOCAL_KEY+'-switch-backup-'+Date.now(),JSON.stringify(old));saveLocal([]);activeOwner=id;}
+            if(event==='SIGNED_OUT'||(activeOwner&&id!==activeOwner)){syncGeneration++;const old=loadLocal();if(old.length){localStorage.setItem(LOCAL_KEY+'-switch-backup-'+Date.now(),JSON.stringify(old));if(activeOwner){const owned=old.filter(l=>l.ownerId===activeOwner);const prior=safeJson(localStorage.getItem(LOCAL_KEY+'-pending:'+activeOwner)||'[]',[]);localStorage.setItem(LOCAL_KEY+'-pending:'+activeOwner,JSON.stringify(mergeLogs(prior,owned)));}}saveLocal([]);activeOwner=id;}
 
             setTimeout(
               () => {
