@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="MANA 28"/>
-  <link rel="manifest" href="manifest.json?v=105133"/>
+  <link rel="manifest" href="manifest.json?v=105135"/>
   <link rel="apple-touch-icon" href="icon-192.svg"/>
   <title>Mana Movement Training v5.4.0</title>
   <style>
@@ -1110,6 +1110,30 @@
   padding-left:10px;
 }
 </style>
+
+  <style id="mana-client-release-polish-105135">
+    /* Client-only visual consistency; preserve functional progress colours and timers. */
+    html { color-scheme: dark; background: #08090b; }
+    #manaV83ProgramShell #manaV83Content { min-width: 0; }
+    #manaV83ProgramShell #manaV83Content :is(.mana-v980-day,.mana-v980-workout,.mana-v981-card,.mana-v993-metric,.mana-v993-panel,.mana-v939-card,.mana-v985-learn-card,.mana-v984-accordion) {
+      border-color: #4a4e55 !important;
+      animation: none !important;
+      transition: none !important;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #manaV83ProgramShell #manaV83Content :is(.mana102210-outline,.mana102920-colour-border,.mana102930-gold-border,.mana102940-gold-border) { border-color:#4a4e55 !important; }
+    #manaV83ProgramShell #manaV1017ProgramBlock :is(.m1017-request-btn,#manaV1017Request) {
+      background:#15171b !important; border-color:#ff7927 !important; color:#ff7927 !important;
+    }
+    #manaV83ProgramShell #manaV83Content :is(.mana-v980-day,.mana-v981-card,.mana-v993-metric,.mana-v939-card) img { max-width:100%; }
+    @media(max-width:767px) {
+      #manaV83ProgramShell #manaV83Content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),
+      #manaProfileScreen :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) { font-size:16px !important; }
+      #manaV83Tabs .mana-v83-tab { min-width:0; }
+      #manaV83Tabs .mana-v83-tab img { max-width:100%; }
+    }
+  </style>
 </head>
 <body>
 
@@ -4275,7 +4299,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <!-- <script src="mana_coach_profile_focus_finish_104810.js?v=104830"></script> -->
   <!-- <script src="mana_coach_workout_arrows_104852.js?v=104853"></script> -->
 <!-- <script src="mana_app_resume_stability_104860.js?v=104860"></script> -->
-  <script src="mana_coach_client_switch_104870.js?v=105108"></script>
+  <script src="mana_coach_client_switch_104870.js?v=105135"></script>
   <script src="mana_strength_circuits_104880.js?v=105067"></script>
   <script src="mana_strength_circuits_entry_104881.js?v=105127"></script>
   <script src="mana_strength_circuit_audio_104888.js?v=104893"></script>
