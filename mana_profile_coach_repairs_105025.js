@@ -472,9 +472,7 @@
 
       lastAccount = id;
 
-      if (wasSignedIn) {
-        clearVisibleProfile();
-      }
+      // Account hydration now owns base profile field cleanup. Do not clear the newly restored form from this delayed observer.
 
     } catch (error) {
       console.warn(
