@@ -669,6 +669,14 @@
       const brand = window.createManaAppBrand?.();
       if (brand) {
         brand.classList.add("mana-circuits-brand");
+        const name = brand.querySelector(".mana-profile-brand-name");
+        if (name) {
+          name.innerHTML = 'MANA <span>STRENGTH</span>';
+          const kicker = document.createElement("div");
+          kicker.className = "mana-strength-brand-kicker";
+          kicker.textContent = "MANA MOVEMENT";
+          name.before(kicker);
+        }
         shell.querySelector(".mana-v83-head")?.prepend(brand);
       }
     }
