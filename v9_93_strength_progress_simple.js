@@ -3495,12 +3495,18 @@
     window.mountManaPilotReset?.(
       holder.querySelector("#" + ROOT_ID),
       "Mana Strength",
-      "Saved Strength workouts and the current workout draft on this device will be cleared.",
+      "All your Strength and Coach workout history, circuits, nutrition, water, recovery and weight logs on this device will be cleared. Profile and targets are retained.",
       async ownerId => {
         if (!await window.manaResetStrengthCloudHistory(ownerId)) {
           throw new Error("The Strength reset could not be verified. Reopen the app and try again.");
         }
+        const db = await window.supabaseClient();
+        const {error} = await db.rpc("mana_owner_reset_training_history");
+        if (error) throw error;
         [
+          "mana-fuel-v571",
+          "mana-strength-v866-daily",
+          "mana-strength-v947-body-weight",
           "mana-strength-v920-workout-drafts",
           "mana-strength-v920-active-workout",
           "mana-strength-v920-in-progress",
