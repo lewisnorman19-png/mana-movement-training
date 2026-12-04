@@ -1510,7 +1510,7 @@
         <button type="button"
           class="m1002-finisher-save"
           data-m1002-cardio-complete>
-          FINISH WORKOUT ✓
+          SAVE CARDIO ✓
         </button>
 
         <button type="button"
@@ -2946,7 +2946,7 @@
       void (async () => {
         if (!session) return;
         await persistFinisher("cardio");
-        if (session && finishers.cardio?.completed && $("m1002FinisherPanel") && !$("m1002FinisherPanel").querySelector("[data-m1002-retry]")) await completeWorkout();
+        if (session && finishers.cardio?.completed && $("m1002FinisherPanel") && !$("m1002FinisherPanel").querySelector("[data-m1002-retry]")) $(MODAL)?.querySelector('[data-m1002-complete]')?.scrollIntoView({block:'nearest'});
       })();
       return;
     }
