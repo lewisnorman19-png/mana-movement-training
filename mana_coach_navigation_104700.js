@@ -1423,7 +1423,12 @@
 
       #${HOME}:not(.mcn-summary-active)
       > #${HUB} {
-        display: none !important;
+        display: block !important;
+        margin-bottom: 10px !important;
+        padding-bottom: 0 !important;
+      }
+      #${HOME}:not(.mcn-summary-active) > #${HUB} > :not(.hub-hero) {
+        display:none !important;
       }
 
       #${HUB} .hub-hero,
