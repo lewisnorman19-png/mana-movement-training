@@ -2604,69 +2604,35 @@
     ].join("-");
   }
 
-  function nutritionPeriod(period) {
-    const today = new Date();
-    today.setHours(0,0,0,0);
-    const start = new Date(today);
-    const fullDays = period === "weekly" ? 7 : period === "monthly" ? 30 : 1;
-    if (period === "weekly") start.setDate(today.getDate() - (today.getDay()+6)%7);
-    if (period === "monthly") start.setDate(today.getDate()-29);
-    const keys = [];
-    for (const d = new Date(start); d <= today; d.setDate(d.getDate()+1)) keys.push(dateKey(d));
-    return {keys,fullDays};
-  }
+  function waterData() {
+    const today = dateKey(new Date());
 
-  function readStore(key) {
-    try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (_) { return {}; }
-  }
+    let amount = 0;
+    let target = 2300;
 
-  function nutritionData(period) {
-    const {keys,fullDays} = nutritionPeriod(period);
-    const fuel = readStore(FUEL_KEY), targets = readStore(TARGET_KEY), daily = readStore(DAILY_KEY);
-    const positive = value => Math.max(0,Number(value)||0);
-    const result = {
-      calories:{total:0,days:0,target:positive(targets.calories),unit:"kcal"},
-      protein:{total:0,days:0,target:positive(targets.protein),unit:"g"},
-      water:{total:0,days:0,target:positive(targets.water)/1000,unit:"L"},
-      recovery:{total:0,days:0,target:10,unit:"pts"}
-    };
-    for (const key of keys) {
-      const day = fuel[key];
-      const meals = Object.values(day?.meals || {}).flatMap(items => Array.isArray(items)?items:[]);
-      for (const type of ["calories","protein"]) {
-        const entries = meals.filter(item => item?.[type] != null && item[type] !== "" && Number.isFinite(Number(item[type])));
-        if (entries.length) result[type].days++;
-        result[type].total += entries.reduce((sum,item)=>sum+positive(item[type]),0);
-      }
-      if (day?.water != null && day.water !== "" && Number.isFinite(Number(day.water))) {
-        result.water.days++;
-        result.water.total += positive(day.water)/1000;
-      }
-      const score = recoveryScore(daily[key]);
-      if (score !== null) { result.recovery.days++; result.recovery.total += score; }
-    }
-    return {result,fullDays,elapsed:keys.length};
-  }
+    try {
+      const fuel = JSON.parse(
+        localStorage.getItem(FUEL_KEY) || "{}"
+      );
 
-  function showNutritionMetric(card, type, period) {
-    if (!card) return;
-    const {result,fullDays,elapsed} = nutritionData(period);
-    const m = result[type], target = m.target*fullDays;
-    const format = n => n.toLocaleString(undefined,{maximumFractionDigits:1});
-    const percent = target ? Math.round(m.total/target*100) : 0;
-    const value = card.querySelector(".mana-v993-metric-value");
-    const sub = card.querySelector(".mana-v993-metric-sub");
-    const fill = card.querySelector(".mana-v993-fill,.mp-water-fill");
-    const display = target && m.days ? percent+"%" : "—";
-    const description = target ? (m.days?format(m.total):"—")+" / "+format(target)+" "+m.unit+" · "+m.days+"/"+elapsed+" days logged"+(elapsed<fullDays?" · To date "+format(m.target*elapsed)+" "+m.unit:"") : "Set target in Profile";
-    if (value && value.textContent !== display) value.textContent = display;
-    if (sub && sub.textContent !== description) sub.textContent = description;
-    if (fill) { const width = Math.min(100,percent)+"%"; if(fill.style.width!==width) fill.style.width=width; }
-    setImportant(value,"color","#FF7927");
-    setImportant(value,"-webkit-text-fill-color","#FF7927");
-    setImportant(sub,"color","#C1C6CE");
-    setImportant(sub,"-webkit-text-fill-color","#C1C6CE");
-    setImportant(fill,"background","#FF7927");
+      amount = Math.max(
+        0,
+        Number(fuel?.[today]?.water) || 0
+      );
+    } catch (_) {}
+
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(TARGET_KEY) || "{}"
+      );
+
+      target = Math.max(
+        1,
+        Number(saved?.water) || 2300
+      );
+    } catch (_) {}
+
+    return {amount,target};
   }
 
   function waterCards(grid) {
@@ -2764,9 +2730,33 @@
       track.appendChild(fill);
     }
 
-    showNutritionMetric(card,"water",selectedPeriod(document.getElementById(ROOT)));
+    const {amount,target} = waterData();
+
+    const display = (amount/1000).toFixed(1) + " L";
+    const goal = "Target " +
+      (target/1000).toFixed(1) + " L";
+
+    const width = Math.min(
+      100,
+      Math.round(amount/target*100)
+    ) + "%";
+
+    if (value.textContent !== display) {
+      value.textContent = display;
+    }
+
+    if (sub.textContent !== goal) {
+      sub.textContent = goal;
+    }
+
+    if (fill.style.width !== width) {
+      fill.style.width = width;
+    }
+
     setImportant(card,"background","#15171B");
     setImportant(card,"border","1px solid #A5ADB7");
+    setImportant(value,"color","#FF7927");
+    setImportant(fill,"background","#FF7927");
   }
 
   /* RECOVERY — READ EXACTLY THE SAME DAILY STORE AS FUEL */
@@ -2904,37 +2894,48 @@
     );
 
     const period = selectedPeriod(root);
-    if (label && label.textContent !== "RECOVERY") label.textContent = "RECOVERY";
-    showNutritionMetric(card,"recovery",period);
+    const result = recoveryData(period);
+
+    const percentage = result
+      ? Math.round(result.score*10)
+      : 0;
+
+    const display = result
+      ? percentage + "%"
+      : "—";
+
+    const description = result
+      ? result.score.toFixed(1) +
+        "/10 from Fuel" +
+        (period === "daily"
+          ? ""
+          : " • " + result.count + " days")
+      : "Log recovery in Fuel";
+
+    if (label && label.textContent !== "RECOVERY") {
+      label.textContent = "RECOVERY";
+    }
+
+    if (value && value.textContent !== display) {
+      value.textContent = display;
+    }
+
+    if (sub && sub.textContent !== description) {
+      sub.textContent = description;
+    }
+
+    if (fill) {
+      const width = percentage + "%";
+
+      if (fill.style.width !== width) {
+        fill.style.width = width;
+      }
+    }
+
     setImportant(card,"border","1px solid #A5ADB7");
     setImportant(card,"background","#15171B");
-    for (const type of ["calories","protein"]) {
-      const metric = [...grid.children].find(node => node.querySelector(".mana-v993-metric-label")?.textContent?.trim().toLowerCase() === type);
-      showNutritionMetric(metric,type,period);
-    }
-    const coach = document.getElementById("m1002CoachProgress");
-    const coachPeriod = coach?.querySelector('[data-m100216-period].active')?.dataset.m100216Period;
-    if (coachPeriod && coachPeriod !== "all") {
-      for (const type of ["calories","protein","water","recovery"]) {
-        const card = [...coach.querySelectorAll(".mana-v993-metric")].find(node => {
-          const label = node.querySelector(".mana-v993-metric-label")?.textContent?.toLowerCase() || "";
-          return label.includes(type) || (type === "recovery" && label.includes("rest"));
-        });
-        showNutritionMetric(card,type,coachPeriod);
-      }
-    }
-    if (coachPeriod === "all") {
-      for (const card of coach.querySelectorAll(".mana-v993-metric")) {
-        const label = card.querySelector(".mana-v993-metric-label")?.textContent || "";
-        if (!/protein|calories|water|recovery|rest/i.test(label)) continue;
-        const value = card.querySelector(".mana-v993-metric-value"), sub = card.querySelector(".mana-v993-metric-sub"), fill = card.querySelector(".mana-v993-fill");
-        if (value && value.textContent !== "—") value.textContent = "—";
-        if (sub && sub.textContent !== "Select daily, weekly or monthly") sub.textContent = "Select daily, weekly or monthly";
-        if (fill && fill.style.width !== "0%") fill.style.width = "0%";
-      }
-    }
-    const monthly = root.querySelector('[data-v993-period="monthly"]');
-    if (monthly) monthly.title = "Nutrition and recovery: last 30 days; workouts: existing monthly plan";
+    setImportant(value,"color","#FF7927");
+    setImportant(fill,"background","#FF7927");
   }
 
   /* KEEP EXISTING GRAPH. CHANGE ONLY PRESENTATION. */
@@ -2947,18 +2948,6 @@
 
     if (!detail) return;
 
-    const chartRoot = document.getElementById(ROOT);
-    chartRoot?.querySelectorAll("div,span,strong,h2,h3,h4,p").forEach(el => {
-      if (el.children.length) return;
-      if (/^(Personal Bests\s*[—–-]\s*Estimated 1RM|Body Weight Trend|Best Load.*|.*Trend)$/i.test(el.textContent.trim())) {
-        setImportant(el,"color","#FFFFFF");
-        setImportant(el,"-webkit-text-fill-color","#FFFFFF");
-      }
-    });
-    detail.querySelectorAll("svg text").forEach(el => {
-      setImportant(el,"fill","#C1C6CE");
-      setImportant(el,"color","#C1C6CE");
-    });
     detail.querySelectorAll("svg").forEach(svg => {
       const candidates = [
         ...detail.querySelectorAll(
@@ -3085,7 +3074,6 @@
     updateRecovery();
     correctCharts();
     correctDetailText();
-    window.manaRefreshPeriodMetrics = updateRecovery;
   }
 
   function schedule() {
@@ -3143,8 +3131,7 @@
       "mana:program-tab-change",
       "mana:fuel-updated",
       "mana:recovery-updated",
-      "mana:body-weight-updated",
-      "mana:profile-synced"
+      "mana:body-weight-updated"
     ].forEach(name => {
       window.addEventListener(name,schedule);
     });

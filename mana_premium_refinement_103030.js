@@ -303,8 +303,7 @@
     }
 
     .mp-history-chart h4 {
-      color: #FFFFFF !important;
-      -webkit-text-fill-color: #FFFFFF !important;
+      color: var(--mp-text);
       font-size: 14px;
       margin: 0 0 5px;
     }
@@ -884,10 +883,7 @@
 
     chart.dataset.signature=signature;
 
-    const heading = chart.querySelector("h4");
-    heading.textContent=title;
-    heading.style.setProperty("color","#FFFFFF","important");
-    heading.style.setProperty("-webkit-text-fill-color","#FFFFFF","important");
+    chart.querySelector("h4").textContent=title;
 
     chart.querySelector(
       ".mp-history-caption"
