@@ -101,7 +101,7 @@
         flex:0 0 76px!important;
         width:76px!important;
         height:56px!important;
-        background:transparent url("ui/mana-runner-logo.png?v=104150") center/contain no-repeat!important;
+        background:transparent url("ui/mana-koru-logo.svg?v=105137") center/contain no-repeat!important;
       }
       html body #${SHELL} #${CONTENT} .msw-brand-copy {
         min-width:0!important;
@@ -1325,7 +1325,7 @@
         flex:0 0 76px!important;
         width:76px!important;
         height:56px!important;
-        background:transparent url("ui/mana-runner-logo.png") center/contain no-repeat!important;
+        background:transparent url("ui/mana-koru-logo.svg?v=105137") center/contain no-repeat!important;
       }
       html body #${SHELL_ID} #${HEADER_ID} .msf-copy {min-width:0}
       html body #${SHELL_ID} #${HEADER_ID} .msf-brand-name {
@@ -2203,7 +2203,7 @@
         width:76px;
         height:56px;
         flex:0 0 76px;
-        background:url("ui/mana-runner-logo.png")
+        background:url("ui/mana-koru-logo.svg?v=105137")
           center/contain no-repeat;
       }
 
@@ -3301,7 +3301,7 @@
         height:56px;
         flex:0 0 76px;
         background:
-          url("ui/mana-runner-logo.png")
+          url("ui/mana-koru-logo.svg?v=105137")
           center/contain no-repeat;
       }
 
