@@ -305,6 +305,7 @@
      ===================================== */
 
   function refresh() {
+    if (typeof window.ManaProgressReport === 'function') return;
     const root = document.querySelector(ROOT);
 
     if (!root) return;
