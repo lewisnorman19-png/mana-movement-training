@@ -626,7 +626,7 @@
 
               <span class="mcs-help">
                 A small square photo works best.
-                Stored on this device.
+                Photo saved securely to your coach account.
               </span>
             </div>
           </div>
@@ -934,7 +934,7 @@
     ).trim();
   }
 
-  function saveProfile() {
+  async function saveProfile() {
     const updated = {
       ...saved,
       name: readField("mcsName"),
@@ -965,12 +965,19 @@
 
       updateAvatar();
 
-      $("mcsProfileStatus").textContent =
-        "Coach Profile saved on this device ✓";
+      const status = $("mcsProfileStatus");
+      const id = coachId;
+      if (updated.photo) {
+        status.textContent = "Saving coach photo to cloud…";
+        const db = await window.supabaseClient();
+        const result = await db.from("coach_profile_photos").upsert({coach_id:id,photo:updated.photo,updated_at:new Date().toISOString()},{onConflict:"coach_id"});
+        if (result.error) throw result.error;
+      }
+      if (status.isConnected && coachId === id) status.textContent = "Coach Profile saved ✓";
 
     } catch (_) {
       $("mcsProfileStatus").textContent =
-        "Unable to save. Check browser storage.";
+        "Save incomplete. Photo may be local only; retry Save Coach Profile.";
     }
   }
 
@@ -1140,6 +1147,15 @@
 
       coachId = coach.id;
       saved = loadLocal();
+      try {
+        const db = await window.supabaseClient();
+        const result = await db.from("coach_profile_photos").select("photo").eq("coach_id",coach.id).maybeSingle();
+        if (!result.error && result.data?.photo && token === generation && root.isConnected) {
+          saved.photo = result.data.photo;
+          saveLocal(saved);
+        }
+      } catch (error) { console.warn("Coach photo restore",error); }
+      if (token !== generation || !root.isConnected) return;
 
       if (!saved.name) {
         saved.name = coach.name;
