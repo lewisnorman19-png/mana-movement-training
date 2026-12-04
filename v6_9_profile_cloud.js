@@ -44,7 +44,7 @@
   function lockProfile() { hydratedUser = ""; const b=$("manaProfileSave"); if(b) b.disabled=true; }
   function unlockProfile(id) { hydratedUser=id; const b=$("manaProfileSave"); if(b) b.disabled=false; }
   window.manaProfileMaySave = () => !!hydratedUser && hydratedUser===currentUser && localStorage.getItem(OWNER)===hydratedUser && !saving;
-  function clearSession() { lockProfile(); currentUser=""; dirty=false; localStorage.removeItem(OWNER); localStorage.removeItem(LEGACY); if($("manaProfileName")) window.populateManaProfile?.(); }
+  function clearSession() { lockProfile(); currentUser=""; dirty=false; localStorage.removeItem(OWNER); localStorage.removeItem(LEGACY); localStorage.removeItem("mana-fuel-v58-targets"); if($("manaProfileName")) window.populateManaProfile?.(); }
 
   function read(key) {
     try {
@@ -246,6 +246,7 @@
       LEGACY,
       {}
     );
+    localStorage.removeItem("mana-fuel-v58-targets");
 
     localStorage.setItem(
       OWNER,
@@ -312,6 +313,7 @@
 
       const local =
         read(accountKey(id));
+      const prefs=read("mana-profile-preferences-"+id);
 
       const cloud = result.data;
       const initial = hydratedUser !== id;
@@ -341,17 +343,18 @@
             : {
                 ...local,
                 ...remote,
-                gender: local.gender || "",
+                gender: prefs.gender || local.gender || "",
                 fuelGoal:
                   remote.fuelGoal || local.fuelGoal || "Maintenance",
                 dailyActivity:
-                  local.dailyActivity || ""
+                  prefs.dailyActivity ?? local.dailyActivity ?? ""
               };
 
         write(accountKey(id), next);
 
         if (initial || !editing()) {
           write(LEGACY, next);
+          window.manaRefreshProfileFuelTargets?.(next);
           dirty=false;
           if(screenOpen()) window.populateManaProfile?.();
           announce();
@@ -360,6 +363,7 @@
 
       } else if (changed || initial) {
         write(LEGACY, {});
+        localStorage.removeItem("mana-fuel-v58-targets");
         dirty=false;
         if(screenOpen()) window.populateManaProfile?.();
         unlockProfile(id);
@@ -422,6 +426,7 @@
 
       write(accountKey(id), updated);
       write(LEGACY, updated);
+      window.manaRefreshProfileFuelTargets?.(updated);
 
       const result = await session.db
         .from(TABLE)
