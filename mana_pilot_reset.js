@@ -8,11 +8,16 @@
   window.mountManaPilotReset = (container, programName, impact, reset) => {
     if (!container || currentUser?.id !== ownerId) return;
 
+    // Remove stale copies left behind by subsequent layout passes.
+    document.querySelectorAll("[data-mana-pilot-reset]").forEach(existing => {
+      if (existing.dataset.manaPilotReset === programName) existing.remove();
+    });
     const button = document.createElement("button");
+    button.dataset.manaPilotReset = programName;
     button.type = "button";
-    button.className = "ghost";
+    button.className = "mana-pilot-reset";
     button.textContent = "Testing Reset";
-    button.style.marginTop = "1rem";
+    button.style.cssText = "display:block;width:100%;margin:16px 0 0;padding:12px 16px;border:1px solid #ff782e;border-radius:12px;background:#15181a;color:#ff782e;font:inherit;font-weight:700;cursor:pointer;";
     container.append(button);
 
     button.addEventListener("click", async () => {
