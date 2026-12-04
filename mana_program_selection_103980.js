@@ -122,7 +122,7 @@
         color:transparent!important;
         box-shadow:none!important;
         background:transparent
-          url("ui/mana-runner-logo.png")
+          url("ui/mana-koru-logo.svg?v=105137")
           center/contain no-repeat!important;
       }
 
