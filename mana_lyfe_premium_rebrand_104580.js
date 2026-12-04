@@ -53,7 +53,7 @@
   const SURFACE = "#15171A";
   const BLACK = "#08090B";
 
-  const RUNNER = "ui/mana-runner-logo.png";
+  const RUNNER = "ui/mana-koru-logo.svg?v=105137";
 
   if (window.MANA_LYFE_PREMIUM_BUILD === BUILD) {
     return;
