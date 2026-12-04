@@ -39,6 +39,12 @@
   let saving = false;
   let dirty = false;
   let generation = 0;
+  let hydratedUser = "";
+  let pending = false;
+  function lockProfile() { hydratedUser = ""; const b=$("manaProfileSave"); if(b) b.disabled=true; }
+  function unlockProfile(id) { hydratedUser=id; const b=$("manaProfileSave"); if(b) b.disabled=false; }
+  window.manaProfileMaySave = () => !!hydratedUser && hydratedUser===currentUser && localStorage.getItem(OWNER)===hydratedUser && !saving;
+  function clearSession() { lockProfile(); currentUser=""; dirty=false; localStorage.removeItem(OWNER); localStorage.removeItem(LEGACY); window.populateManaProfile?.(); }
 
   function read(key) {
     try {
@@ -270,7 +276,7 @@
      ===================================================== */
 
   async function reconcileProfile() {
-    if (syncing || saving) return;
+    if (syncing || saving) { pending=true; return; }
 
     syncing = true;
 
@@ -280,12 +286,13 @@
       const session = await getSession();
 
       if (!session) {
-        currentUser = "";
+        clearSession();
         return;
       }
 
       const id = session.user.id;
       const changed = switchAccount(id);
+      if (changed || hydratedUser !== id) { lockProfile(); window.populateManaProfile?.(); }
 
       const result = await session.db
         .from(TABLE)
@@ -306,6 +313,7 @@
         read(accountKey(id));
 
       const cloud = result.data;
+      const initial = hydratedUser !== id;
 
       if (cloud) {
         const remote =
@@ -326,7 +334,7 @@
         ) || 0;
 
         const next =
-          hasProfile(local) &&
+          !initial && hasProfile(local) &&
           localTime > remoteTime
             ? local
             : {
@@ -341,13 +349,15 @@
 
         write(accountKey(id), next);
 
-        if (!editing()) {
+        if (initial || !editing()) {
           write(LEGACY, next);
-          refreshIdle();
+          dirty=false;
+          if(screenOpen()) window.populateManaProfile?.();
           announce();
         }
+        unlockProfile(id);
 
-      } else if (changed) {
+      } else if (changed || initial) {
         if (!editing()) {
           write(
             LEGACY,
@@ -356,6 +366,7 @@
 
           refreshIdle();
         }
+        unlockProfile(id);
       }
 
     } catch (error) {
@@ -365,6 +376,7 @@
       );
     } finally {
       syncing = false;
+      if(pending){pending=false;setTimeout(reconcileProfile,0);}
     }
   }
 
@@ -373,7 +385,7 @@
      ===================================================== */
 
   async function saveProfileCloud() {
-    if (saving) return;
+    if (saving || !window.manaProfileMaySave()) return;
     saving = true;
     generation++;
     const profile = read(LEGACY);
@@ -392,7 +404,7 @@
 
       if (
         !currentUser ||
-        currentUser !== id ||
+        currentUser !== id || hydratedUser !== id ||
         localStorage.getItem(OWNER) !== id
       ) {
         status(
@@ -443,6 +455,7 @@
 
     } finally {
       saving = false;
+      if(pending){pending=false;setTimeout(reconcileProfile,0);}
     }
   }
 
@@ -491,7 +504,9 @@
       const db = await window.supabaseClient();
 
       db.auth.onAuthStateChange(
-        () => {
+        (event, session) => {
+          const id=session?.user?.id || "";
+          if(event==="SIGNED_OUT" || id!==currentUser){generation++; clearSession();}
           /*
            Defer work outside the auth
            callback to avoid deadlocks.
@@ -527,7 +542,7 @@
     );
   }
 
-  window.addEventListener("mana:profile-open", () => { void reconcileProfile(); });
+  window.addEventListener("mana:profile-open", () => { if(!window.manaProfileMaySave()) lockProfile(); void reconcileProfile(); });
   window.manaSyncProfile = reconcileProfile;
   window.MANA_PROFILE_CLOUD_BUILD = "105024";
 
