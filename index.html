@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Mana Movement"/>
-  <link rel="manifest" href="manifest.json?v=105142"/>
+  <link rel="manifest" href="manifest.json?v=105143"/>
   <link rel="apple-touch-icon" href="icon-192.svg?v=105137"/>
   <title>Mana Movement Training v5.4.0</title>
   <style>
@@ -1234,6 +1234,39 @@ html body #manaV83ProgramShell.mana-strength-nav-104886 :is(#manaStrengthHubBran
 }
 html body #manaV83ProgramShell.mana-strength-nav-104886 :is(#manaStrengthHubBrand104080,#manaStrengthWorkoutBrand104150,#manaStrengthFuelHeader104262,#manaProgressHeader104380,#manaLearningHeader104390,.mana-circuits-brand) :is(.mana-hub-brand-name,.msw-brand-name,.msf-brand-name,.mp-name,.ml-brand-name,.mana-profile-brand-name) span{color:transparent!important;-webkit-text-fill-color:transparent!important;}
 html body #manaV83ProgramShell.mana-strength-nav-104886 :is(.mana-hub-runner,.msw-runner,.msf-runner,.mp-runner,.ml-runner,.mana-profile-brand-runner){background:transparent url("ui/mana-koru-logo.svg?v=105137") center/contain no-repeat!important;}
+</style>
+<style id="mana-workout-card-unified-105143">
+html body #manaStrengthV64Workout:has(#manaV64Exercises .mana-exercise-close) .mana-v64-head {display:none!important;}
+html body #manaStrengthV64Workout:has(#manaV64Exercises .mana-exercise-close) .mana-v920-progress-badge {display:none!important;}
+html body #manaStrengthV64Workout:has(.mana-v971-dot.feedback.active) .mana-v64-head {display:flex!important;justify-content:flex-end!important;margin:0 0 8px!important;}
+html body #manaStrengthV64Workout:has(.mana-v971-dot.feedback.active) .mana-v64-head > div {display:none!important;}
+html body #manaV1002CustomProgramModal:has(#m1002Carousel .mana-exercise-close) .m1002-top {display:none!important;}
+html body #manaV1002CustomProgramModal:has(#m1002Dots .m1002-dot.active:last-child) .m1002-top {display:flex!important;}
+html body #manaV1002CustomProgramModal:has(#m1002Dots .m1002-dot.active:last-child) .m1002-top .m1002-kicker {visibility:hidden!important;}
+html body :is(#manaStrengthV64Workout,#manaV1002CustomProgramModal) .mana-v64-card:has(.mana-exercise-close) {position:relative;}
+html body :is(#manaStrengthV64Workout,#manaV1002CustomProgramModal) .mana-v64-card:has(.mana-exercise-close) .mana-v64-name {padding-right:48px!important;min-height:40px;display:flex;align-items:center;}
+html body :is(#manaStrengthV64Workout,#manaV1002CustomProgramModal) .mana-exercise-close {position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid #697686!important;border-radius:50%!important;background:#15171b!important;color:#fff!important;font:400 24px/1 system-ui,sans-serif!important;z-index:2;cursor:pointer;}
+html body #manaV1002CustomProgramModal:has(#m1002Carousel) .m1002-inner {max-width:540px;}
+html body #manaV1002CustomProgramModal .mana-v64-card {background:#15171b!important;border:1px solid #a5adb7!important;border-radius:20px!important;padding:14px!important;}
+html body #manaV1002CustomProgramModal .mana-v64-name {font-size:19px!important;line-height:1.05!important;font-weight:900!important;color:#fff!important;}
+html body #manaV1002CustomProgramModal .m1002-muscle {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px!important;padding:8px!important;margin:8px 0 10px!important;background:#101216!important;border:1px solid #697686!important;border-radius:18px!important;}
+html body #manaV1002CustomProgramModal .m1002-muscle-frame {width:100%!important;height:auto!important;aspect-ratio:1;min-width:0;border:1px solid #697686!important;border-radius:16px!important;background:#050505!important;}
+html body #manaV1002CustomProgramModal .m1002-muscle-frame img {object-fit:contain!important;}
+html body #manaV1002CustomProgramModal .m1002-muscle-copy strong {font-size:16px!important;line-height:1.2;}
+html body #manaV1002CustomProgramModal .m1002-muscle-copy .m1002-kicker {color:#ff7927!important;font-size:9px;letter-spacing:.12em;}
+html body #manaV1002CustomProgramModal .m1002-muscle-copy .m10111-note {color:#c1c6ce!important;}
+html body #manaV1002CustomProgramModal .mana-v64-target {color:#c1c6ce!important;font-size:12px!important;margin:8px 0;}
+html body #manaV1002CustomProgramModal .mana-v970-disclosure {display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:7px 0;}
+html body #manaV1002CustomProgramModal .mana-v970-action {min-height:36px;background:#15171b!important;border:1px solid #697686!important;border-radius:12px;color:#fff!important;font-size:9px;font-weight:900;letter-spacing:.05em;}
+html body #manaV1002CustomProgramModal .mana-v970-history:not([hidden]) {background:#0d0f13;border:1px solid #697686;border-radius:12px;padding:10px;color:#c1c6ce;font-size:12px;}
+html body #manaV1002CustomProgramModal .mana-v970-history[hidden] {display:none!important;}
+html body #manaV1002CustomProgramModal .mana-v64-table-head,html body #manaV1002CustomProgramModal .mana-v64-set {grid-template-columns:23px minmax(0,1fr) minmax(0,1fr) 36px!important;gap:4px!important;margin:5px 0!important;}
+html body #manaV1002CustomProgramModal .mana-v64-set input {background:#0d0f13!important;border:1px solid #697686!important;color:#fff!important;border-radius:9px!important;min-height:38px!important;}
+html body #manaV1002CustomProgramModal .mana-v64-set-number {color:#ff7927!important;}
+html body #manaV1002CustomProgramModal .mana-v64-check {width:36px!important;height:36px!important;background:#15171b!important;border:1px solid #ff7927!important;color:#ff7927!important;}
+html body #manaV1002CustomProgramModal .mana-v64-check.done {background:#ff7927!important;color:#08090b!important;}
+html body #manaV1002CustomProgramModal .m1002-position {color:#ff7927!important;text-transform:uppercase;letter-spacing:.08em;}
+html body #manaV1002CustomProgramModal .m1002-position small {color:#888!important;text-transform:none;letter-spacing:0;}
 </style>
 </head>
 <body>
@@ -4246,7 +4279,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v6_1_quick_meals.js?v=6120"></script>
   <script src="v6_2_mana_strength.js?v=6203"></script>
   <script src="v6_3_strength_logger.js?v=6301"></script>
-  <script src="v6_4_strength_sets.js?v=6406"></script>
+  <script src="v6_4_strength_sets.js?v=105143"></script>
   <script src="v6_5_strength_nav.js?v=6504"></script>
   <script src="v6_6_strength_progress.js?v=6602"></script>
   <script src="v6_7_profile.js?v=105132"></script>
@@ -4325,7 +4358,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v9_98_coach_client_hub_99800.js?v=105059"></script>
   <script src="v9_99_coach_programs_99900.js?v=99900"></script>
   <script src="v10_01_coach_program_builder_100110.js?v=105059"></script>
-<script src="v10_02_client_custom_programs_100200.js?v=105103"></script>
+<script src="v10_02_client_custom_programs_100200.js?v=105143"></script>
   <script src="mana_coach_progress_bridge_100215.js?v=100216"></script>
   <script src="mana_progress_colour_fix_100217.js?v=100219"></script>
   <!--script src="v10_03_coach_client_assignment_100300.js?v=100300"></script-->
