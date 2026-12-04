@@ -2179,6 +2179,9 @@
           ${rows.join("")}
         </div>
 
+        ${kind === "mana28" ? '<div id="manaV985Whakatauki" data-mana-week-whakatauki="true" style="margin:18px 0 0;padding:18px 20px;border-left:3px solid #FF7927;background:#15171B;border-radius:0 16px 16px 0"><div class="mana-v985-footer-label" style="color:#FF7927;font-weight:850;letter-spacing:.14em">WHAKATAUKĪ</div><strong style="display:block;color:#FF7927;margin:10px 0;font-size:17px">Whāia te iti kahurangi, ki te tuohu koe, me he maunga teitei.</strong><span style="display:block;color:#C1C6CE">Pursue what is precious, and if you bow, let it be to a lofty mountain.</span></div>' : ""}
+
+
       </div>
 
     `;
