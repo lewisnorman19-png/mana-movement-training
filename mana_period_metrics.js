@@ -41,7 +41,7 @@ root.ManaProgressCards=(report)=>{
  target("PROTEIN",report.protein,"g"),
  target("CALORIES",report.calories,"kcal"),
  target("RECOVERY",report.recovery,"pts","mp-recovery-card"),
- target("WATER",report.water,"L","mp-water-metric")
+ target("WATER",report.water,"L","mp-water-metric mana-water-primary-104380")
  ].join("");
 };
 
