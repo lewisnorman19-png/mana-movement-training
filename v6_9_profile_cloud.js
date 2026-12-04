@@ -358,6 +358,7 @@
           dirty=false;
           if(screenOpen()) window.populateManaProfile?.();
           announce();
+          window.renderManaStrengthFuel?.();
         }
         unlockProfile(id);
 
