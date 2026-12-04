@@ -24,5 +24,26 @@ function periodMetrics(period,now,fuel,daily,targets,logs,trainingDays){
  return {days,workouts:metric(selected.length,planned),calories:metric(totals.calories,n(targets?.calories)*days),protein:metric(totals.protein,n(targets?.protein)*days),water:metric(totals.water,n(targets?.water)/1000*days),recovery:metric(totals.recovery,10*days),cardio:{minutes:selected.reduce((sum,l)=>sum+(l.finishers?.cardio?.completed?n(l.finishers.cardio.actualMinutes??l.finishers.cardio.durationMinutes):0),0),sessions:selected.filter(l=>l.finishers?.cardio?.completed).length},core:{sessions:selected.filter(l=>l.finishers?.core?.completed).length}};
 }
 root.ManaPeriodMetrics = periodMetrics;
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||"null")??fallback;}catch(_){return fallback;}};
+const fmt=n=>Number(n.toFixed(2)).toLocaleString("en-AU",{maximumFractionDigits:2});
+root.ManaProgressReport=(period,logs,trainingDays)=>{
+ const profile=read("mana-profile-v67",{}), program=read("mana-strength-v62-program",{});
+ const frequency=Number(trainingDays)||Number(profile.trainingDays)||Number(program?.days)||program?.sessions?.length||3;
+ return periodMetrics(period,new Date(),read("mana-fuel-v571",{}),read("mana-strength-v866-daily",{}),read("mana-fuel-v58-targets",{}),logs,frequency);
+};
+root.ManaProgressCards=(report)=>{
+ const card=(name,value,sub,pct,cls="")=>'<div class="mana-v993-metric '+cls+'"><div class="mana-v993-metric-label">'+name+'</div><div class="mana-v993-metric-value">'+value+'</div><div class="mana-v993-metric-sub">'+sub+'</div>'+(pct===null?'':'<div class="mana-v993-track"><div class="mana-v993-fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>')+'</div>';
+ const target=(name,m,unit,cls="")=>card(name,m.percent===null?"—":m.percent+"%",m.target>0?fmt(m.actual)+" / "+fmt(m.target)+" "+unit:"Set target in Profile",m.percent,cls);
+ return [
+ target("WORKOUTS",report.workouts,"workouts"),
+ card("CARDIO",fmt(report.cardio.minutes)+" min",report.cardio.sessions+" completed sessions",null),
+ card("CORE",String(report.core.sessions),"Completed sessions",null),
+ target("PROTEIN",report.protein,"g"),
+ target("CALORIES",report.calories,"kcal"),
+ target("RECOVERY",report.recovery,"pts","mp-recovery-card"),
+ target("WATER",report.water,"L","mp-water-metric")
+ ].join("");
+};
+
 if(typeof module!=="undefined") module.exports=periodMetrics;
 })(typeof window!=="undefined"?window:globalThis);
