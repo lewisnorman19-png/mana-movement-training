@@ -29,8 +29,10 @@
   let resetting =
     false;
 
-  let syncGeneration =
-    0;
+  let syncGeneration = 0;
+  let syncAgain=false;
+  let activeOwner='';
+  const mergeFinishers=(a,b)=>{const out={};for(const kind of ['cardio','core']){const l=a?.[kind],r=b?.[kind];if(r?.completed)out[kind]=r;else if(l?.completed)out[kind]=l;}return out;};
 
   function safeJson(
     raw,
@@ -139,6 +141,7 @@
 
       user_id:
         userId,
+      finishers: mergeFinishers(log.finishers,{}),
 
       workout_date:
         log.date ||
@@ -195,6 +198,8 @@
 
       date:
         row.workout_date,
+      ownerId: row.user_id,
+      finishers: mergeFinishers({},row.finishers),
 
       dayIndex:
         Number(
@@ -254,12 +259,7 @@
           return;
         }
 
-        map.set(
-          String(
-            log.id
-          ),
-          log
-        );
+        map.set(String(log.id),{...map.get(String(log.id)),...log,finishers:mergeFinishers(map.get(String(log.id))?.finishers,log.finishers)});
 
       }
     );
@@ -348,6 +348,14 @@
       error
     ) {
       throw error;
+    }
+  }
+
+  async function repairFinishers(client,user,local,cloud){
+    const byId=new Map(cloud.map(l=>[String(l.id),l]));
+    for(const l of local){const remote=byId.get(String(l.id));if(!remote)continue;const merged=mergeFinishers(l.finishers,remote.finishers);if(JSON.stringify(merged)===JSON.stringify(mergeFinishers({},remote.finishers)))continue;
+      if((await getUser(client))?.id!==user.id||resetting)return;
+      const {error}=await client.from(TABLE).update({finishers:merged}).eq('id',String(l.id)).eq('user_id',user.id);if(error)throw error;
     }
   }
 
@@ -492,6 +500,7 @@
       syncing ||
       resetting
     ) {
+      if(syncing&&!resetting)syncAgain=true;
       return;
     }
 
@@ -520,8 +529,9 @@
         return;
       }
 
-      const localLogs =
-        loadLocal();
+      const rawLocal=loadLocal();
+      activeOwner=user.id;
+      let localLogs=rawLocal;
 
       const cloudLogs =
         await loadCloud(
@@ -537,6 +547,11 @@
         return;
       }
 
+      if((await getUser(client))?.id!==user.id||myGeneration!==syncGeneration)return;
+      const ids=new Set(cloudLogs.map(l=>String(l.id)));
+      localLogs=localLogs.filter(l=>l.ownerId===user.id||(!l.ownerId&&ids.has(String(l.id))));
+      await repairFinishers(client,user,localLogs,cloudLogs);
+      if((await getUser(client))?.id!==user.id||myGeneration!==syncGeneration)return;
       await uploadMissing(
         client,
         user,
@@ -568,7 +583,7 @@
 
       const merged =
         mergeLogs(
-          localLogs,
+          [...localLogs,...loadLocal().filter(l=>l.ownerId===user.id)],
           latestCloud
         );
 
@@ -587,6 +602,8 @@
         return;
       }
 
+      if((await getUser(client))?.id!==user.id||myGeneration!==syncGeneration)return;
+      if(rawLocal.some(l=>!localLogs.includes(l)))localStorage.setItem(LOCAL_KEY+'-legacy-backup-105192',JSON.stringify(rawLocal));
       saveLocal(
         merged
       );
@@ -605,8 +622,8 @@
         error
       );
     } finally {
-      syncing =
-        false;
+      syncing = false;
+      if(syncAgain&&!resetting){syncAgain=false;setTimeout(syncStrengthLogs,0);}
     }
   }
 
@@ -669,6 +686,7 @@
     );
 
     watchWorkoutComplete();
+    window.addEventListener('mana:strength-synced',e=>{if(e.detail?.source==='workout-complete')setTimeout(syncStrengthLogs,0);});
 
     watchHistoryReset();
 
@@ -693,7 +711,9 @@
     ) {
       client.auth
         .onAuthStateChange(
-          () => {
+          (event,session) => {
+            const id=session?.user?.id||'';
+            if(event==='SIGNED_OUT'||(activeOwner&&id!==activeOwner)){syncGeneration++;const old=loadLocal();if(old.length)localStorage.setItem(LOCAL_KEY+'-switch-backup-'+Date.now(),JSON.stringify(old));saveLocal([]);activeOwner=id;}
 
             setTimeout(
               () => {
