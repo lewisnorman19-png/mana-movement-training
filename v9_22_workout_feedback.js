@@ -168,18 +168,18 @@
         padding:16px;
         border:
           1px solid
-          #35301f;
+          #4A4E55;
         border-radius:18px;
         background:
           linear-gradient(
             145deg,
-            #12100a,
+            #15171B,
             #090909
           );
       }
 
       .mana-v922-kicker{
-        color:#f3d875;
+        color:#FF7927;
         font-size:9px;
         font-weight:900;
         letter-spacing:.12em;
@@ -234,8 +234,8 @@
       }
 
       .mana-v922-effort button.active{
-        border-color:#f3d875;
-        background:#f3d875;
+        border-color:#FF7927;
+        background:#FF7927;
         color:#111;
       }
 
@@ -274,9 +274,9 @@
         padding:4px 7px;
         border:
           1px solid
-          #4b401c;
+          #4A4E55;
         border-radius:999px;
-        color:#f3d875;
+        color:#FF7927;
         font-size:9px;
         font-weight:900;
         text-transform:uppercase;
