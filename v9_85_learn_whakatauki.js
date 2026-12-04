@@ -976,6 +976,8 @@
       );
 
 
+    if (content.querySelector('[data-mana-week-whakatauki="true"]')) return;
+
     document
       .getElementById(
         FOOTER_ID
