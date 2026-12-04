@@ -464,6 +464,7 @@
      ========================================== */
 
   function updateProgressWater() {
+    if (typeof window.ManaProgressCards === 'function') return;
     const root = document.getElementById(
       "manaV993StrengthProgress"
     );
