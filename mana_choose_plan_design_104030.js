@@ -6,7 +6,7 @@
 
    Keeps existing Self-Guided, Coach Support, Personal Coaching
    plans, pricing, features, buttons and membership logic.
-   Uses the approved runner at ui/mana-runner-logo.png.
+   Uses the approved koru emblem.
    ========================================================== */
 (() => {
   "use strict";
@@ -49,7 +49,7 @@
         width:76px!important;
         height:56px!important;
         flex:0 0 76px!important;
-        background:transparent url("ui/mana-runner-logo.png?v=104030") center/contain no-repeat!important;
+        background:transparent url("ui/mana-koru-logo.svg?v=105137") center/contain no-repeat!important;
       }
       #${SCREEN} #${BRAND} .mana-plan-brand-copy {
         min-width:0!important;
@@ -74,6 +74,12 @@
         letter-spacing:.13em!important;
       }
 
+      html body #${SCREEN} #${BRAND} .mana-plan-brand-name {
+        background:url("ui/mana-strength-wordmark.svg?v=105151") left center/contain no-repeat!important;
+        color:transparent!important;-webkit-text-fill-color:transparent!important;
+      }
+      html body #${SCREEN} #${BRAND} .mana-plan-brand-name span {color:transparent!important;-webkit-text-fill-color:transparent!important;}
+      html body #${SCREEN} #${BRAND} .mana-plan-parent {color:#FF7927!important;font:850 10px/1.25 system-ui,sans-serif!important;letter-spacing:.13em;margin-bottom:4px;}
       /* Retain original Choose Your Level heading and Back button. */
       #${SCREEN} .mana-v981-header {
         align-items:flex-start!important;
@@ -224,7 +230,7 @@
     branding.innerHTML = `
       <div class="mana-plan-runner" aria-hidden="true"></div>
       <div class="mana-plan-brand-copy">
-        <div class="mana-plan-brand-name">MANA <span>MOVEMENT</span></div>
+        <div class="mana-plan-parent">MANA MOVEMENT</div><div class="mana-plan-brand-name">MANA <span>STRENGTH</span></div>
         <div class="mana-plan-brand-tag">TRAINING · MOVE WITH PURPOSE</div>
       </div>
     `;
