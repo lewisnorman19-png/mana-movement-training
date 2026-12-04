@@ -399,11 +399,12 @@
 
     const current = workspace();
 
-    button.hidden = !(
+    const shouldHide = !(
       authorisedProfile?.role === "coach" &&
       current !== null &&
       !visible("authView")
     );
+    if (button.hidden !== shouldHide) button.hidden = shouldHide;
 
     if (button.hidden) return;
 
@@ -412,16 +413,11 @@
         ? "Client App"
         : "Coach Hub";
 
-    button.querySelector(
-      ".mana-switch-label"
-    ).textContent = destination;
-
-    button.title = "Switch to " + destination;
-
-    button.setAttribute(
-      "aria-label",
-      "Switch to " + destination
-    );
+    const label = button.querySelector(".mana-switch-label");
+    if (label.textContent !== destination) label.textContent = destination;
+    const accessibleLabel = "Switch to " + destination;
+    if (button.title !== accessibleLabel) button.title = accessibleLabel;
+    if (button.getAttribute("aria-label") !== accessibleLabel) button.setAttribute("aria-label", accessibleLabel);
   }
 
   function scheduleRefresh() {
