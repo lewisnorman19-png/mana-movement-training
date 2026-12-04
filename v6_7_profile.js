@@ -1097,6 +1097,7 @@
   window.populateManaProfile = populateProfile;
 
   function handleSave() {
+    if (!window.manaProfileMaySave?.()) { const status=document.getElementById("manaProfileStatus"); if(status) status.textContent="Your account profile is loading. Please reopen Profile if needed."; return; }
     window.syncManaProfileName?.();
     const previous =
       loadProfile();
@@ -1258,7 +1259,7 @@
     ensureProfileScreen();
 
 
-    populateProfile();
+    if (!window.manaProfileMaySave?.()) { document.getElementById("manaProfileSave").disabled=true; } else { populateProfile(); }
 
 
     document
