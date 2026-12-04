@@ -649,298 +649,24 @@
     programStartDate
   ) {
 
-    const today =
-      startOfDay(
-        new Date()
-      );
-
-
-    const programFinish =
-      programEnd(
-        programStartDate
-      );
-
-
-    const currentDay =
-      programDayNumber(
-        programStartDate,
-        today
-      );
-
-
-    /*
-      DAILY
-    */
-
-    if (
-      selectedPeriod ===
-      "daily"
-    ) {
-
-      return {
-
-        start:
-          today,
-
-        end:
-          today,
-
-        dataEnd:
-          today,
-
-        workoutTarget:
-          (
-            currentDay >= 1 &&
-            currentDay <= 28
-          )
-            ? 1
-            : 0,
-
-        label:
-          "TODAY",
-
-        detail:
-          shortDate(
-            today
-          )
-
-      };
-
+    const today=startOfDay(new Date());
+    const first=new Date(today);
+    let count=1, label="TODAY";
+    if(selectedPeriod==="weekly"){
+      const day=clamp(programDayNumber(programStartDate,today),1,28);
+      first.setTime(addDays(programStartDate,Math.floor((day-1)/7)*7).getTime());
+      count=7; label="PROGRAM WEEK "+(Math.floor((day-1)/7)+1);
+    }else if(selectedPeriod==="monthly"){
+      first.setTime(programStartDate.getTime());count=28;label="28 DAY PROGRAM";
+    }else if(selectedPeriod==="ytd"){
+      first.setMonth(0,1); count=daysBetween(first,today)+1;label="YEAR TO DATE";
     }
-
-
-    /*
-      WEEKLY
-
-      Week 1 = Days 1–7
-      Week 2 = Days 8–14
-      etc.
-    */
-
-    if (
-      selectedPeriod ===
-      "weekly"
-    ) {
-
-      const safeDay =
-        clamp(
-          currentDay,
-          1,
-          28
-        );
-
-
-      const weekIndex =
-        Math.floor(
-          (
-            safeDay - 1
-          )
-          /
-          7
-        );
-
-
-      const weekStart =
-        addDays(
-          programStartDate,
-          weekIndex * 7
-        );
-
-
-      const weekEnd =
-        addDays(
-          weekStart,
-          6
-        );
-
-
-      return {
-
-        start:
-          weekStart,
-
-        end:
-          weekEnd,
-
-        dataEnd:
-          today < weekEnd
-            ? today
-            : weekEnd,
-
-        workoutTarget:
-          7,
-
-        label:
-          `WEEK ${weekIndex + 1}`,
-
-        detail:
-          `${shortDate(
-            weekStart
-          )} – ${shortDate(
-            weekEnd
-          )}`
-
-      };
-
-    }
-
-
-    /*
-      MONTHLY
-
-      Only count dates that overlap
-      this Mana 28 program.
-    */
-
-    if (
-      selectedPeriod ===
-      "monthly"
-    ) {
-
-      const monthStart =
-        startOfDay(
-          new Date(
-            today.getFullYear(),
-            today.getMonth(),
-            1
-          )
-        );
-
-
-      const monthEnd =
-        startOfDay(
-          new Date(
-            today.getFullYear(),
-            today.getMonth() + 1,
-            0
-          )
-        );
-
-
-      const start =
-        monthStart >
-        programStartDate
-
-          ? monthStart
-
-          : programStartDate;
-
-
-      const end =
-        monthEnd <
-        programFinish
-
-          ? monthEnd
-
-          : programFinish;
-
-
-      const valid =
-        start <= end;
-
-
-      const target =
-        valid
-
-          ? (
-              daysBetween(
-                start,
-                end
-              ) + 1
-            )
-
-          : 0;
-
-
-      return {
-
-        start,
-
-        end,
-
-        dataEnd:
-          !valid
-            ? start
-            : (
-                today < end
-                  ? today
-                  : end
-              ),
-
-        workoutTarget:
-          target,
-
-        label:
-          today
-            .toLocaleDateString(
-              undefined,
-              {
-                month:"long"
-              }
-            )
-            .toUpperCase(),
-
-        detail:
-          valid
-            ? `${target} Mana 28 program days`
-            : "No Mana 28 days this month"
-
-      };
-
-    }
-
-
-    /*
-      TO DATE
-
-      Only elapsed Mana 28 days are used.
-      Overall 28-day completion remains
-      in the hero card separately.
-    */
-
-    const elapsed =
-      clamp(
-        currentDay,
-        0,
-        28
-      );
-
-
-    const toDateEnd =
-      today <
-      programFinish
-
-        ? today
-
-        : programFinish;
-
-
-    return {
-
-      start:
-        programStartDate,
-
-      end:
-        toDateEnd,
-
-      dataEnd:
-        toDateEnd,
-
-      workoutTarget:
-        Math.max(
-          0,
-          elapsed
-        ),
-
-      label:
-        "TO DATE",
-
-      detail:
-        elapsed > 0
-          ? `${elapsed} program days elapsed`
-          : "Program not started"
-
-    };
+    const end=addDays(first,count-1);
+    const startBound=programStartDate>first?programStartDate:first;
+    const finish=programEnd(programStartDate);
+    const endBound=finish<end?finish:end;
+    const target=endBound>=startBound?daysBetween(startBound,endBound)+1:0;
+    return {start:first,end,dataEnd:today<end?today:end,workoutTarget:target,label,detail:shortDate(first)+" – "+shortDate(end)};
 
   }
 
@@ -1837,7 +1563,7 @@
         >
           ${
             available
-              ? `${value}%`
+              ? `${Math.round(Number(percentage))}%`
               : "—"
           }
         </div>
@@ -1919,13 +1645,12 @@
       );
 
 
-    const metrics =
-      periodMetrics(
-        state,
-        fuel,
-        targets,
-        range
-      );
+    const report=window.ManaProgressReport(selectedPeriod,[],7);
+    const completed=workoutCountForRange(state,range);
+    const workouts={count:completed,target:range.workoutTarget,percent:range.workoutTarget?Math.round(completed/range.workoutTarget*100):null};
+    const metrics={...report,workouts};
+    const describe=(m,unit)=>m.target>0?Number(m.actual.toFixed(2)).toLocaleString("en-AU")+" / "+Number(m.target.toFixed(2)).toLocaleString("en-AU")+" "+unit:"Set target in Profile";
+
 
 
     const totalComplete =
@@ -2000,7 +1725,7 @@
             ["daily","DAILY"],
             ["weekly","WEEKLY"],
             ["monthly","MONTHLY"],
-            ["todate","TO DATE"]
+            ["ytd","YTD"]
           ]
             .map(
               item => `
@@ -2110,42 +1835,10 @@
           )}
 
 
-          ${card(
-            "W",
-            "WATER",
-            metrics.water.percent,
-            metrics.water.percent === null
-              ? "Set your water target in Fuel"
-              : `average across ${metrics.daysScored} program day${metrics.daysScored === 1 ? "" : "s"}`
-          )}
-
-
-          ${card(
-            "R",
-            "RECOVERY",
-            metrics.recovery.percent,
-            `${metrics.recovery.hours} of ${metrics.recovery.targetHours} hrs logged`
-          )}
-
-
-          ${card(
-            "C",
-            "CALORIES",
-            metrics.calories.percent,
-            metrics.calories.percent === null
-              ? "Set your calorie target in Fuel"
-              : `average accuracy across ${metrics.daysScored} program day${metrics.daysScored === 1 ? "" : "s"}`
-          )}
-
-
-          ${card(
-            "P",
-            "PROTEIN",
-            metrics.protein.percent,
-            metrics.protein.percent === null
-              ? "Set your protein target in Fuel"
-              : `average across ${metrics.daysScored} program day${metrics.daysScored === 1 ? "" : "s"}`
-          )}
+          ${card("W","WATER",metrics.water.percent,describe(metrics.water,"L"),"water")}
+          ${card("R","RECOVERY",metrics.recovery.percent,describe(metrics.recovery,"pts"),"recovery")}
+          ${card("C","CALORIES",metrics.calories.percent,describe(metrics.calories,"kcal"),"calories")}
+          ${card("P","PROTEIN",metrics.protein.percent,describe(metrics.protein,"g"),"protein")}
 
         </div>
 
@@ -2159,12 +1852,7 @@
             every card.
           </strong>
 
-          Weekly follows your actual
-          Mana 28 week, Monthly only
-          includes Mana 28 dates inside
-          the current month, and To Date
-          only uses program days that
-          have actually elapsed.
+          Workouts follow your seven-day Mana 28 program weeks and full 28-day journey. Fuel and recovery use the same daily, seven-day, rolling 28-day and calendar year-to-date totals as Mana Strength.
 
         </div>
 
