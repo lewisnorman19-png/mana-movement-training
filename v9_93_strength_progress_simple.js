@@ -3519,6 +3519,7 @@
     );
 
     bindLocalEvents();
+    lastEventSignature = progressSignature();
     window.dispatchEvent(new Event("mana:strength-progress-rendered"));
 
   }
@@ -3604,10 +3605,19 @@
      REFRESH
      ========================================= */
 
+  let lastEventSignature = "";
+  function progressSignature() {
+    return JSON.stringify([selectedPeriod,selectedDetail,selectedExercise,...[LOG_KEY,PROGRAM_KEY,FUEL_KEY,TARGET_KEY,WEIGHT_KEY,PROFILE_KEY,"mana-strength-v866-daily"].map(key=>localStorage.getItem(key))]);
+  }
   function scheduleRender(delay = 90) {
     clearTimeout(renderTimer);
     if (progressOpen()) {
-      renderTimer = setTimeout(render, delay);
+      renderTimer = setTimeout(() => {
+        const signature = progressSignature();
+        const root = document.getElementById(ROOT_ID);
+        if (root && lastEventSignature === signature) return;
+        render();
+      }, delay);
     }
   }
 
