@@ -143,6 +143,7 @@
       goal: row.goal || "",
       experience: row.experience || "",
       equipment: row.equipment || "",
+      fuelGoal: row.fuel_goal || "",
       updatedAt: row.updated_at || ""
     };
   }
@@ -332,7 +333,7 @@
                 ...remote,
                 gender: local.gender || "",
                 fuelGoal:
-                  local.fuelGoal || "Maintenance",
+                  remote.fuelGoal || local.fuelGoal || "Maintenance",
                 dailyActivity:
                   local.dailyActivity || ""
               };
@@ -486,9 +487,9 @@
     await reconcileProfile();
 
     try {
-      const session = await getSession();
+      const db = await window.supabaseClient();
 
-      session?.db.auth.onAuthStateChange(
+      db.auth.onAuthStateChange(
         () => {
           /*
            Defer work outside the auth
@@ -525,6 +526,7 @@
     );
   }
 
+  window.addEventListener("mana:profile-open", () => { void reconcileProfile(); });
   window.manaSyncProfile = reconcileProfile;
   window.MANA_PROFILE_CLOUD_BUILD = "105024";
 
