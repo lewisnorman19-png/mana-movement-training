@@ -149,8 +149,8 @@
         border-radius:12px!important;
         border:1px solid #FF7927!important;
         background:rgba(255,121,39,.12)!important;
-        color:#FF9A58!important;
-        -webkit-text-fill-color:#FF9A58!important;
+        color:#FF7927!important;
+        -webkit-text-fill-color:#FF7927!important;
       }
 
       #manaV83Content
@@ -189,8 +189,8 @@
       .mana28-orange-overview
       .mana-v978-arrow {
         margin-top:8px!important;
-        color:#FF9A58!important;
-        -webkit-text-fill-color:#FF9A58!important;
+        color:#FF7927!important;
+        -webkit-text-fill-color:#FF7927!important;
         font-size:10px!important;
       }
 
@@ -209,8 +209,8 @@
       #manaV83Content
       .mana28-orange-overview
       .mana-v978-kicker {
-        color:#FF9A58!important;
-        -webkit-text-fill-color:#FF9A58!important;
+        color:#FF7927!important;
+        -webkit-text-fill-color:#FF7927!important;
       }
 
       #manaV83Content
@@ -263,7 +263,7 @@
       }
 
       #${BAR_ID} .mana28-progress-percent {
-        color:#FF892F;
+        color:#FF7927;
         font-size:26px;
         font-weight:900;
         line-height:1;
@@ -777,7 +777,7 @@
     surface: "#15171A",
     surface2: "#1A1D21",
     orange: "#FF7927",
-    orangeLight: "#FF9854",
+    orangeLight: "#FF7927",
     white: "#FFFFFF",
     silver: "#C1C6CE",
     muted: "#9DA4AD",
@@ -1551,7 +1551,7 @@
 
       #${SHELL_ID}.${WRAP_CLASS} {
         --mana28-orange: #FF7927;
-        --mana28-orange-light: #FF9854;
+        --mana28-orange-light: #FF7927;
         --mana28-white: #FFFFFF;
         --mana28-silver: #C1C6CE;
         --mana28-border: #444B53;
@@ -3111,7 +3111,7 @@
   const CLASS = "mana28-colour-finish-104460";
 
   const ORANGE = "#FF7927";
-  const ORANGE_LIGHT = "#FF9854";
+  const ORANGE_LIGHT = "#FF7927";
   const WHITE = "#FFFFFF";
   const SILVER = "#C1C6CE";
   const BORDER = "#656D77";
