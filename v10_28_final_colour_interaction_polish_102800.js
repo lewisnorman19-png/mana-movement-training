@@ -537,12 +537,7 @@
       "progress"
     );
 
-    addSectionIcon(
-      document.querySelector(
-        "#manaV83Content .mana-v985-head"
-      ),
-      "learning"
-    );
+    // Learning uses a clean text-only heading.
   }
 
   /* ========================================
