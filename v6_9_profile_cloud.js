@@ -143,7 +143,6 @@
       goal: row.goal || "",
       experience: row.experience || "",
       equipment: row.equipment || "",
-      fuelGoal: row.fuel_goal || "",
       updatedAt: row.updated_at || ""
     };
   }
@@ -164,7 +163,6 @@
         profile.experience || null,
       equipment:
         profile.equipment || null,
-      fuel_goal: ["Maintenance","Weight loss","Build muscle"].includes(profile.fuelGoal) ? profile.fuelGoal : null,
       updated_at: new Date().toISOString()
     };
   }
@@ -334,7 +332,7 @@
                 ...remote,
                 gender: local.gender || "",
                 fuelGoal:
-                  remote.fuelGoal || local.fuelGoal || "Maintenance",
+                  local.fuelGoal || "Maintenance",
                 dailyActivity:
                   local.dailyActivity || ""
               };

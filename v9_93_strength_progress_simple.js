@@ -851,7 +851,17 @@
     }
 
 
-    return weeklyTarget() * 4;
+    return Math.max(
+      1,
+      Math.round(
+        weeklyTarget()
+        *
+        (
+          range.days /
+          7
+        )
+      )
+    );
 
   }
 
@@ -1583,7 +1593,7 @@
 
         border:
           1px solid
-          #69727C;
+          #302c1d;
 
         border-radius:
           16px;
@@ -1591,7 +1601,7 @@
         background:
           linear-gradient(
             145deg,
-            #15171B,
+            #14130d,
             #090909
           );
 
@@ -1750,10 +1760,10 @@
       .mana-v993-detail-btn.active{
 
         border-color:
-          #FF7927;
+          #796521;
 
         background:
-          #231910;
+          #171408;
 
         color:
           var(--mana-orange, #FF7927);

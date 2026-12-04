@@ -39,7 +39,7 @@
 
       #m1002ProgressSwitch button.active {
         background:#251b15!important;
-        border:1px solid #FF7927!important;
+        border:1px solid #ff8126!important;
         color:#ffffff!important;
         -webkit-text-fill-color:#ffffff!important;
       }
@@ -53,7 +53,7 @@
 
       #m1002CoachProgress .mana-v993-detail-btn.active {
         background:#251b15!important;
-        border:1px solid #FF7927!important;
+        border:1px solid #ff8126!important;
         color:#ffffff!important;
         -webkit-text-fill-color:#ffffff!important;
       }
@@ -100,7 +100,7 @@
         gap:16px!important;
         margin:12px 0 16px!important;
         padding:12px!important;
-        border:1px solid #69727C!important;
+        border:1px solid #51412a!important;
         border-radius:18px!important;
         background:#0b0c0d!important;
         overflow:hidden;
@@ -114,7 +114,7 @@
         height:150px!important;
         min-width:0!important;
         box-sizing:border-box;
-        border:1px solid #69727C!important;
+        border:1px solid #3b332a!important;
         border-radius:16px!important;
         background:#050505!important;
         box-shadow:0 8px 24px rgba(0,0,0,.28);
