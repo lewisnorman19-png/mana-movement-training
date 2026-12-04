@@ -793,6 +793,8 @@
         if (view === "consent") mountConsentPreview(info.querySelector(".mana-health-copy"));
       }
       hidden($("manaProfileSave"), !!content[view]);
+      const saveButton = $("manaProfileSave");
+      if (saveButton) saveButton.textContent = $("manaV987LoginNote") && (view === "menu" || all) ? "SAVE & CONTINUE →" : "SAVE PROFILE";
       for (const child of personal.children) {
         if (child === title) continue;
         hidden(child, !all && ((view === "photo" && child !== avatar) || (view === "personal" && child === avatar)));
