@@ -89,7 +89,7 @@
   }
 
   let view = "generated";
-  let period = "all";
+  let period = "daily";
   let detail = "workouts";
   let selectedExercise = "";
 
@@ -425,68 +425,11 @@
   }
 
   function coachMetrics(selectedLogs) {
-    const originals = originalMetricCards();
-
-    const originalWorkout = originals[0]
-      ? (() => {
-          const temp = document.createElement("div");
-          temp.innerHTML = originals[0];
-
-          return temp.querySelector(
-            ".mana-v993-metric-sub"
-          )?.textContent || "";
-        })()
-      : "";
-
-    const targetMatch = originalWorkout.match(
-      /of\s+(\d+)\s+planned/i
-    );
-
-    const planned = targetMatch
-      ? Number(targetMatch[1])
-      : 0;
-
-    const completed = selectedLogs.length;
-
-    const fraction = planned
-      ? percent(completed, planned)
-      : completed
-        ? 100
-        : 0;
-
-    const workoutCard = metric(
-      "WORKOUTS",
-      fraction,
-      planned && period !== "all"
-        ? `${completed} of ${planned} planned`
-        : `${completed} completed coach workouts`,
-      fraction
-    );
-
-    const otherCards = [
-      ["PROTEIN", "Set protein target in Profile"],
-      ["CALORIES", "Set calorie target in Profile"],
-      ["REST", "No recovery data yet"]
-    ];
-
-    return `
-      <div class="mana-v993-metrics">
-        ${workoutCard}
-
-        ${otherCards.map(([label, fallback], i) =>
-          originals[i + 1] || metric(
-            label,
-            0,
-            fallback,
-            0
-          )
-        ).join("")}
-      </div>
-    `;
+    return '<div class="mana-v993-metrics">'+window.ManaProgressCards(window.ManaProgressReport(period,logs))+'</div>';
   }
 
   function filteredLogs() {
-    if (period === "all") return logs;
+    if (period === "ytd") { const start = new Date(new Date().getFullYear(),0,1); return logs.filter(log=>new Date(log.completed_at||log.updated_at)>=start); }
 
     const now = new Date();
     const start = new Date(now);
@@ -504,7 +447,7 @@
     }
 
     if (period === "monthly") {
-      start.setDate(1);
+      start.setDate(now.getDate()-27);
       start.setHours(0, 0, 0, 0);
     }
 
@@ -1169,8 +1112,8 @@
           )}
 
           ${button(
-            "all",
-            "ALL TIME",
+            "ytd",
+            "YTD",
             "data-m100216-period",
             period
           )}
