@@ -2447,7 +2447,7 @@
         class="mana-v980-session"
       >
 
-        ${kind === "mana28" && document.getElementById("manaV83Back") ? "" : `        <div
+                <div
           class="mana-v980-session-top"
         >
 
@@ -2467,7 +2467,7 @@
         </div>
 
 
-`}
+
 
         <div
           class="mana-v980-workout-head"
@@ -2720,6 +2720,11 @@
     }
 
 
+    if (kind === "mana28") {
+      button.textContent = "← Overview";
+      return;
+    }
+
     if (
       uiState[kind]?.day
     ) {
@@ -2770,6 +2775,11 @@
 
         event.stopImmediatePropagation();
 
+        if (kind === "mana28") {
+          uiState[kind].day = null;
+          openOverview();
+          return;
+        }
 
         if (
           uiState[kind].day
