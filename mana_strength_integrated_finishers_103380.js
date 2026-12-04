@@ -626,7 +626,7 @@
           ${ticks.filter(
             s => s.size === list.length
           ).length} of 3 rounds checked.
-          ${allDone ? 'All three rounds complete. Finish Workout to save your Core and complete your session.' : 'Complete all three rounds to finish.'}
+          ${allDone ? 'All three rounds complete. Finish Workout to save Core and return to session feedback.' : 'Complete all three rounds to finish.'}
         </p>
 
       </div>
@@ -980,7 +980,7 @@
 
       showSaved();
       close();
-      if (allDone) $('manaV64Complete')?.click();
+      $('manaV922Feedback')?.querySelector('.mana-v971-finish')?.scrollIntoView({block:'nearest'});
       return;
     }
 
