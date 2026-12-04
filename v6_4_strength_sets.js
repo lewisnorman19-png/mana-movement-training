@@ -1577,6 +1577,14 @@
       "mana-v64-card";
 
 
+    card.addEventListener("click", event => {
+      if (event.target.closest(".mana-exercise-close")) {
+        event.preventDefault();
+        event.stopPropagation();
+        document.getElementById("manaV64Close")?.click();
+      }
+    });
+
     card.dataset.v64Exercise =
       exerciseIndex;
 
@@ -1594,6 +1602,7 @@
       <div class="mana-v64-name">
         ${name}
       </div>
+      <button type="button" class="mana-exercise-close" aria-label="Close workout">×</button>
 
 
       <div class="mana-v64-target">
