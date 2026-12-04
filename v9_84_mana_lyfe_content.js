@@ -2049,14 +2049,9 @@
         position:relative;
         margin-bottom:15px;
         padding:20px;
-        border:1px solid #3e351c;
+        border:1px solid #737B85;
         border-radius:21px;
-        background:
-          linear-gradient(
-            145deg,
-            #18160d,
-            #090909
-          );
+        background:#15171B;
       }
 
 
