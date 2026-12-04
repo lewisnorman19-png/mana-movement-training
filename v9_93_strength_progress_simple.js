@@ -3502,6 +3502,26 @@
     `;
 
 
+    window.mountManaPilotReset?.(
+      holder.querySelector("#" + ROOT_ID),
+      "Mana Strength",
+      "Saved Strength workouts and the current workout draft on this device will be cleared.",
+      async ownerId => {
+        if (!await window.manaResetStrengthCloudHistory(ownerId)) {
+          throw new Error("The Strength reset could not be verified. Reopen the app and try again.");
+        }
+        [
+          "mana-strength-v920-workout-drafts",
+          "mana-strength-v920-active-workout",
+          "mana-strength-v920-in-progress",
+          "mana-strength-v925-pending-timing",
+          "mana-strength-v926-session",
+          "mana-strength-v926-time-ledger",
+          "mana-strength-v926-pending-entry"
+        ].forEach(key => localStorage.removeItem(key));
+      }
+    );
+
     bindLocalEvents();
     window.dispatchEvent(new Event("mana:strength-progress-rendered"));
 

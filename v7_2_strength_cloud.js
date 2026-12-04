@@ -415,7 +415,8 @@
     }
   }
 
-  async function resetStrengthHistory() {
+  async function resetStrengthHistory(expectedUserId) {
+    if (resetting) return false;
     /*
       Invalidate any sync already in progress.
 
@@ -430,33 +431,13 @@
     syncGeneration +=
       1;
 
-    /*
-      Keep the local reset immediate so the
-      Progress screen clears straight away.
-    */
-
-    saveLocal(
-      []
-    );
-
     try {
-      const client =
-        await getClient();
+      const client = await getClient();
+      const user = await getUser(client);
+      if (expectedUserId && user?.id !== expectedUserId) return false;
 
-      const user =
-        await getUser(
-          client
-        );
-
-      if (
-        client &&
-        user
-      ) {
-        await deleteCloudHistory(
-          client,
-          user
-        );
-      }
+      if (client && user) await deleteCloudHistory(client, user);
+      if (expectedUserId && currentUser?.id !== expectedUserId) return false;
 
       /*
         Re-assert the local empty state after
@@ -473,21 +454,11 @@
         )
       );
 
+      return true;
+
     } catch (
       error
     ) {
-      /*
-        Do not restore old local history if the
-        cloud delete fails.
-
-        Keep the local reset intact and report
-        the cloud problem in the console.
-      */
-
-      saveLocal(
-        []
-      );
-
       console.warn(
         "Mana strength cloud reset:",
         error
@@ -507,6 +478,8 @@
           }
         )
       );
+
+      return false;
 
     } finally {
       resetting =

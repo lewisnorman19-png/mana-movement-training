@@ -2184,6 +2184,20 @@
     `;
 
 
+    window.mountManaPilotReset?.(
+      content.firstElementChild,
+      kind === "mana28" ? "Mana28" : "ManaLyfe",
+      "Program sessions will go back to Day 1 on this device.",
+      () => {
+        const progress = loadState(kind);
+        progress.completed = [];
+        for (const key of Object.keys(progress)) {
+          if (/^day\d+$/.test(key)) delete progress[key];
+        }
+        saveState(kind, progress);
+      }
+    );
+
     content
       .querySelectorAll(
         "[data-v980-week]"
