@@ -277,10 +277,7 @@
     return (
       shellOpen()
       &&
-      title()
-        .startsWith(
-          "MANA 28"
-        )
+      title().replace(/\s+/g,"").startsWith("MANA28")
     );
 
   }
@@ -292,15 +289,9 @@
       shellOpen()
       &&
       (
-        title()
-          .startsWith(
-            "MANA LYFE"
-          )
+        title().replace(/\s+/g,"").startsWith("MANALYFE")
         ||
-        title()
-          .startsWith(
-            "MANA LIFE"
-          )
+        title().replace(/\s+/g,"").startsWith("MANALIFE")
       )
     );
 
