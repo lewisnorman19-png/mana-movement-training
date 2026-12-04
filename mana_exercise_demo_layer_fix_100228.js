@@ -27,7 +27,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "100237";
+  const BUILD = "105136";
   const STYLE_ID = "mana-alternatives-100237";
   const GUIDE_ID = "manaV970FormGuide";
 
@@ -367,9 +367,10 @@
         ".m1002-muscle-frame img"
       );
 
-      if (text) text.textContent = label;
+      if (text && text.textContent !== label) text.textContent = label;
 
       if (picture && image) {
+        if (picture.decoding !== "async") picture.decoding = "async";
         if (picture.getAttribute("src") !== image) picture.src = image;
         if (picture.alt !== label) picture.alt = label;
       }
@@ -398,9 +399,10 @@
         "img"
       );
 
-      if (text) text.textContent = label;
+      if (text && text.textContent !== label) text.textContent = label;
 
       if (picture && image) {
+        if (picture.decoding !== "async") picture.decoding = "async";
         if (picture.getAttribute("src") !== image) picture.src = image;
         if (picture.alt !== label) picture.alt = label;
       }
@@ -1092,7 +1094,7 @@
         name,
         () => {
           scheduleRefresh();
-          void loadLinks();
+          if (!state.ready || name === "mana:exercise-registry-ready") void loadLinks();
         }
       );
     });
