@@ -3855,9 +3855,9 @@
     style.id = STYLE;
     style.textContent = `
       /* Workout — the exercise-level Tick All Sets button. */
-      html body #manaV64Workout .mana-v920-tick-all,
+      html body #manaStrengthV64Workout .mana-v920-tick-all,
       html body #manaV922Feedback button.mana-tidy-tick-104400,
-      html body #manaV64Workout button.mana-tidy-tick-104400 {
+      html body #manaStrengthV64Workout button.mana-tidy-tick-104400 {
         color:#FF7927!important;
         -webkit-text-fill-color:#FF7927!important;
         border:1px solid #FF7927!important;
@@ -3868,12 +3868,12 @@
         text-shadow:none!important;
       }
       html body #manaV922Feedback button.mana-tidy-tick-104400 svg,
-      html body #manaV64Workout button.mana-tidy-tick-104400 svg {
+      html body #manaStrengthV64Workout button.mana-tidy-tick-104400 svg {
         color:#FF7927!important;
         stroke:#FF7927!important;
       }
       html body #manaV922Feedback button.mana-tidy-tick-104400:focus-visible,
-      html body #manaV64Workout button.mana-tidy-tick-104400:focus-visible {
+      html body #manaStrengthV64Workout button.mana-tidy-tick-104400:focus-visible {
         outline:2px solid #FF7927!important;
         outline-offset:2px;
       }
@@ -3903,7 +3903,7 @@
   }
 
   function keepTickOrange() {
-    const workout = document.getElementById('manaV64Workout');
+    const workout = document.getElementById('manaStrengthV64Workout');
     if (!workout) return;
     /* Only the button with this exact text inside the feedback area. */
     const feedback = document.getElementById('manaV922Feedback');
@@ -3946,7 +3946,7 @@
   function init() {
     installCSS();
     const shell = document.getElementById(SHELL);
-    const workout = document.getElementById('manaV64Workout');
+    const workout = document.getElementById('manaStrengthV64Workout');
     if (shell) new MutationObserver(schedule).observe(shell, {childList:true,subtree:true});
     if (workout && !shell?.contains(workout)) {
       new MutationObserver(schedule).observe(workout, {childList:true,subtree:true});
