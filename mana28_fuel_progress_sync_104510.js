@@ -430,6 +430,7 @@
   }
 
   function updateProgressCards() {
+    if (typeof window.ManaProgressReport === 'function') return;
     if (!isMana28()) return;
     if (activeTab() !== "progress") return;
 
