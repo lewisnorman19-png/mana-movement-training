@@ -540,7 +540,7 @@
           <button
             class="mf430-action primary"
             data-mf430-cardio-done>
-            FINISH WORKOUT ✓
+            SAVE CARDIO ✓
           </button>
         </div>
       </div>
@@ -912,7 +912,7 @@
 
       showSaved();
       close();
-      $('manaV64Complete')?.click();
+      $('manaV922Feedback')?.querySelector('.mana-v971-finish')?.scrollIntoView({block:'nearest'});
       return;
     }
 
