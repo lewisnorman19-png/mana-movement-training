@@ -1679,8 +1679,15 @@
     const content = document.querySelector("#manaV83Content");
     if (!content) return;
 
+    const title = document.getElementById("manaV83Title");
+    const program = (title?.textContent || "").replace(/\s+/g,"").toUpperCase();
+    if (program !== "MANALYFE" && program !== "MANALIFE") {
+      content.querySelector("#" + FOOTER_ID)?.remove();
+      return;
+    }
     const existingSharedFooter = content.querySelector("#manaV985Whakatauki");
     if (existingSharedFooter) {
+      content.querySelector("#" + FOOTER_ID)?.remove();
       existingSharedFooter.style.display = "block";
       existingSharedFooter.style.visibility = "visible";
       existingSharedFooter.style.opacity = "1";
