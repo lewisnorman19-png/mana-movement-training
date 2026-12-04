@@ -1977,6 +1977,7 @@
      OPEN WORKOUT
      ========================================= */
 
+  let workoutOwner='';
   function openWorkout(
     dayIndex
   ) {
@@ -1996,6 +1997,7 @@
 
     activeDayIndex =
       dayIndex;
+    workoutOwner=localStorage.getItem('mana-profile-v67-owner-105015')||'';
 
 
     const session =
@@ -2147,6 +2149,7 @@
      ========================================= */
 
   function completeWorkout() {
+    if(!workoutOwner||workoutOwner!==localStorage.getItem('mana-profile-v67-owner-105015')) {const el=document.getElementById('manaV64Status');if(el)el.textContent='Account changed. Reopen your workout before completing.';return;}
     const program =
       loadProgram();
 
@@ -2275,7 +2278,7 @@
 
 
     logs.push({
-      ownerId: localStorage.getItem('mana-profile-v67-owner-105015') || '',
+      ownerId: workoutOwner,
       finishers: window.manaTakeStrengthFinishers?.() || {},
 
       id:
