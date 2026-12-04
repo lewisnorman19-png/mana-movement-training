@@ -588,9 +588,10 @@
         return;
       }
 
-      saveLocal(
-        merged
-      );
+      const previous = loadLocal();
+      const changed = JSON.stringify(previous) !== JSON.stringify(merged);
+      if (changed) saveLocal(merged);
+      if (!changed) return;
 
       window.dispatchEvent(
         new CustomEvent(
