@@ -150,7 +150,7 @@
         color: transparent !important;
 
         background: #000000
-          url("ui/mana-runner-logo.png")
+          url("ui/mana-koru-logo.svg?v=105137")
           center / contain no-repeat !important;
 
         border: 0 !important;
