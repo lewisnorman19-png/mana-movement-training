@@ -1224,11 +1224,7 @@
         <div class="m1002-muscle-copy">
           <small class="m1002-kicker">PRIMARY TARGET</small>
           <strong>${esc(v.target)}</strong>
-          <button type="button"
-            class="m1002-demo"
-            data-m1002-demo="${esc(name)}">
-            ▶ PLAY DEMO
-          </button>
+          <span class="m10111-note">Mana Movement muscle focus</span>
         </div>
       </div>
     `;
@@ -1300,19 +1296,17 @@
       <section class="mana-v64-card"
         data-m1002-ex="${esc(exercise.id)}">
 
-        <div class="mana-v64-name">
-          ${esc(exercise.exercise_name)}
-        </div>
-
-        <div class="mana-v64-target">
-          ${count} sets
-          • ${esc(exercise.reps || "8–12")} reps
-          ${exercise.rest_seconds == null
-            ? ""
-            : " • " + esc(exercise.rest_seconds) + "s rest"}
-        </div>
-
+        <div class="mana-v64-name">${esc(exercise.exercise_name)}</div>
+        <button type="button" class="mana-exercise-close" data-m1002-back aria-label="Close workout">×</button>
         ${muscleHTML(exercise.exercise_name)}
+        <div class="mana-v64-target">Target: ${count} × ${esc(exercise.reps || "8–12")}${exercise.rest_seconds == null ? "" : " • " + esc(exercise.rest_seconds) + "s rest"}</div>
+        <div class="mana-v970-disclosure">
+          <button type="button" class="mana-v970-action" data-m1002-history aria-expanded="false">PREVIOUS &amp; PROGRESSION</button>
+          <button type="button" class="mana-v970-action" data-m1002-demo="${esc(exercise.exercise_name)}">DEMO</button>
+        </div>
+        <div class="mana-v970-history" hidden>
+          ${previous?.sets?.length ? previous.sets.map((set,i)=>'<div>Set '+(i+1)+': '+esc(set.weight ?? "—")+' kg × '+esc(set.reps ?? "—")+'</div>').join("") : "No previous sets recorded."}
+        </div>
 
         ${exercise.notes
           ? `<p class="m1002-muted">
@@ -1320,6 +1314,7 @@
             </p>`
           : ""}
 
+        <p class="m1002-muted mana-shared-set-hint">Set 1 weight carries into the remaining sets.</p>
         <div class="mana-v64-table-head">
           <span>Set</span>
           <span>Weight</span>
@@ -1331,10 +1326,7 @@
           setHTML(i + 1, set)
         ).join("")}
 
-        <p class="m1002-muted">
-          Entering a weight repeats it across
-          this exercise. Reps can be edited individually.
-        </p>
+
 
         <button type="button"
           class="m1002-tick-all"
@@ -2861,6 +2853,12 @@
 
     if ((button = el.closest("[data-m1002-start]"))) {
       void openDay(button.dataset.m1002Start);
+      return;
+    }
+
+    if ((button = el.closest("[data-m1002-history]"))) {
+      const panel = button.closest(".mana-v64-card")?.querySelector(".mana-v970-history");
+      if (panel) { panel.hidden = !panel.hidden; button.setAttribute("aria-expanded", String(!panel.hidden)); fitSlide(); }
       return;
     }
 
