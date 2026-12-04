@@ -617,7 +617,7 @@
       brand.innerHTML = `
         <div class="mana-hub-runner" aria-hidden="true"></div>
         <div class="mana-hub-brand-copy">
-          <div class="mana-hub-brand-name">MANA <span>MOVEMENT</span></div>
+          <div class="mana-strength-brand-kicker">MANA MOVEMENT</div><div class="mana-hub-brand-name">MANA <span>STRENGTH</span></div>
           <div class="mana-hub-brand-tag">TRAINING · MOVE WITH PURPOSE</div>
         </div>
       `;
