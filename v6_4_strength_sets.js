@@ -2275,6 +2275,8 @@
 
 
     logs.push({
+      ownerId: localStorage.getItem('mana-profile-v67-owner-105015') || '',
+      finishers: window.manaTakeStrengthFinishers?.() || {},
 
       id:
         Date.now()
@@ -2336,7 +2338,7 @@
 
     window.dispatchEvent(
       new CustomEvent(
-        "mana:strength-synced"
+        "mana:strength-synced", {detail:{source:"workout-complete"}}
       )
     );
 
