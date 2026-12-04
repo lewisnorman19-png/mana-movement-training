@@ -62,158 +62,24 @@
      ========================================= */
 
   function calculateFuelTargets(profile) {
-    const age =
-      Number(profile.age || 0);
-
-    const height =
-      Number(profile.height || 0);
-
-    const weight =
-      Number(profile.weight || 0);
-
-    const days =
-      Number(profile.days || 0);
-
-    const gender =
-      profile.gender || "";
-
-    const fuelGoal =
-      profile.fuelGoal ||
-      "Maintenance";
-
-
-    if (
-      !age ||
-      !height ||
-      !weight
-    ) {
-      return null;
-    }
-
-
-    /*
-      Mifflin-St Jeor starting estimate.
-
-      Male:
-      10W + 6.25H - 5A + 5
-
-      Female:
-      10W + 6.25H - 5A - 161
-
-      For non-binary / prefer not to say,
-      use the midpoint between both equations.
-    */
-
-    const base =
-      10 * weight +
-      6.25 * height -
-      5 * age;
-
-
-    let bmr;
-
-    if (
-      gender === "Male"
-    ) {
-
-      bmr =
-        base + 5;
-
-    } else if (
-      gender === "Female"
-    ) {
-
-      bmr =
-        base - 161;
-
-    } else {
-
-      bmr =
-        base - 78;
-    }
-
-
-    let activity =
-      1.4;
-
-
-    if (days === 3) {
-      activity = 1.5;
-    }
-
-    if (days === 4) {
-      activity = 1.6;
-    }
-
-    if (days >= 5) {
-      activity = 1.7;
-    }
-
-
-    let calories =
-      bmr * activity;
-
-
-    let proteinPerKg =
-      1.6;
-
-
-    if (
-      fuelGoal ===
-      "Weight loss"
-    ) {
-
-      calories *=
-        0.85;
-
-      proteinPerKg =
-        2.0;
-
-    }
-
-
-    if (
-      fuelGoal ===
-      "Build muscle"
-    ) {
-
-      calories *=
-        1.08;
-
-      proteinPerKg =
-        1.8;
-
-    }
-
-
-    const protein =
-      Math.round(
-        weight *
-        proteinPerKg
-      );
-
-
-    return {
-      calories:
-        Math.round(
-          calories /
-          50
-        ) * 50,
-
-      protein,
-
-      water:
-        Math.round(
-          weight *
-          35 /
-          100
-        ) * 100,
-
-      carbs:0,
-      fat:0
-    };
+    const age=Number(profile.age),height=Number(profile.height),weight=Number(profile.weight),days=Number(profile.days);
+    const gender=String(profile.gender||"").toLowerCase(),goal=String(profile.fuelGoal||"Maintenance").toLowerCase();
+    if(!age||!height||!weight||!gender) return null;
+    const factors={sedentary:1.2,light:1.375,moderate:1.55,active:1.725,very_active:1.9};
+    const factor=factors[profile.dailyActivity] || (days>=5?1.7:days===4?1.6:days===3?1.5:1.4);
+    const bmr=10*weight+6.25*height-5*age+(gender==="male"?5:gender==="female"?-161:-78);
+    const multiplier=goal==="weight loss"?0.85:goal==="build muscle"?1.08:1;
+    const proteinFactor=goal==="weight loss"?2:goal==="build muscle"?1.8:1.6;
+    return {calories:Math.round(bmr*factor*multiplier/50)*50,protein:Math.round(weight*proteinFactor),water:Math.round(weight*35/100)*100,carbs:0,fat:0};
   }
 
+  window.manaCalculateFuelTargets=calculateFuelTargets;
+  window.manaRefreshProfileFuelTargets=profile=>{
+    const targets=calculateFuelTargets(profile);
+    if(targets) saveFuelTargets(targets);
+    else localStorage.removeItem(TARGET_KEY);
+    return targets;
+  };
 
   function updateFuelPreview() {
     const age =
@@ -272,7 +138,8 @@
         height,
         weight,
         days,
-        fuelGoal
+        fuelGoal,
+        dailyActivity:document.getElementById("manaPremiumActivity104981")?.value || loadProfile().dailyActivity
       });
 
 
@@ -1106,6 +973,7 @@
     const profile = {
 
       ...previous,
+      dailyActivity: document.getElementById("manaPremiumActivity104981")?.value ?? previous.dailyActivity,
 
       name:
         document
