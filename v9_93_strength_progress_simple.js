@@ -680,41 +680,12 @@
     }
 
 
-    const start =
-      startOfMonth(
-        today
-      );
-
-
-    const elapsed =
-      today.getDate();
-
-
-    return {
-
-      start,
-
-      end:
-        new Date(
-          today.getFullYear(),
-          today.getMonth() + 1,
-          1
-        ),
-
-      label:
-        today
-          .toLocaleDateString(
-            undefined,
-            {
-              month:"long"
-            }
-          )
-          .toUpperCase(),
-
-      days:
-        elapsed
-
-    };
+    const start = startOfDay(today);
+    if(selectedPeriod==="ytd") start.setMonth(0,1);
+    else start.setDate(start.getDate()-27);
+    const end=addDays(startOfDay(today),1);
+    let days=0; for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)) days++;
+    return {start,end,days,label:selectedPeriod==="ytd"?"YEAR TO DATE":"LAST 28 DAYS"};
 
   }
 
@@ -3371,7 +3342,7 @@
             [
               "monthly",
               "MONTHLY"
-            ]
+            ], ["ytd","YTD"]
           ]
             .map(
               item => `
@@ -3405,38 +3376,7 @@
           class="mana-v993-metrics"
         >
 
-          ${metricCard(
-            "WORKOUTS",
-            metrics.workouts,
-            `${metrics.workouts.count} of ${metrics.workouts.target} planned`
-          )}
-
-
-          ${metricCard(
-            "PROTEIN",
-            metrics.protein,
-            metrics.targets.protein
-              ? `${metrics.protein.hitDays} of ${metrics.range.days} days on target`
-              : "Set protein target in Profile"
-          )}
-
-
-          ${metricCard(
-            "CALORIES",
-            metrics.calories,
-            metrics.targets.calories
-              ? `${metrics.calories.hitDays} of ${metrics.range.days} days on target`
-              : "Set calorie target in Profile"
-          )}
-
-
-          ${metricCard(
-            "REST",
-            metrics.rest,
-            `${metrics.rest.average.toFixed(
-              1
-            )} hr avg`
-          )}
+          ${window.ManaProgressCards(window.ManaProgressReport(selectedPeriod,loadLogs(),weeklyTarget()))}
 
         </div>
 
