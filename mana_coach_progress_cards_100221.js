@@ -84,6 +84,7 @@
   }
 
   function reconcile() {
+    if (typeof window.ManaProgressCards === 'function') return;
     if (!coachVisible()) return;
     const root = $(ROOT);
     const coach = $(COACH);
