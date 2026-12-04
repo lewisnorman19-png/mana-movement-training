@@ -1609,6 +1609,62 @@
   }
 
 
+  let pepehaJump = false;
+
+  function addPepehaOverview() {
+    if (!lyfeOpen() || activeTab() !== "overview") return;
+    const holder = document.getElementById("manaV83Content");
+    if (!holder || holder.querySelector("#manaPepehaEntry105176")) return;
+    const card = document.createElement("section");
+    card.id = "manaPepehaEntry105176";
+    card.innerHTML = '<div class="mana-v990-kicker">WHAKAPAPA • YOUR IDENTITY</div><h3>Build Your Pepeha</h3><p class="mana-pepeha-tagline">Know who you are. Know where you come from.</p><p>Explore your identity, heritage and connections. Create your own pepeha at your own pace.</p><button type="button">BEGIN YOUR JOURNEY →</button>';
+    card.querySelector("button").addEventListener("click",()=>{
+      const tab=document.querySelector('#manaV83Tabs [data-v83-tab="learn"]');
+      if (!tab) return;
+      pepehaJump=true;
+      tab.click();
+      scheduleRefresh(150);
+    });
+    const launch=holder.querySelector(".mana-v978-launchpad");
+    if (launch) launch.after(card); else holder.appendChild(card);
+  }
+
+  async function bindPepehaDraft(panel, holder, update) {
+    const status=panel.querySelector(".mana-pepeha-status");
+    const save=panel.querySelector(".mana-pepeha-save");
+    const clear=panel.querySelector(".mana-pepeha-clear");
+    try {
+      const db=await window.supabaseClient();
+      const result=await db.auth.getUser();
+      const id=result.data?.user?.id;
+      if (!id || result.error || !panel.isConnected) return;
+      const key="mana-pepeha-draft-v1:"+id;
+      const inputs=[...holder.querySelectorAll("input[data-pepeha]")];
+      let draft={};
+      try { draft=JSON.parse(localStorage.getItem(key)||"{}")||{}; } catch {}
+      inputs.forEach(input=>{if (!input.value && typeof draft[input.dataset.pepeha]==="string") input.value=draft[input.dataset.pepeha].slice(0,100);});
+      update();
+      save.disabled=false;
+      clear.disabled=false;
+      const stillOwner=async()=>{const current=await db.auth.getUser();return !current.error && current.data?.user?.id===id && panel.isConnected;};
+      save.addEventListener("click",async()=>{
+        try {
+          if (!(await stillOwner())) return;
+          localStorage.setItem(key,JSON.stringify(Object.fromEntries(inputs.map(input=>[input.dataset.pepeha,input.value]))));
+          status.textContent="Pepeha saved privately in this browser ✓";
+        } catch {status.textContent="Unable to save here. Copy your pepeha to keep it.";}
+      });
+      clear.addEventListener("click",async()=>{
+        if (!window.confirm("Clear your saved pepeha and all current entries on this device?")) return;
+        try {
+          if (!(await stillOwner())) return;
+          localStorage.removeItem(key);inputs.forEach(input=>input.value="");update();status.textContent="Saved draft cleared.";
+        } catch {status.textContent="Unable to clear the saved draft.";}
+      });
+      status.textContent=Object.keys(draft).length?"Saved draft restored. Save again after making changes.":"Save your progress on this device whenever you like.";
+    } catch {status.textContent="Draft saving unavailable. You can still copy your pepeha.";}
+  }
+
   function tidyLearn() {
 
     if (
@@ -1879,7 +1935,7 @@
         ["home","Where you live now","Kei "," ahau e noho ana."],
         ["name","Your name","Ko "," tōku ingoa."]
       ];
-      panel.innerHTML = '<div class="mana-v984-small-label">WHAKAPAPA • IDENTITY</div><h3>Build Your Pepeha</h3><p>Discover who you are, where you come from and the connections that shape you.</p><p>A pepeha expresses relationships to people and places. Use ancestral affiliations only where they are yours to name. If you do not know them, or are not Māori, you can use your place of origin, home and name to introduce yourself. All fields are optional. Ask whānau or a reo Māori expert for guidance.</p><div class="mana-pepeha-fields"></div><h4 style="color:#FF7927!important;-webkit-text-fill-color:#FF7927!important">Your pepeha</h4><pre class="mana-pepeha-preview" aria-live="polite"></pre><button type="button" class="mana-pepeha-copy">Copy my pepeha</button><p class="mana-pepeha-status" role="status">Your entries stay on this screen; copy your pepeha to keep it.</p>';
+      panel.innerHTML = '<div class="mana-v984-small-label">WHAKAPAPA • IDENTITY</div><h3>Build Your Pepeha</h3><p>Discover who you are, where you come from and the connections that shape you.</p><p>A pepeha expresses relationships to people and places. Use ancestral affiliations only where they are yours to name. If you do not know them, or are not Māori, you can use your place of origin, home and name to introduce yourself. All fields are optional. Ask whānau or a reo Māori expert for guidance.</p><div class="mana-pepeha-fields"></div><h4 style="color:#FF7927!important;-webkit-text-fill-color:#FF7927!important">Your pepeha</h4><pre class="mana-pepeha-preview" aria-live="polite"></pre><button type="button" class="mana-pepeha-save" disabled>Save my pepeha</button><button type="button" class="mana-pepeha-copy">Copy my pepeha</button><button type="button" class="mana-pepeha-clear" disabled>Clear saved draft</button><p class="mana-pepeha-status" role="status">Drafts are private to your account in this browser. They are not synced or shared with your coach.</p>';
       const holder = panel.querySelector(".mana-pepeha-fields");
       fields.forEach(([key,label,prefix,suffix])=>{
         const row=document.createElement("label");
@@ -1893,6 +1949,11 @@
       panel.addEventListener("input",update);
       panel.querySelector(".mana-pepeha-copy").addEventListener("click",async()=>{const value=update();if(!value)return;try{await navigator.clipboard.writeText(value);panel.querySelector(".mana-pepeha-status").textContent="Pepeha copied ✓";}catch{panel.querySelector(".mana-pepeha-status").textContent="Select and copy the preview manually.";}});
       update();root.appendChild(panel);
+      void bindPepehaDraft(panel,holder,update);
+    }
+    if (pepehaJump) {
+      const target=root.querySelector('#manaPepeha105174');
+      if (target) {pepehaJump=false;requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'smooth'}));}
     }
 
 
@@ -2635,6 +2696,7 @@
     tidyReclaim();
 
     addLyfeOverviewChat();
+    addPepehaOverview();
 
     tidyLearn();
 
