@@ -35,7 +35,7 @@
   const STYLE_ID = "manaCoachHubCleanStyle104730";
   const HOME_ID = "coachHomePage";
   const NAV_ID = "manaV97CoachNav";
-  const RUNNER = "ui/mana-runner-logo.png";
+  const RUNNER = "ui/mana-koru-logo.svg?v=105137";
 
   if (window.MANA_COACH_HUB_CLEAN_103760) {
     return;
@@ -686,7 +686,7 @@
         <div class="hub-runner">
           <img
             src="${RUNNER}"
-            alt="Mana Movement runner logo"
+            alt="Mana Movement koru logo"
           >
         </div>
 
