@@ -155,7 +155,8 @@
         margin:0 0 21px!important;
         max-width:100%!important;
       }
-      html body #${LAUNCH_ID} .mana-v964-kicker {
+      html body #${LAUNCH_ID} .mana-v964-intro .mana-v964-kicker {
+        display:none!important;
         color:#FF7927!important;
         -webkit-text-fill-color:#FF7927!important;
         font-size:13px!important;
