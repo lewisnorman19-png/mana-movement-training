@@ -458,7 +458,7 @@
         <div class="msw-brand">
           <div class="msw-runner" aria-hidden="true"></div>
           <div class="msw-brand-copy">
-            <div class="msw-brand-name">MANA <span>MOVEMENT</span></div>
+            <div class="mana-strength-brand-kicker">MANA MOVEMENT</div><div class="msw-brand-name">MANA <span>STRENGTH</span></div>
             <div class="msw-brand-tag">TRAINING · MOVE WITH PURPOSE</div>
           </div>
         </div>
@@ -1746,7 +1746,7 @@
         <div class="msf-brand">
           <div class="msf-runner" aria-hidden="true"></div>
           <div class="msf-copy">
-            <div class="msf-brand-name">MANA <span>MOVEMENT</span></div>
+            <div class="mana-strength-brand-kicker">MANA MOVEMENT</div><div class="msf-brand-name">MANA <span>STRENGTH</span></div>
             <div class="msf-tag">TRAINING · MOVE WITH PURPOSE</div>
           </div>
         </div>
@@ -2578,8 +2578,7 @@
       <div class="mp-brand">
         <div class="mp-runner" aria-hidden="true"></div>
         <div>
-          <div class="mp-name">
-            MANA <span>MOVEMENT</span>
+          <div class="mana-strength-brand-kicker">MANA MOVEMENT</div><div class="mp-name">MANA <span>STRENGTH</span>
           </div>
           <div class="mp-tag">
             TRAINING · MOVE WITH PURPOSE
@@ -3733,8 +3732,7 @@
           ></div>
 
           <div class="ml-brand-copy">
-            <div class="ml-brand-name">
-              MANA <span>MOVEMENT</span>
+            <div class="mana-strength-brand-kicker">MANA MOVEMENT</div><div class="ml-brand-name">MANA <span>STRENGTH</span>
             </div>
 
             <div class="ml-brand-tag">
