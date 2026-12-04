@@ -17,7 +17,7 @@ function periodMetrics(period,now,fuel,daily,targets,logs,trainingDays){
   totals.recovery+=v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Math.min(10,n(v)):({good:8,true:8,moderate:5,low:3,"needs-attention":3}[level]||0);
  }
  const end=new Date(today);end.setDate(end.getDate()+1);
- const selected=(logs||[]).filter(l=>{const date=new Date(l.completed_at||l.date||l.completedAt||l.finishedAtISO||l.finishedAt||"");return date>=start&&date<end;});
+ const selected=(logs||[]).filter(l=>{const date=new Date(l.completed_at||l.date||l.completedAt||l.finishedAtISO||l.finishedAt||l.workout_date||l.updated_at||"");return date>=start&&date<end;});
  const freq=Math.min(7,Math.max(1,n(trainingDays)||3));
  const planned=period==="daily"?1:period==="weekly"?freq:period==="monthly"?freq*4:Math.round(freq*days/7);
  const metric=(actual,target)=>({actual,target,percent:target>0?Math.round(actual/target*100):null});
