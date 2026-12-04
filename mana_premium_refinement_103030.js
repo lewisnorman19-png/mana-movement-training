@@ -303,7 +303,8 @@
     }
 
     .mp-history-chart h4 {
-      color: var(--mp-text);
+      color: #FFFFFF !important;
+      -webkit-text-fill-color: #FFFFFF !important;
       font-size: 14px;
       margin: 0 0 5px;
     }
