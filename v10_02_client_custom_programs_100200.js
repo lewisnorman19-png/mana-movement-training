@@ -2996,7 +2996,7 @@
         await persistFinisher("core");
         if (session && finishers.core?.completed) {
           const panel = $("m1002FinisherPanel");
-          if (panel && !panel.querySelector('[data-m1002-retry]')) await completeWorkout();
+          if (panel && !panel.querySelector('[data-m1002-retry]')) $(MODAL)?.querySelector('[data-m1002-complete]')?.scrollIntoView({block:'nearest'});
         }
       })();
       return;
