@@ -3107,13 +3107,16 @@
     );
 
     if (content) {
-      new MutationObserver(schedule).observe(
-        content,{
-          childList:true,
-          subtree:true
-        }
-      );
+      new MutationObserver(records => {
+        if (records.some(record => [...record.addedNodes].some(node =>
+          node.nodeType === 1 && (node.id === ROOT || node.id === "mana103040HistoryChart" ||
+          node.matches?.(".mana-v993-metrics,[data-m100216-root]") ||
+          node.querySelector?.("#"+ROOT+",.mana-v993-metrics,[data-m100216-root]"))
+        ))) schedule();
+      }).observe(content,{childList:true,subtree:true});
     }
+    window.addEventListener("mana:strength-progress-rendered",schedule);
+    window.addEventListener("mana:strength-synced",schedule);
 
     document.addEventListener("click", event => {
       if (!(event.target instanceof Element)) return;
