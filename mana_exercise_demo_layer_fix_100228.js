@@ -973,7 +973,7 @@
         text-align: left;
         padding: 12px 14px;
         background: #242424;
-        color: #ff8925;
+        color: #FF7927;
         border: 0;
         font-size: 12px;
         font-weight: 800;
@@ -997,7 +997,7 @@
         padding: 9px;
         color: white;
         background: #252525;
-        border: 1px solid #ff8925;
+        border: 1px solid #FF7927;
         border-radius: 9px;
       }
 
