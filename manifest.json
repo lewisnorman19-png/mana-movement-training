@@ -3,7 +3,7 @@
   "name": "Mana Movement Training",
   "short_name": "Mana Movement",
   "description": "Mana Movement Training — programs, coaching, nutrition, habits and progress in one place.",
-  "start_url": "./?v=105175",
+  "start_url": "./?v=105176",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
