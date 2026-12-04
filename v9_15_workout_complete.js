@@ -382,7 +382,7 @@
         background:
           radial-gradient(
             circle at top,
-            #241d08 0%,
+            #15171B 0%,
             #0b0b0b 37%,
             #050505 78%
           );
@@ -416,7 +416,7 @@
 
         border:
           1px solid
-          #65541c;
+          #4A4E55;
 
         border-radius:
           24px;
@@ -424,7 +424,7 @@
         background:
           linear-gradient(
             145deg,
-            #211b08,
+            #15171B,
             #0c0c0c 70%
           );
       }
@@ -445,7 +445,7 @@
 
         border-radius:50%;
 
-        background:#f3d875;
+        background:#FF7927;
 
         color:#111;
 
@@ -456,7 +456,7 @@
 
 
       .mana-v9150-kicker{
-        color:#f3d875;
+        color:#FF7927;
 
         font-size:10px;
 
@@ -535,7 +535,7 @@
       .mana-v9150-value{
         margin-top:6px;
 
-        color:#f3d875;
+        color:#FF7927;
 
         font-size:24px;
 
@@ -565,7 +565,7 @@
 
         border:
           1px solid
-          #51441b;
+          #4A4E55;
 
         border-radius:
           20px;
@@ -573,14 +573,14 @@
         background:
           linear-gradient(
             145deg,
-            #171309,
+            #15171B,
             #090909
           );
       }
 
 
       .mana-v9150-pb-head{
-        color:#f3d875;
+        color:#FF7927;
 
         font-size:10px;
 
@@ -604,7 +604,7 @@
 
         border-top:
           1px solid
-          #2d291a;
+          #4A4E55;
       }
 
 
@@ -632,7 +632,7 @@
 
 
       .mana-v9150-pb-weight{
-        color:#f3d875;
+        color:#FF7927;
 
         font-size:18px;
 
@@ -701,7 +701,7 @@
 
         border-radius:16px;
 
-        background:#f3d875;
+        background:#FF7927;
 
         color:#111;
 
