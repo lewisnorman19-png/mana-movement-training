@@ -565,6 +565,7 @@
   }
 
   function updateProgress() {
+    if (typeof window.ManaProgressCards === 'function') return;
     const root = $("manaV993StrengthProgress");
 
     if (!root) return;
