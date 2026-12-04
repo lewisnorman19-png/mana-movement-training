@@ -696,7 +696,7 @@
           </div>
 
           <h2 class="hub-title">
-            COACH HUB
+            MANA COACH HUB
           </h2>
 
           <div class="hub-sub">
