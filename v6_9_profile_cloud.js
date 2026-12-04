@@ -164,6 +164,7 @@
         profile.experience || null,
       equipment:
         profile.equipment || null,
+      fuel_goal: profile.fuelGoal || null,
       updated_at: new Date().toISOString()
     };
   }
