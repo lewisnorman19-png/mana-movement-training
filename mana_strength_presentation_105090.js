@@ -2650,6 +2650,7 @@
   }
 
   function ensureWater() {
+    if (typeof window.ManaProgressCards === 'function') return;
     const grid = document.querySelector(
       "#" + ROOT + " .mana-v993-metrics"
     );
@@ -2856,6 +2857,7 @@
   }
 
   function updateRecovery() {
+    if (typeof window.ManaProgressCards === 'function') return;
     const root = document.getElementById(ROOT);
     const grid = root?.querySelector(
       ".mana-v993-metrics"
