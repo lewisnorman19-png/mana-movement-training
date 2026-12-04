@@ -1114,7 +1114,9 @@
     const section = settingsSection();
     if (!section) return;
 
-    if ($(ROOT)) return;
+    const existing = $(ROOT);
+    if (existing && existing.dataset.mcsState !== "error") return;
+    if (existing) existing.remove();
 
     const token = ++generation;
 
@@ -1122,6 +1124,7 @@
       document.createElement("div");
 
     root.id = ROOT;
+    root.dataset.mcsState = "loading";
     root.textContent =
       "Loading Coach Settings…";
 
@@ -1152,8 +1155,11 @@
       };
 
       render();
+      root.dataset.mcsState = "ready";
 
     } catch (error) {
+      if (token !== generation || !root.isConnected) return;
+      root.dataset.mcsState = "error";
       root.textContent =
         error.message ||
         "Coach Settings unavailable.";
@@ -1177,6 +1183,21 @@
         void mount();
       }, delay);
     });
+
+    document.addEventListener("click", () => {
+      if ($(ROOT)?.dataset.mcsState === "error" || !$(ROOT)) {
+        setTimeout(() => { void mount(); }, 80);
+      }
+    });
+    if (typeof window.supabaseClient === "function") {
+      void window.supabaseClient().then(db => {
+        db.auth.onAuthStateChange((event, session) => {
+          if (session?.user && ["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED"].includes(event)) {
+            setTimeout(() => { void mount(); }, 100);
+          }
+        });
+      }).catch(() => {});
+    }
 
     console.log(
       "[Mana Movement] Coach Settings " +
