@@ -1510,7 +1510,7 @@
         <button type="button"
           class="m1002-finisher-save"
           data-m1002-cardio-complete>
-          FINISH & SAVE CARDIO ✓
+          FINISH WORKOUT ✓
         </button>
 
         <button type="button"
@@ -2180,30 +2180,30 @@
     const t = totals(record.exercises);
 
     const stat = (label, value, sub) => `
-      <div class="m1002-summary-stat">
-        <small>${esc(label)}</small>
-        <strong>${esc(value)}</strong>
-        <small>${esc(sub)}</small>
+      <div class="m1002-summary-stat mana-v9150-stat">
+        <div class="mana-v9150-label">${esc(label)}</div>
+        <div class="mana-v9150-value">${esc(value)}</div>
+        <div class="mana-v9150-sub">${esc(sub)}</div>
       </div>
     `;
 
     return `
       <div class="m1002-summary">
-        <div class="m1002-summary-check">✓</div>
+        <div class="mana-v9150-hero"><div class="mana-v9150-check">✓</div>
 
-        <span class="m1002-kicker">
-          MANA STRENGTH • COACH PROGRAM
+        <span class="mana-v9150-kicker">
+          MANA STRENGTH
         </span>
 
         <h1>Workout Complete</h1>
-        <p class="m1002-muted">
+        <p class="mana-v9150-session">
           ${esc(record.session_name)}
-        </p>
+        </p></div>
 
-        <div class="m1002-summary-grid">
+        <div class="m1002-summary-grid mana-v9150-grid">
           ${stat("Sets", `${t.done}/${t.all}`, "Completed")}
           ${stat("Completion", `${t.percent}%`, "Session")}
-          ${stat("Volume", `${t.volume} kg`, "Total lifted")}
+          ${stat("Volume", Number(t.volume).toLocaleString(), "kg lifted")}
           ${stat(
             "Time",
             formatTime(record.duration_seconds),
@@ -2211,29 +2211,11 @@
           )}
         </div>
 
-        <div class="m1002-summary-note">
-          <strong>Session complete.</strong>
+        <div class="mana-v9150-message">
+          <strong>${t.percent >= 100 ? "Session complete." : t.percent >= 75 ? "Good session." : "Workout logged."}</strong>
           <div>
-            Strong work. Recover well and keep building.
+            ${t.percent >= 100 ? "Strong work. Recover well and keep building." : t.percent >= 75 ? "Most of the work is done. Keep building consistency." : "Every quality session counts. Build from here."}
           </div>
-
-          ${record.finishers?.cardio?.completed
-            ? `<div>
-                ✓ Cardio:
-                ${esc(record.finishers.cardio.equipment)}
-                • ${Number(
-                  record.finishers.cardio.durationMinutes || 0
-                )} minutes
-              </div>`
-            : ""}
-
-          ${record.finishers?.core?.completed
-            ? `<div>
-                ✓ Core:
-                ${Number(record.finishers.core.rounds || 3)}
-                rounds completed
-              </div>`
-            : ""}
 
           ${record.workout_rating
             ? `<div>
@@ -2248,8 +2230,23 @@
             : ""}
         </div>
 
+        <section class="mf450-summary">
+          <h3 class="mf450-summary-title">FINISHER SUMMARY</h3>
+          <div class="mf450-summary-grid">
+            ${["cardio","core"].map(kind => {
+              const f=record.finishers?.[kind], cardio=kind==="cardio";
+              return `<div class="mf450-summary-card" style="--accent:${cardio?"#368FD4":"#FF7927"};--tint:${cardio?"rgba(54,143,212,.09)":"rgba(255,121,39,.09)"}">
+                <div class="mf450-summary-label">${cardio?"♥ CARDIO":"◎ CORE"}</div>
+                <div class="mf450-summary-value">${f?.completed ? cardio ? Number(f.actualMinutes ?? f.durationMinutes ?? 0)+" minutes logged" : Number(f.rounds||3)+" rounds" : "Not added"}</div>
+                <div class="mf450-summary-detail">${f?.completed ? cardio ? esc(f.equipment||"Cardio") : (f.exercises||[]).map(e=>esc(e.name)).join(", ")||"Core completed" : "Optional finisher"}</div>
+                ${f?.completed?'<div class="mf450-summary-done">✓ COMPLETED</div>':""}
+              </div>`;
+            }).join("")}
+          </div>
+        </section>
+
         <button type="button"
-          class="m1002-primary"
+          class="mana-v9150-back"
           data-m1002-progress-go>
           VIEW PROGRESS →
         </button>
@@ -2946,7 +2943,11 @@
     }
 
     if (el.closest("[data-m1002-cardio-complete]")) {
-      void persistFinisher("cardio");
+      void (async () => {
+        if (!session) return;
+        await persistFinisher("cardio");
+        if (session && finishers.cardio?.completed && $("m1002FinisherPanel") && !$("m1002FinisherPanel").querySelector("[data-m1002-retry]")) await completeWorkout();
+      })();
       return;
     }
 
