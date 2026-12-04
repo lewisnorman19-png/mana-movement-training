@@ -666,10 +666,6 @@
       ...clone(finishers)
     };
 
-    const unchanged = Object.keys(merged).every(key =>
-      JSON.stringify(last.finishers?.[key]) === JSON.stringify(merged[key])
-    );
-    if (unchanged) return true;
     last.finishers = merged;
 
     localStorage.setItem(

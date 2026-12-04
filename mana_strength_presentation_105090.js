@@ -3102,8 +3102,18 @@
   function init() {
     installStyles();
 
-    window.addEventListener("mana:strength-progress-rendered",schedule);
-    window.addEventListener("mana:strength-synced",schedule);
+    const content = document.getElementById(
+      CONTENT
+    );
+
+    if (content) {
+      new MutationObserver(schedule).observe(
+        content,{
+          childList:true,
+          subtree:true
+        }
+      );
+    }
 
     document.addEventListener("click", event => {
       if (!(event.target instanceof Element)) return;

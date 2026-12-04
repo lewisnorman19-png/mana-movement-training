@@ -6,9 +6,7 @@
   let resetting = false;
 
   window.mountManaPilotReset = (container, programName, impact, reset) => {
-    if (!container) return;
-    if (typeof currentUser === "undefined" || currentUser?.id !== ownerId) return;
-    if (container.querySelector(`[data-mana-pilot-reset="${programName}"]`)) return;
+    if (!container || currentUser?.id !== ownerId) return;
 
     // Remove stale copies left behind by subsequent layout passes.
     document.querySelectorAll("[data-mana-pilot-reset]").forEach(existing => {

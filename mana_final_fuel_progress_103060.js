@@ -363,7 +363,6 @@
      ========================================== */
 
   function syncRecovery() {
-    if (typeof window.manaRefreshPeriodMetrics === 'function') return;
     const root = document.getElementById(
       "manaV993StrengthProgress"
     );

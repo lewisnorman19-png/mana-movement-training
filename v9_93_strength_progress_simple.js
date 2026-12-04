@@ -3493,20 +3493,14 @@
 
 
     window.mountManaPilotReset?.(
-      holder,
+      holder.querySelector("#" + ROOT_ID),
       "Mana Strength",
-      "All your Strength and Coach workout history, circuits, nutrition, water, recovery and weight logs on this device will be cleared. Profile and targets are retained.",
+      "Saved Strength workouts and the current workout draft on this device will be cleared.",
       async ownerId => {
         if (!await window.manaResetStrengthCloudHistory(ownerId)) {
           throw new Error("The Strength reset could not be verified. Reopen the app and try again.");
         }
-        const db = await window.supabaseClient();
-        const {error} = await db.rpc("mana_owner_reset_training_history");
-        if (error) throw error;
         [
-          "mana-fuel-v571",
-          "mana-strength-v866-daily",
-          "mana-strength-v947-body-weight",
           "mana-strength-v920-workout-drafts",
           "mana-strength-v920-active-workout",
           "mana-strength-v920-in-progress",
@@ -3519,7 +3513,6 @@
     );
 
     bindLocalEvents();
-    lastEventSignature = progressSignature();
     window.dispatchEvent(new Event("mana:strength-progress-rendered"));
 
   }
@@ -3605,19 +3598,10 @@
      REFRESH
      ========================================= */
 
-  let lastEventSignature = "";
-  function progressSignature() {
-    return JSON.stringify([selectedPeriod,selectedDetail,selectedExercise,...[LOG_KEY,PROGRAM_KEY,FUEL_KEY,TARGET_KEY,WEIGHT_KEY,PROFILE_KEY,"mana-strength-v866-daily"].map(key=>localStorage.getItem(key))]);
-  }
   function scheduleRender(delay = 90) {
     clearTimeout(renderTimer);
     if (progressOpen()) {
-      renderTimer = setTimeout(() => {
-        const signature = progressSignature();
-        const root = document.getElementById(ROOT_ID);
-        if (root && lastEventSignature === signature) return;
-        render();
-      }, delay);
+      renderTimer = setTimeout(render, delay);
     }
   }
 

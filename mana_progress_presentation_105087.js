@@ -436,7 +436,19 @@
 
     const content = $(CONTENT_ID);
 
-    window.addEventListener("mana:strength-progress-rendered",schedule);
+    if (content && window.MutationObserver) {
+      const observer = new MutationObserver(
+        schedule
+      );
+
+      // Observe newly rendered cards.
+      // Do not observe text or attribute changes.
+
+      observer.observe(content, {
+        childList: true,
+        subtree: true
+      });
+    }
 
     document.addEventListener(
       "click",
@@ -1126,7 +1138,14 @@
       "manaV83Content"
     );
 
-    window.addEventListener("mana:strength-progress-rendered",schedule);
+    if (content && window.MutationObserver) {
+      const observer = new MutationObserver(schedule);
+
+      observer.observe(content, {
+        childList: true,
+        subtree: true
+      });
+    }
 
     document.addEventListener("click", event => {
       if (!(event.target instanceof Element)) return;
