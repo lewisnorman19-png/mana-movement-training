@@ -2,7 +2,7 @@
 /* MANA MOVEMENT — RUNNER LOGIN STABLE 103880
    Complete replacement for login scripts 103780, 103790 and 103800.
    Keeps the original HTML forms, submission listeners, signup and reset.
-   Uses existing image: ui/mana-runner-logo.png
+   Uses existing image: ui/mana-koru-logo.svg?v=105137
    Logo now rendered via CSS pseudo-element to avoid disappearing IMG.
    Presentation + tab UX only; does not modify authentication/permissions.
 */
@@ -62,7 +62,7 @@
         width:min(300px,82vw) !important;
         height:175px !important;
         margin:0 auto 5px !important;
-        background-image:url("ui/mana-runner-logo.png?v=103880") !important;
+        background-image:url("ui/mana-koru-logo.svg?v=105137") !important;
         background-position:center center !important;
         background-repeat:no-repeat !important;
         background-size:contain !important;
