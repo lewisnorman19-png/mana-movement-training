@@ -533,13 +533,13 @@
       .mana-v990-quiz-option.correct{
 
         border-color:
-          #857028;
+          #FF7927;
 
         background:
-          #171408;
+          #231910;
 
         color:
-          #f3d875;
+          #FF7927;
 
       }
 
@@ -561,7 +561,7 @@
           10px;
 
         color:
-          #f3d875;
+          #FF7927;
 
         font-size:
           11px;
@@ -773,7 +773,7 @@
           #f3d875;
 
         background:
-          #171408;
+          #231910;
 
         font-size:
           9px;
@@ -1863,6 +1863,38 @@
       );
 
     }
+    if (!root.querySelector("#manaPepeha105174")) {
+      const panel = document.createElement("section");
+      panel.id = "manaPepeha105174";
+      panel.className = "mana-v984-panel";
+      const fields = [
+        ["maunga","Maunga · Mountain","Ko "," te maunga."],
+        ["awa","Awa · River","Ko "," te awa."],
+        ["moana","Moana · Sea","Ko "," te moana."],
+        ["waka","Waka · Ancestral canoe","Ko "," te waka."],
+        ["iwi","Iwi · Tribal affiliation","Ko "," te iwi."],
+        ["hapu","Hapū · Kinship group","Ko "," te hapū."],
+        ["marae","Marae · Ancestral meeting place","Ko "," te marae."],
+        ["origin","Place of origin","Nō "," ahau."],
+        ["home","Where you live now","Kei "," ahau e noho ana."],
+        ["name","Your name","Ko "," tōku ingoa."]
+      ];
+      panel.innerHTML = '<div class="mana-v984-small-label">WHAKAPAPA • IDENTITY</div><h3>Build Your Pepeha</h3><p>Discover who you are, where you come from and the connections that shape you.</p><p>A pepeha expresses relationships to people and places. Use ancestral affiliations only where they are yours to name. If you do not know them, or are not Māori, you can use your place of origin, home and name to introduce yourself. All fields are optional. Ask whānau or a reo Māori expert for guidance.</p><div class="mana-pepeha-fields"></div><h4>Your pepeha</h4><pre class="mana-pepeha-preview" aria-live="polite"></pre><button type="button" class="mana-pepeha-copy">Copy my pepeha</button><p class="mana-pepeha-status" role="status">Your entries stay on this screen; copy your pepeha to keep it.</p>';
+      const holder = panel.querySelector(".mana-pepeha-fields");
+      fields.forEach(([key,label,prefix,suffix])=>{
+        const row=document.createElement("label");
+        const name=document.createElement("strong");name.textContent=label;
+        const hint=document.createElement("small");hint.textContent=prefix+"…"+suffix;
+        const input=document.createElement("input");input.type="text";input.maxLength=100;input.dataset.pepeha=key;input.autocomplete="off";
+        row.append(name,hint,input);holder.append(row);
+      });
+      const preview=panel.querySelector(".mana-pepeha-preview");
+      const update=()=>{const lines=fields.map(([key,label,prefix,suffix])=>{const value=holder.querySelector('[data-pepeha="'+key+'"]').value.trim();return value?prefix+value+suffix:"";}).filter(Boolean);preview.textContent=lines.length?lines.join("\n"):"Your pepeha will appear here.";return lines.join("\n");};
+      panel.addEventListener("input",update);
+      panel.querySelector(".mana-pepeha-copy").addEventListener("click",async()=>{const value=update();if(!value)return;try{await navigator.clipboard.writeText(value);panel.querySelector(".mana-pepeha-status").textContent="Pepeha copied ✓";}catch{panel.querySelector(".mana-pepeha-status").textContent="Select and copy the preview manually.";}});
+      update();root.appendChild(panel);
+    }
+
 
   }
 
