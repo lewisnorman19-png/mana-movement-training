@@ -175,6 +175,8 @@
           0
         ),
 
+      finishers: log.finishers || {},
+
       exercises:
         Array.isArray(
           log.exercises
@@ -226,6 +228,8 @@
           0
         ),
 
+      finishers: row.finishers || {},
+
       exercises:
         Array.isArray(
           row.exercises
@@ -258,7 +262,7 @@
           String(
             log.id
           ),
-          log
+          {...map.get(String(log.id)), ...log, finishers: {...(map.get(String(log.id))?.finishers || {}), ...(log.finishers || {})}}
         );
 
       }
@@ -294,6 +298,7 @@
       return;
     }
 
+    const cloudById = new Map(cloudLogs.map(log=>[String(log.id),log]));
     const cloudIds =
       new Set(
         cloudLogs.map(
@@ -308,11 +313,7 @@
       localLogs.filter(
         log =>
           log?.id &&
-          !cloudIds.has(
-            String(
-              log.id
-            )
-          )
+          (!cloudIds.has(String(log.id)) || Object.keys(log.finishers || {}).some(key => JSON.stringify(log.finishers[key]) !== JSON.stringify(cloudById.get(String(log.id))?.finishers?.[key])))
       );
 
     if (
@@ -568,7 +569,7 @@
 
       const merged =
         mergeLogs(
-          localLogs,
+          loadLocal(),
           latestCloud
         );
 
@@ -671,6 +672,7 @@
     watchWorkoutComplete();
 
     watchHistoryReset();
+    window.addEventListener('mana:finishers-saved', () => setTimeout(syncStrengthLogs, 150));
 
     window.addEventListener(
       "focus",
