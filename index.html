@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Mana Movement"/>
-  <link rel="manifest" href="manifest.json?v=105141"/>
+  <link rel="manifest" href="manifest.json?v=105142"/>
   <link rel="apple-touch-icon" href="icon-192.svg?v=105137"/>
   <title>Mana Movement Training v5.4.0</title>
   <style>
@@ -1170,7 +1170,7 @@ html body #manaProfileScreen :is(h1,h2,h3) {
 /* Keep semantic text in place and preserve the existing one-line heading footprint. */
 html body #authView #manaLoginRunnerHeader103880 h1,
 html body #manaV80Home .mana-v8013-brand-title {
- background: url("ui/mana-geometric-wordmark.svg?v=105141") left center / contain no-repeat !important;
+ background: url("ui/mana-geometric-wordmark.svg?v=105142") left center / contain no-repeat !important;
  color:transparent !important;
  -webkit-text-fill-color:transparent !important;
  text-shadow:none !important;
@@ -1189,7 +1189,7 @@ html body #manaV80Home .mana-v8013-brand-title .mana-brand-orange {
 /* Keep original heading text and dimensions; replace only the visual wordmark. */
 html body #manaV83ProgramShell #manaV83Content :is(.msw-brand-name,.msf-brand-name,.mp-name,.ml-brand-name),
 html body #manaProfileScreen .mana-app-brand .mana-profile-brand-name {
- background:url("ui/mana-geometric-wordmark.svg?v=105141") left center/contain no-repeat !important;
+ background:url("ui/mana-geometric-wordmark.svg?v=105142") left center/contain no-repeat !important;
  color:transparent!important; -webkit-text-fill-color:transparent!important; text-shadow:none!important;
 }
 html body #manaV83ProgramShell #manaV83Content :is(.msw-brand-name,.msf-brand-name,.mp-name,.ml-brand-name) span,
@@ -1208,7 +1208,7 @@ html body #manaCoachHubClean103760 :is(.hub-title::before,.hub-title::after) {
 </style>
 <style id="mana-brand-finish-105140">
 html body #manaV83ProgramShell #manaV964Launchpad .mana-hub-brand-name {
- background:url("ui/mana-geometric-wordmark.svg?v=105141") left center/contain no-repeat!important;
+ background:url("ui/mana-geometric-wordmark.svg?v=105142") left center/contain no-repeat!important;
  color:transparent!important; -webkit-text-fill-color:transparent!important; text-shadow:none!important;
 }
 html body #manaV83ProgramShell #manaV964Launchpad .mana-hub-brand-name span {
@@ -1218,6 +1218,22 @@ html body:has(#manaV80Home.open) #manaV97CoachLogout,
 html body.mana-workspace-client #manaV97CoachLogout {
  display:none!important; visibility:hidden!important; pointer-events:none!important;
 }
+</style>
+<style id="mana-strength-brand-repair-105142">
+/* Existing navigation and section headings remain; only active tab's brand is visible. */
+html body #manaV83ProgramShell.mana-strength-nav-104886:not(:has(#manaV83Tabs [data-v83-tab="overview"].active)) #manaStrengthHubBrand104080{display:none!important;}
+html body #manaV83ProgramShell.mana-strength-nav-104886:not(:has(#manaV83Tabs [data-v83-tab="program"].active)) #manaStrengthWorkoutBrand104150{display:none!important;}
+html body #manaV83ProgramShell.mana-strength-nav-104886:not(:has(#manaV83Tabs [data-v83-tab="fuel"].active)) #manaStrengthFuelHeader104262{display:none!important;}
+html body #manaV83ProgramShell.mana-strength-nav-104886:not(:has(#manaV83Tabs [data-v83-tab="progress"].active)) #manaProgressHeader104380{display:none!important;}
+html body #manaV83ProgramShell.mana-strength-nav-104886:not(:has(#manaV83Tabs [data-v83-tab="learn"].active)) #manaLearningHeader104390{display:none!important;}
+html body #manaV83ProgramShell.mana-strength-nav-104886:not(.mana-strength-circuit-open-104886) .mana-circuits-brand{display:none!important;}
+html body #manaV83ProgramShell.mana-strength-nav-104886:is(:has(#manaV83Tabs [data-v83-tab="overview"].active):has(#manaStrengthHubBrand104080),:has(#manaV83Tabs [data-v83-tab="program"].active):has(#manaStrengthWorkoutBrand104150),:has(#manaV83Tabs [data-v83-tab="fuel"].active):has(#manaStrengthFuelHeader104262),:has(#manaV83Tabs [data-v83-tab="progress"].active):has(#manaProgressHeader104380),:has(#manaV83Tabs [data-v83-tab="learn"].active):has(#manaLearningHeader104390)) .mana-v83-head{display:none!important;}
+html body #manaV83ProgramShell.mana-strength-nav-104886 :is(#manaStrengthHubBrand104080,#manaStrengthWorkoutBrand104150,#manaStrengthFuelHeader104262,#manaProgressHeader104380,#manaLearningHeader104390,.mana-circuits-brand) :is(.mana-hub-brand-name,.msw-brand-name,.msf-brand-name,.mp-name,.ml-brand-name,.mana-profile-brand-name){
+ background:url("ui/mana-geometric-wordmark.svg?v=105142") left center/contain no-repeat!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;
+}
+html body #manaV83ProgramShell.mana-strength-nav-104886 :is(#manaStrengthHubBrand104080,#manaStrengthWorkoutBrand104150,#manaStrengthFuelHeader104262,#manaProgressHeader104380,#manaLearningHeader104390,.mana-circuits-brand) :is(.mana-hub-brand-name,.msw-brand-name,.msf-brand-name,.mp-name,.ml-brand-name,.mana-profile-brand-name) span{color:transparent!important;-webkit-text-fill-color:transparent!important;}
+html body #manaV83ProgramShell.mana-strength-nav-104886 :is(.mana-hub-runner,.msw-runner,.msf-runner,.mp-runner,.ml-runner,.mana-profile-brand-runner){background:transparent url("ui/mana-koru-logo.svg?v=105137") center/contain no-repeat!important;}
 </style>
 </head>
 <body>
@@ -4386,7 +4402,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
 <!-- <script src="mana_app_resume_stability_104860.js?v=104860"></script> -->
   <script src="mana_coach_client_switch_104870.js?v=105135"></script>
   <script src="mana_strength_circuits_104880.js?v=105067"></script>
-  <script src="mana_strength_circuits_entry_104881.js?v=105127"></script>
+  <script src="mana_strength_circuits_entry_104881.js?v=105142"></script>
   <script src="mana_strength_circuit_audio_104888.js?v=104893"></script>
   <script src="mana_circuit_history_104894.js?v=104895"></script>
   <script src="mana_extended_client_profile_104900.js?v=105130"></script>
