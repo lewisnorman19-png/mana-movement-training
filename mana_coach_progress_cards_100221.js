@@ -118,6 +118,7 @@
       const card = existing.get(name);
       if (card && card.parentElement === coachGrid) coachGrid.appendChild(card);
     });
+    window.manaRefreshPeriodMetrics?.();
     const total = coachTotals();
     if (!loading && error === "") {
       const cardio = existing.get("cardio");
@@ -228,7 +229,7 @@
     document.addEventListener("click", event => {
       if (event.target?.closest?.('[data-m100216-view], [data-m100216-period], #manaV83Tabs [data-v83-tab="progress"]')) schedule();
     });
-    ["mana:program-tab-change", "mana:coach-workout-saved", "pageshow"].forEach(name =>
+    ["mana:program-tab-change", "mana:coach-workout-saved", "mana:fuel-updated", "mana:recovery-updated", "mana:profile-synced", "pageshow"].forEach(name =>
       window.addEventListener(name, () => {
         if (name === "mana:coach-workout-saved") loadedAt = 0;
         schedule();
