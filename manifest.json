@@ -3,7 +3,7 @@
   "name": "Mana Movement Training",
   "short_name": "Mana Movement",
   "description": "Mana Movement Training — programs, coaching, nutrition, habits and progress in one place.",
-  "start_url": "./?v=105135",
+  "start_url": "./?v=105137",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -11,13 +11,13 @@
   "theme_color": "#050505",
   "icons": [
     {
-      "src": "icon-192.svg",
+      "src": "icon-192.svg?v=105137",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-512.svg",
+      "src": "icon-512.svg?v=105137",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
