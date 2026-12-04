@@ -5045,7 +5045,7 @@
 
       #${SHELL_ID}.${ACTIVE_CLASS}.mana28-fuel-active
       .mana-v83-head {
-        position: sticky !important;
+        position: static !important;
         top: 0 !important;
         z-index: 24501 !important;
         background: #08090B !important;
@@ -5536,7 +5536,7 @@
       html body
       #${SHELL_ID}.${ACTIVE_CLASS}.mana28-fuel-active
       .mana-v83-head {
-        position: sticky !important;
+        position: static !important;
         top: 0 !important;
         z-index: 24501 !important;
         background: #08090B !important;
@@ -5979,7 +5979,7 @@
         display: flex !important;
         visibility: visible !important;
         opacity: 1 !important;
-        position: sticky !important;
+        position: static !important;
         top: 0 !important;
         z-index: 24510 !important;
         background: ${BLACK} !important;
