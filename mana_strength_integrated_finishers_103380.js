@@ -638,6 +638,8 @@
     $('mf430Panel')?.replaceChildren();
   }
 
+  window.manaTakeStrengthFinishers = () => { const snapshot=clone(finishers); finishers={}; return snapshot; };
+
   function persistToLatest() {
     if (!Object.keys(finishers).length) {
       return false;
@@ -1087,7 +1089,6 @@
     window.addEventListener(
       'mana:strength-synced',
       () => {
-        completion();
         scheduleProgress();
       }
     );
