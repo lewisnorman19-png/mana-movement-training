@@ -874,8 +874,8 @@
       }
 
       #${SHELL_ID}.${CLASS_NAME} .mana-v83-kicker {
-        color: ${COLOURS.orangeLight} !important;
-        -webkit-text-fill-color: ${COLOURS.orangeLight} !important;
+        color: #FF7927 !important;
+        -webkit-text-fill-color: #FF7927 !important;
         font-size: 10px !important;
         font-weight: 850 !important;
         letter-spacing: .14em !important;
