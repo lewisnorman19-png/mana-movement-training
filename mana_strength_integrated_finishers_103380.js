@@ -540,7 +540,7 @@
           <button
             class="mf430-action primary"
             data-mf430-cardio-done>
-            LOG COMPLETION
+            FINISH WORKOUT ✓
           </button>
         </div>
       </div>
@@ -912,6 +912,7 @@
 
       showSaved();
       close();
+      $('manaV64Complete')?.click();
       return;
     }
 
