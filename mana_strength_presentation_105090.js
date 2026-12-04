@@ -2657,13 +2657,13 @@
     const value = card.querySelector(".mana-v993-metric-value");
     const sub = card.querySelector(".mana-v993-metric-sub");
     const fill = card.querySelector(".mana-v993-fill,.mp-water-fill");
-    const display = m.days ? format(m.total)+" "+m.unit : "—";
-    const description = target ? "Target "+format(target)+" "+m.unit+" · "+percent+"% · "+m.days+"/"+elapsed+" days logged"+(elapsed<fullDays?" · To date "+format(m.target*elapsed)+" "+m.unit:"") : "Set target in Profile";
+    const display = target && m.days ? percent+"%" : "—";
+    const description = target ? (m.days?format(m.total):"—")+" / "+format(target)+" "+m.unit+" · "+m.days+"/"+elapsed+" days logged"+(elapsed<fullDays?" · To date "+format(m.target*elapsed)+" "+m.unit:"") : "Set target in Profile";
     if (value && value.textContent !== display) value.textContent = display;
     if (sub && sub.textContent !== description) sub.textContent = description;
     if (fill) { const width = Math.min(100,percent)+"%"; if(fill.style.width!==width) fill.style.width=width; }
-    setImportant(value,"color","#FFFFFF");
-    setImportant(value,"-webkit-text-fill-color","#FFFFFF");
+    setImportant(value,"color","#FF7927");
+    setImportant(value,"-webkit-text-fill-color","#FF7927");
     setImportant(sub,"color","#C1C6CE");
     setImportant(sub,"-webkit-text-fill-color","#C1C6CE");
     setImportant(fill,"background","#FF7927");
@@ -2912,6 +2912,27 @@
       const metric = [...grid.children].find(node => node.querySelector(".mana-v993-metric-label")?.textContent?.trim().toLowerCase() === type);
       showNutritionMetric(metric,type,period);
     }
+    const coach = document.getElementById("m1002CoachProgress");
+    const coachPeriod = coach?.querySelector('[data-m100216-period].active')?.dataset.m100216Period;
+    if (coachPeriod && coachPeriod !== "all") {
+      for (const type of ["calories","protein","water","recovery"]) {
+        const card = [...coach.querySelectorAll(".mana-v993-metric")].find(node => {
+          const label = node.querySelector(".mana-v993-metric-label")?.textContent?.toLowerCase() || "";
+          return label.includes(type) || (type === "recovery" && label.includes("rest"));
+        });
+        showNutritionMetric(card,type,coachPeriod);
+      }
+    }
+    if (coachPeriod === "all") {
+      for (const card of coach.querySelectorAll(".mana-v993-metric")) {
+        const label = card.querySelector(".mana-v993-metric-label")?.textContent || "";
+        if (!/protein|calories|water|recovery|rest/i.test(label)) continue;
+        const value = card.querySelector(".mana-v993-metric-value"), sub = card.querySelector(".mana-v993-metric-sub"), fill = card.querySelector(".mana-v993-fill");
+        if (value && value.textContent !== "—") value.textContent = "—";
+        if (sub && sub.textContent !== "Select daily, weekly or monthly") sub.textContent = "Select daily, weekly or monthly";
+        if (fill && fill.style.width !== "0%") fill.style.width = "0%";
+      }
+    }
     const monthly = root.querySelector('[data-v993-period="monthly"]');
     if (monthly) monthly.title = "Nutrition and recovery: last 30 days; workouts: existing monthly plan";
   }
@@ -2926,6 +2947,14 @@
 
     if (!detail) return;
 
+    const chartRoot = document.getElementById(ROOT);
+    chartRoot?.querySelectorAll("div,span,strong,h2,h3,h4,p").forEach(el => {
+      if (el.children.length) return;
+      if (/^(Personal Bests\s*[—–-]\s*Estimated 1RM|Body Weight Trend|Best Load.*|.*Trend)$/i.test(el.textContent.trim())) {
+        setImportant(el,"color","#FFFFFF");
+        setImportant(el,"-webkit-text-fill-color","#FFFFFF");
+      }
+    });
     detail.querySelectorAll("svg text").forEach(el => {
       setImportant(el,"fill","#C1C6CE");
       setImportant(el,"color","#C1C6CE");
@@ -3056,6 +3085,7 @@
     updateRecovery();
     correctCharts();
     correctDetailText();
+    window.manaRefreshPeriodMetrics = updateRecovery;
   }
 
   function schedule() {
