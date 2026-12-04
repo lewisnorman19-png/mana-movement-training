@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Mana Movement"/>
-  <link rel="manifest" href="manifest.json?v=105147"/>
+  <link rel="manifest" href="manifest.json?v=105148"/>
   <link rel="apple-touch-icon" href="icon-192.svg?v=105137"/>
   <title>Mana Movement Training v5.4.0</title>
   <style>
@@ -1300,6 +1300,19 @@ html body #manaV1002CustomProgramModal .mf450-summary-label {color:var(--accent)
 html body #manaV1002CustomProgramModal .mf450-summary-value {margin-top:12px;color:#fff;font-size:16px;font-weight:900;overflow-wrap:anywhere;}
 html body #manaV1002CustomProgramModal .mf450-summary-detail {margin-top:5px;color:#b3bdc7;font-size:11px;line-height:1.5;overflow-wrap:anywhere;}
 html body #manaV1002CustomProgramModal .mf450-summary-done {margin-top:10px;color:var(--accent);font-size:11px;font-weight:900;}
+</style>
+<style id="mana-swipe-navigation-105148">
+/* Touch-first navigation; keep the existing carousel and accessible dot controls. */
+@media (max-width:700px) and (pointer:coarse) {
+  html body #manaStrengthV64Workout #manaV971BottomNav,
+  html body #manaV1002CustomProgramModal .m1002-nav {display:none!important;}
+  html body #manaStrengthV64Workout #manaV971TopNav .mana-v971-swipe,
+  html body #manaV1002CustomProgramModal .m1002-position small {
+    color:#FF7927!important;-webkit-text-fill-color:#FF7927!important;
+    font-weight:800!important;font-size:11px!important;opacity:1!important;
+    background:transparent!important;
+  }
+}
 </style>
 </head>
 <body>
