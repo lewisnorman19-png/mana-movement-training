@@ -44,7 +44,7 @@
   function lockProfile() { hydratedUser = ""; const b=$("manaProfileSave"); if(b) b.disabled=true; }
   function unlockProfile(id) { hydratedUser=id; const b=$("manaProfileSave"); if(b) b.disabled=false; }
   window.manaProfileMaySave = () => !!hydratedUser && hydratedUser===currentUser && localStorage.getItem(OWNER)===hydratedUser && !saving;
-  function clearSession() { lockProfile(); currentUser=""; dirty=false; localStorage.removeItem(OWNER); localStorage.removeItem(LEGACY); window.populateManaProfile?.(); }
+  function clearSession() { lockProfile(); currentUser=""; dirty=false; localStorage.removeItem(OWNER); localStorage.removeItem(LEGACY); if($("manaProfileName")) window.populateManaProfile?.(); }
 
   function read(key) {
     try {
@@ -244,7 +244,7 @@
 
     write(
       LEGACY,
-      hasProfile(scoped) ? scoped : {}
+      {}
     );
 
     localStorage.setItem(
@@ -290,9 +290,10 @@
         return;
       }
 
+      if(ticket!==generation) return;
       const id = session.user.id;
       const changed = switchAccount(id);
-      if (changed || hydratedUser !== id) { lockProfile(); window.populateManaProfile?.(); }
+      if (changed || hydratedUser !== id) { lockProfile(); if($("manaProfileName")) window.populateManaProfile?.(); }
 
       const result = await session.db
         .from(TABLE)
@@ -358,14 +359,9 @@
         unlockProfile(id);
 
       } else if (changed || initial) {
-        if (!editing()) {
-          write(
-            LEGACY,
-            hasProfile(local) ? local : {}
-          );
-
-          refreshIdle();
-        }
+        write(LEGACY, {});
+        dirty=false;
+        if(screenOpen()) window.populateManaProfile?.();
         unlockProfile(id);
       }
 
@@ -438,6 +434,7 @@
         throw result.error;
       }
 
+      if(currentUser!==id || hydratedUser!==id) return;
       dirty = false;
 
       status("Profile saved to cloud ✓");
@@ -542,7 +539,7 @@
     );
   }
 
-  window.addEventListener("mana:profile-open", () => { if(!window.manaProfileMaySave()) lockProfile(); void reconcileProfile(); });
+  window.addEventListener("mana:profile-open", () => { if(!window.manaProfileMaySave()){ if(!saving) lockProfile(); } void reconcileProfile(); });
   window.manaSyncProfile = reconcileProfile;
   window.MANA_PROFILE_CLOUD_BUILD = "105024";
 
