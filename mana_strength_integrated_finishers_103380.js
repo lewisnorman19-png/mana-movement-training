@@ -7,7 +7,7 @@
   window.MANA_FINISHERS_103430 = true;
 
   const LOG = 'mana-strength-v64-logs';
-  const BLUE = '#368FD4', GOLD = '#D6A437';
+  const BLUE = '#368FD4', GOLD = '#FF7927';
   const $ = id => document.getElementById(id);
 
   const routines = [
@@ -553,6 +553,7 @@
     if (!p) return;
 
     const list = exercises();
+    const allDone = ticks.every(s => s.size === list.length);
 
     p.innerHTML = `
       <div
@@ -616,10 +617,8 @@
           <button
             class="mf430-action primary"
             data-mf430-core-next
-            ${ready() ? '' : 'disabled'}>
-            ${round === 2
-              ? 'FINISH CORE'
-              : 'NEXT ROUND'}
+            ${allDone || ready() ? '' : 'disabled'}>
+            ${allDone ? 'FINISH WORKOUT' : round === 2 ? 'FINISH CORE' : 'NEXT ROUND'}
           </button>
         </div>
 
@@ -627,7 +626,7 @@
           ${ticks.filter(
             s => s.size === list.length
           ).length} of 3 rounds checked.
-          Finish Core to save.
+          ${allDone ? 'All three rounds complete. Finish Workout to save your Core and complete your session.' : 'Complete all three rounds to finish.'}
         </p>
 
       </div>
@@ -943,9 +942,10 @@
     }
 
     if (t.closest('[data-mf430-core-next]')) {
-      if (!ready()) return;
+      const allDone = ticks.every(s => s.size === exercises().length);
+      if (!allDone && !ready()) return;
 
-      if (round < 2) {
+      if (!allDone && round < 2) {
         round++;
         core();
         return;
@@ -979,6 +979,7 @@
 
       showSaved();
       close();
+      if (allDone) $('manaV64Complete')?.click();
       return;
     }
 
