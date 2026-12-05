@@ -1174,6 +1174,10 @@
     }
 
 
+    // Section saves persist independently; validate the full profile only on Continue.
+    const view = profileScreen()?.dataset.manaProfileView;
+    if (view && view !== "menu" && view !== "all") return;
+
     const missing =
       missingFields();
 
@@ -1330,10 +1334,14 @@
 
     const screen = profileScreen();
     if (!onboardingActive() || !screen?.classList.contains("mana-v968-step1")) return;
+    const view = screen.dataset.manaProfileView;
+    if (view && view !== "menu" && view !== "all") return;
     if (!savedProfileComplete()) return;
 
     setTimeout(() => {
-      if (onboardingActive() && screen.matches(".open.mana-v968-step1")) showStep2();
+      const activeView = screen.dataset.manaProfileView;
+      if (onboardingActive() && screen.matches(".open.mana-v968-step1") &&
+          (!activeView || activeView === "menu" || activeView === "all")) showStep2();
     }, 140);
   }
 
