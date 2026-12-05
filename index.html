@@ -10,6 +10,16 @@
   <link rel="manifest" href="manifest.json?v=105176"/>
   <link rel="apple-touch-icon" href="icon-192.svg?v=105137"/>
   <title>Mana Movement Training v5.4.0</title>
+  <script>
+    // Supabase removes the activation fragment after it initializes the session.
+    {
+      const activation = new URLSearchParams(location.hash.slice(1));
+      if (activation.get("type") === "invite" &&
+          activation.get("access_token") && activation.get("refresh_token")) {
+        document.documentElement.dataset.manaInviteIntro = "pending";
+      }
+    }
+  </script>
   <style>
     :root{--bg:#050505;--card:#101010;--line:#2b2b2b;--gold:#d4af37;--gold2:#f3d875;--text:#f5f5f5;--muted:#a6a6a6;--ok:#68d391}
     *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#050505,#0a0a0a);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -4454,7 +4464,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
 <script src="mana_pilot_reset.js?v=105134"></script>
 <script src="v7_2_strength_cloud.js?v=105192"></script>
   <script src="v8_0_home.js?v=105126"></script>
-  <script src="v8_1_introduction.js?v=105122"></script>
+  <script src="v8_1_introduction.js?v=105193-invite"></script>
   <script src="v8_2_intro_access.js?v=8203"></script>
   <script src="v8_3_program_shells.js?v=105062"></script>
   <script src="v8_4_strength_integration.js?v=8404"></script>
@@ -4473,7 +4483,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v9_14_strength_ui_polish.js?v=91400"></script>
   <script src="v9_15_workout_complete.js?v=105144"></script>
   <script src="v9_16_exercise_coach.js?v=91600"></script>
-  <script src="v9_19_phone_resume.js?v=91902"></script>
+  <script src="v9_19_phone_resume.js?v=105193-invite"></script>
   <script src="v9_20_workout_in_progress.js?v=105146"></script>
   <script src="v9_21_training_percentage.js?v=92100"></script>
   <script src="v9_22_workout_feedback.js?v=105144"></script>
@@ -4498,7 +4508,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v9_64_strength_launchpad.js?v=96420"></script>
   <script src="v9_66_post_workout_program_return.js?v=96610"></script>
   <script src="v9_67_strength_overview_polish.js?v=96710"></script>
-  <script src="v9_68_entry_flow.js?v=105193"></script>
+  <script src="v9_68_entry_flow.js?v=105193-invite"></script>
 <script src="v9_69_strength_experience.js?v=96910"></script>
   <script src="v9_70_workout_simplify.js?v=97000"></script>
   <script src="v9_71_mobile_workout_carousel.js?v=97120"></script>

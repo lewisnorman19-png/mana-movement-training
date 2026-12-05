@@ -1427,6 +1427,7 @@
 
 
     if (
+      document.documentElement.dataset.manaInviteIntro === "pending" ||
       introOpen() || profileScreen()?.classList.contains("open")
     ) {
 

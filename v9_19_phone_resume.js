@@ -95,6 +95,7 @@ ADDS
     if (
       restoring ||
       manualIntro ||
+      document.documentElement.dataset.manaInviteIntro === "pending" ||
       !hasEnteredMana() ||
       !introOpen()
     ) {
@@ -207,6 +208,7 @@ ADDS
       "mana:logout",
       () => {
         clearEntered();
+        delete document.documentElement.dataset.manaInviteIntro;
         manualIntro = false;
 
         dobUserId = "";

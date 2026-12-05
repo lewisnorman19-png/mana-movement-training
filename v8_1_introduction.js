@@ -585,6 +585,9 @@ function openIntro() {
 }
 
 function closeIntro(event) {
+  const continued = event?.currentTarget?.id === "manaV81Enter";
+  if (continued) delete document.documentElement.dataset.manaInviteIntro;
+
   document
     .getElementById(
       INTRO_ID
@@ -596,7 +599,7 @@ function closeIntro(event) {
   document.body.style.overflow =
     "";
   window.dispatchEvent(new CustomEvent("mana:intro-exit", {
-    detail: { continued: event?.currentTarget?.id === "manaV81Enter" }
+    detail: { continued }
   }));
 }
 
