@@ -2743,11 +2743,11 @@
     ) + "%";
 
     if (value.textContent !== display) {
-      value.textContent = display;
+      if (value.textContent !== display) value.textContent = display;
     }
 
     if (sub.textContent !== goal) {
-      sub.textContent = goal;
+      if (sub.textContent !== goal) sub.textContent = goal;
     }
 
     if (fill.style.width !== width) {
@@ -2915,15 +2915,15 @@
       : "Log recovery in Fuel";
 
     if (label && label.textContent !== "RECOVERY") {
-      label.textContent = "RECOVERY";
+      if (label.textContent !== "RECOVERY") label.textContent = "RECOVERY";
     }
 
     if (value && value.textContent !== display) {
-      value.textContent = display;
+      if (value.textContent !== display) value.textContent = display;
     }
 
     if (sub && sub.textContent !== description) {
-      sub.textContent = description;
+      if (sub.textContent !== description) sub.textContent = description;
     }
 
     if (fill) {
@@ -3063,7 +3063,7 @@
         );
 
       if (updated !== original) {
-        el.textContent = updated;
+        if (el.textContent !== updated) el.textContent = updated;
       }
     });
   }
