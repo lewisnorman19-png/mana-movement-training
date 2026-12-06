@@ -1075,7 +1075,7 @@
   function openRepeatLoginProfile(continued) {
 
     if (
-      !continued && !explicitLoginPending()
+      !explicitLoginPending()
     ) {
 
       return;
