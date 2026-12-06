@@ -581,11 +581,7 @@
         return;
       }
 
-      const merged =
-        mergeLogs(
-          [...localLogs,...loadLocal().filter(l=>l.ownerId===user.id)],
-          latestCloud
-        );
+      // Read the final local state only after the last asynchronous owner check.
 
       /*
         Final guard immediately before writing.
@@ -604,10 +600,15 @@
 
       if((await getUser(client))?.id!==user.id||myGeneration!==syncGeneration)return;
       if(rawLocal.some(l=>!localLogs.includes(l))&&!localStorage.getItem(LOCAL_KEY+'-legacy-backup-105192'))localStorage.setItem(LOCAL_KEY+'-legacy-backup-105192',JSON.stringify(rawLocal));
-      localStorage.removeItem(LOCAL_KEY+'-pending:'+user.id);
-      saveLocal(
-        merged
-      );
+      if (typeof currentUser === "undefined" || currentUser?.id !== user.id) return;
+      const pendingKey = LOCAL_KEY+'-pending:'+user.id;
+      const pending = safeJson(localStorage.getItem(pendingKey)||'[]',[]);
+      const merged = mergeLogs([...localLogs,...loadLocal().filter(l=>l.ownerId===user.id),...pending.filter(l=>l.ownerId===user.id)],latestCloud);
+      const confirmed = new Set(latestCloud.map(l=>String(l.id)));
+      const outstanding = merged.filter(l=>l.ownerId===user.id && !confirmed.has(String(l.id)));
+      if (outstanding.length) localStorage.setItem(pendingKey,JSON.stringify(outstanding));
+      else localStorage.removeItem(pendingKey);
+      saveLocal(merged);
 
       window.dispatchEvent(
         new CustomEvent(
