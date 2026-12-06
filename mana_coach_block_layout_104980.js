@@ -332,7 +332,8 @@
     select.value =
       normalizeDailyActivity(read(PROFILE_KEY).dailyActivity);
 
-    select.addEventListener("change", () => {
+    select.addEventListener("change", event => {
+      if (!event.isTrusted || !window.manaProfileMaySave?.()) return;
       const profile = read(PROFILE_KEY);
 
       profile.dailyActivity = select.value;
@@ -351,14 +352,7 @@
 
     const selector = $(ACTIVITY_ID);
 
-    if (
-      selector &&
-      selector.value !==
-        (profile.dailyActivity || "")
-    ) {
-      profile.dailyActivity = selector.value;
-      write(PROFILE_KEY, profile);
-    }
+    // The hydrated profile is authoritative; never copy a default DOM value into it.
 
     const result = calculate(profile);
 
@@ -508,8 +502,7 @@
       details.fuel_goal =
         profile.fuelGoal || "";
 
-      details.daily_activity =
-        profile.dailyActivity || "";
+      // Activity is persisted by explicit Save Profile, not background Fuel sync.
 
       details.calorie_target = result.calories;
       details.protein_target = result.protein;
