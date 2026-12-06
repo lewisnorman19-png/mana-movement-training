@@ -445,10 +445,8 @@
       );
 
 
-    return Array.isArray(
-      logs
-    )
-      ? logs
+    return Array.isArray(logs) && typeof currentUser !== "undefined" && currentUser?.id
+      ? logs.filter(log => log?.ownerId === currentUser.id)
       : [];
 
   }
@@ -2166,12 +2164,8 @@
         : profileWeight;
 
 
-    const current =
-      entries.length
-        ? entries[
-            entries.length - 1
-          ].weight
-        : profileWeight;
+    const current = profileWeight || (entries.length ? entries[entries.length - 1].weight : 0);
+    const goal = window.manaProgressGoalWeight?.() || 0;
 
 
     const change =
@@ -2306,17 +2300,12 @@
             class="mana-v993-summary"
           >
             <span>
-              CHANGE
+              GOAL
             </span>
 
             <strong>
               ${
-                starting &&
-                current
-                  ? `${change > 0 ? "+" : ""}${change.toFixed(
-                      1
-                    )} kg`
-                  : "—"
+                goal ? `${goal.toFixed(1)} kg` : "—"
               }
             </strong>
           </div>
