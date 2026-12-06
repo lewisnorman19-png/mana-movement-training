@@ -128,8 +128,7 @@
                       */
 
                       if (
-                        set?.done ===
-                          false
+                        set?.done !== true || !(Number(set?.reps) > 0)
                       ) {
                         return;
                       }
