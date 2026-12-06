@@ -394,6 +394,7 @@
       return;
     }
 
+    if (activeProgram === "mana28" && activeTab === tab) return;
     activeTab = tab;
 
     renderTabs();
@@ -463,7 +464,17 @@
 
     if (tabObserver) tabObserver.disconnect();
 
-    holder.replaceChildren(...buttons);
+    if (activeProgram === "mana28" && holder.dataset.manaStableProgram === activeProgram &&
+        holder.children.length === buttons.length && buttons.every((button,i) => holder.children[i]?.dataset.v83Tab === button.dataset.v83Tab)) {
+      for (const button of holder.children) {
+        const active = button.dataset.v83Tab === activeTab;
+        button.classList.toggle("active",active);
+        button.setAttribute("aria-pressed",String(active));
+      }
+    } else {
+      holder.replaceChildren(...buttons);
+      holder.dataset.manaStableProgram = activeProgram;
+    }
 
     if (tabObserver) {
       tabObserver.observe(holder,{
@@ -548,7 +559,7 @@
     const holder = $("manaV83Tabs");
     if (!holder) return;
 
-    holder.addEventListener("click",handleTabClick);
+    holder.addEventListener("click",handleTabClick,true);
 
     tabObserver = new MutationObserver(
       queueTabCheck
