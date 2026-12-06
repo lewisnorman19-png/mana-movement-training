@@ -1511,7 +1511,7 @@
      ======================================================== */
 
   function rememberSelections() {
-    if (restoring) return;
+    if (restoring || !userId || localStorage.getItem("mana-profile-v67-owner-105015") !== userId || !window.manaProfileMaySave?.()) return;
 
     const gender =
       $("manaProfileGender")?.value || "";
@@ -1554,7 +1554,7 @@
      ======================================================== */
 
   function restoreSelections() {
-    if (!visible() || restoring) return;
+    if (!visible() || restoring || !userId || localStorage.getItem("mana-profile-v67-owner-105015") !== userId || !window.manaProfileMaySave?.()) return;
 
     restoring = true;
 
@@ -1730,10 +1730,10 @@
 
     if (!field || !field.id) return;
 
-    if (
+    if (event.isTrusted && (
       field.id === "manaProfileGender" ||
       field.id === ACTIVITY_ID
-    ) {
+    )) {
       rememberSelections();
     }
 
@@ -1818,7 +1818,7 @@
   async function openProfileRestore() {
     await identifyUser();
 
-    if (!visible()) return;
+    if (!visible() || !userId || localStorage.getItem("mana-profile-v67-owner-105015") !== userId || !window.manaProfileMaySave?.()) return;
 
     if (!ready) {
       const profile = readJSON(PROFILE_KEY);
@@ -1858,6 +1858,7 @@
 
   function init() {
     watchScreen();
+    window.addEventListener("mana:logout", () => {userId="";ready=false;savedGender="";savedActivity=undefined;});
 
     const screen = $(SCREEN);
 
@@ -1892,10 +1893,7 @@
       "mana:profile-synced",
       () => {
         if (visible()) {
-          setTimeout(
-            restoreSelections,
-            100
-          );
+          setTimeout(() => { ready = false; savedActivity = undefined; void openProfileRestore(); },100);
         }
       }
     );
