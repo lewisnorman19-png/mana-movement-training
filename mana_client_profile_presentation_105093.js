@@ -1574,7 +1574,7 @@
 
       const activity =
         savedActivity ?? window.normalizeManaDailyActivity(
-          backup.dailyActivity ?? profile.dailyActivity
+          profile.dailyActivity ?? backup.dailyActivity
         );
 
       const genderSelect =
@@ -1649,6 +1649,11 @@
       $("manaProfileFuelProtein");
 
     if (!caloriesBox || !proteinBox) return;
+    if (!window.manaProfileMaySave?.()) {
+      caloriesBox.textContent = "Loading…";
+      proteinBox.textContent = "Loading…";
+      return;
+    }
 
     if (
       !age ||
@@ -1829,13 +1834,13 @@
         : {};
 
       savedGender =
-        backup.gender ||
         profile.gender ||
+        backup.gender ||
         "";
 
       savedActivity =
         window.normalizeManaDailyActivity(
-          backup.dailyActivity ?? profile.dailyActivity
+          profile.dailyActivity ?? backup.dailyActivity
         );
 
       ready = true;
