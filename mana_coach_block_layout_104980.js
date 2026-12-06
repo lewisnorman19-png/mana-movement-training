@@ -449,8 +449,12 @@
      CLOUD SYNC — CLIENT'S OWN DATA ONLY
      ============================================================ */
 
+  let fuelSyncDone = Promise.resolve();
+  window.manaWaitForFuelProfileSync = () => fuelSyncDone;
   async function syncClient() {
-    if (syncing) return;
+    if (syncing || window.manaExtendedProfileSaving) return;
+    let finishFuelSync;
+    fuelSyncDone = new Promise(resolve => { finishFuelSync = resolve; });
 
     syncing = true;
 
@@ -545,6 +549,7 @@
       );
     } finally {
       syncing = false;
+      finishFuelSync();
     }
   }
 
