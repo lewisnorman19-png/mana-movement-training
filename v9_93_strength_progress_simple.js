@@ -1193,18 +1193,7 @@
                 }
 
 
-                if (
-                  !map.has(
-                    name
-                  )
-                ) {
-
-                  map.set(
-                    name,
-                    []
-                  );
-
-                }
+                
 
 
                 const sets =
@@ -1213,25 +1202,12 @@
                   )
                     .filter(
                       set =>
-                        set?.done
-                        ||
-                        num(
-                          set?.weight
-                        )
-                        ||
-                        num(
-                          set?.reps
-                        )
+                        set?.done === true && num(set?.reps) > 0
                     );
 
 
-                if (
-                  !sets.length
-                ) {
-
-                  return;
-
-                }
+                if (!sets.length) return;
+                if (!map.has(name)) map.set(name, []);
 
 
                 const maxWeight =
@@ -2367,8 +2343,7 @@
 
             if (
               !best ||
-              entry.best1RM >
-                best.best1RM
+              entry.maxWeight > best.maxWeight || (entry.maxWeight === best.maxWeight && entry.repsAtMax > best.repsAtMax)
             ) {
 
               best = {
@@ -2402,8 +2377,7 @@
         a,
         b
       ) =>
-        b.best1RM -
-        a.best1RM
+        b.maxWeight - a.maxWeight || b.repsAtMax - a.repsAtMax
     );
 
 
@@ -2455,16 +2429,16 @@
                 class="mana-v993-row-value"
               >
                 ${formatDecimal(
-                  item.best1RM
+                  item.maxWeight
                 )} kg
                 <br>
                 <span
                   style="
-                    color:#666;
-                    font-size:8px
+                    color:#A0A6AE;
+                    font-size:10px
                   "
                 >
-                  EST. 1RM
+                  BEST LOAD
                 </span>
               </div>
 
@@ -3283,8 +3257,7 @@
     }
 
 
-    const metrics =
-      topMetrics();
+    
 
 
     holder.innerHTML = `
