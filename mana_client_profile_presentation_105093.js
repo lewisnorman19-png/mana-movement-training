@@ -772,7 +772,30 @@
     };
     if (originalStatus) new MutationObserver(syncStatus).observe(originalStatus,{childList:true,characterData:true,subtree:true});
     let current = "menu";
+    let pendingSave = null;
+    let saveSequence = 0;
+    const saveButton = $("manaProfileSave");
+    const ownerKey = "mana-profile-v67-owner-105015";
+    window.manaProfileSectionSaveTicket = () => pendingSave?.id;
+    window.manaProfileSectionSaveResult = (id, part, ok) => {
+      const p = pendingSave;
+      if (!p || p.id !== id || p.results.has(part)) return;
+      p.results.set(part, ok);
+      if (p.results.size !== 2) return;
+      pendingSave = null;
+      if ([...p.results.values()].every(Boolean) && current === p.view && profileOpen() && localStorage.getItem(ownerKey) === p.owner) {
+        show("menu", true);
+      }
+    };
+    saveButton?.addEventListener("click", event => {
+      if (!profileOpen() || !["photo","personal","fitness","nutrition","photos"].includes(current)) return;
+      if (!window.manaProfileMaySave?.() || pendingSave) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+      pendingSave = {id: ++saveSequence, view:current, owner:localStorage.getItem(ownerKey), results:new Map()};
+      const id = pendingSave.id;
+      setTimeout(() => { if (pendingSave?.id === id) pendingSave = null; }, 120000);
+    }, true);
     function show(view, focus = false) {
+      if (view !== current) pendingSave = null;
       const previous = current;
       current = view;
       $(SCREEN).dataset.manaProfileView = view;
