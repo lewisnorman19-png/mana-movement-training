@@ -792,6 +792,7 @@
   }
 
   window.openManaProgram = openProgram;
+  window.manaCurrentProgramRoute = () => $(SHELL_ID)?.classList.contains("open") ? {program:activeProgram,tab:activeTab} : null;
 
   if (document.readyState === "loading") {
     document.addEventListener(
