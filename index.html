@@ -814,16 +814,17 @@
     }
     #sessionRestoreOverlay.hide{display:none!important}
     .session-restore-card{
-      width:min(420px,100%);padding:26px;border-radius:24px;
-      background:linear-gradient(145deg,#121212,#090909);
-      border:1px solid #292310;text-align:center;
-      box-shadow:0 16px 40px #0008;
+      width:min(420px,100%);padding:26px;text-align:center;
+      background:transparent;border:0;box-shadow:none;
     }
     .session-restore-mark{
-      width:54px;height:54px;margin:0 auto 16px;
-      border:2px solid var(--gold);display:grid;place-items:center;
-      color:var(--gold2);font:700 36px Georgia,serif;
+      width:110px;height:110px;margin:0 auto 16px;
+      display:block;
     }
+    .session-restore-mark svg{display:block;width:100%;height:100%}
+    .session-restore-wordmark{display:block;width:min(240px,100%);height:auto;margin:0 auto 20px}
+    .session-restore-card .session-restore-tagline{display:block;color:#c0c0c0;font-size:11px;letter-spacing:.16em;margin-bottom:24px}
+    .session-restore-card .session-restore-status{font-size:14px;font-weight:400;color:#a6a6a6}
     .session-restore-card strong{display:block;font-size:20px;margin-bottom:8px}
     .session-restore-card span{color:#a6a6a6;font-size:14px}
 
@@ -1469,9 +1470,10 @@ html body #manaV83Tabs[data-mana-stable-program="mana28"] button[data-v83-tab] *
 
 <div id="sessionRestoreOverlay">
   <div class="session-restore-card">
-    <div class="session-restore-mark">M</div>
-    <strong>Restoring your secure session…</strong>
-    <span>Mana Movement Training</span>
+    <div class="session-restore-mark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450"><defs><linearGradient id="manaBootOrange" x1="0%" y1="0%" x2="80%" y2="100%"><stop stop-color="#ff7927"/><stop offset=".55" stop-color="#ff640b"/><stop offset="1" stop-color="#ce3c00"/></linearGradient><linearGradient id="manaBootSilver" x1="0%" y1="0%" x2="65%" y2="100%"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e6e6e6"/><stop offset="1" stop-color="#999a9d"/></linearGradient></defs><g transform="translate(-408 -125)"><path fill="url(#manaBootOrange)" d="M489 229 C581 120 722 117 791 190 C878 282 830 395 743 440 C719 453 695 457 671 453 C712 472 752 468 791 445 C743 486 661 501 609 464 C553 425 570 359 622 334 C664 314 706 336 700 374 C698 385 692 394 682 400 C699 374 673 357 651 366 C617 378 620 415 644 430 C681 453 728 415 751 374 C780 313 763 251 723 211 C667 155 577 159 489 229 Z"/><path fill="url(#manaBootSilver)" d="M458 532 C389 432 446 316 536 270 C603 236 670 238 712 288 C663 248 599 269 544 309 C481 357 429 440 458 532 Z"/><path fill="url(#manaBootSilver)" d="M535 389 C515 467 612 560 712 520 C651 568 565 557 532 504 C507 467 511 422 535 389 Z"/></g></svg></div>
+    <svg class="session-restore-wordmark" role="img" aria-label="Mana Movement" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 105"><title>Mana Movement</title><g transform="translate(30.25 7) scale(1.5)" fill="none" stroke="#ffffff" stroke-width="4.8" stroke-linejoin="miter" stroke-linecap="butt"><g transform="translate(0 0)"><polyline points="0 30 0 0 14 14 28 0 28 30"/></g><g transform="translate(35 0)"><polyline points="0 30 14 0 28 30"/></g><g transform="translate(70 0)"><path fill="#ffffff" stroke="none" d="M-2.4 0 H2.4 V30 H-2.4 Z M25.6 0 H30.4 V30 H25.6 Z M0 0 H3.29 L28 26.47 V30 H24.71 L0 3.53 Z"/></g><g transform="translate(105 0)"><polyline points="0 30 14 0 28 30"/></g></g><text x="5" y="91" fill="#ff7927" font-family="system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="900" font-size="32" textLength="250" lengthAdjust="spacingAndGlyphs">MOVEMENT</text></svg>
+    <span class="session-restore-tagline">MOVE WITH PURPOSE</span>
+    <span class="session-restore-status" role="status">Opening Mana Movement…</span>
   </div>
 </div>
 
