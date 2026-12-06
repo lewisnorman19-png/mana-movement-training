@@ -11,27 +11,27 @@
   <link rel="apple-touch-icon" href="icon-192.svg?v=105137"/>
   <title>Mana Movement Training v5.4.0</title>
   <style>
-    :root{--bg:#050505;--card:#101010;--line:#2b2b2b;--gold:#ff7927;--gold2:#ff7927;--text:#f5f5f5;--muted:#a6a6a6;--ok:#68d391}
+    :root{--bg:#050505;--card:#101010;--line:#2b2b2b;--gold:#d4af37;--gold2:#f3d875;--text:#f5f5f5;--muted:#a6a6a6;--ok:#68d391}
     *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#050505,#0a0a0a);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     a{color:inherit}.wrap{max-width:520px;margin:auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(90px + env(safe-area-inset-bottom))}
     .brand{display:flex;align-items:center;gap:14px;margin:6px 0 28px}.mark{width:52px;height:52px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font:700 36px Georgia,serif}
     .brand h1{font-size:20px;letter-spacing:.26em;margin:0}.brand small{display:block;color:var(--gold2);letter-spacing:.25em;margin-top:5px}
-    .card{background:linear-gradient(145deg,#121212,#090909);border:1px solid #303034;border-radius:26px;padding:22px;margin:14px 0;box-shadow:0 16px 40px #0007}
+    .card{background:linear-gradient(145deg,#121212,#090909);border:1px solid #292310;border-radius:26px;padding:22px;margin:14px 0;box-shadow:0 16px 40px #0007}
     .hero h2{font-size:42px;line-height:.95;margin:10px 0}.gold{color:var(--gold2)} .muted{color:var(--muted)}
     input,select,textarea{width:100%;padding:15px 14px;border-radius:14px;border:1px solid #333;background:#0a0a0a;color:white;font-size:16px;margin:7px 0 14px}
     label{font-size:13px;color:#cfcfcf}.btn{width:100%;padding:15px 16px;border-radius:16px;border:0;font-weight:800;font-size:16px;margin-top:7px;cursor:pointer}
-    .primary{background:linear-gradient(135deg,var(--gold2),#d65b19);color:#080808}.secondary{background:#171717;color:white;border:1px solid #383838}
+    .primary{background:linear-gradient(135deg,var(--gold2),#b78c2d);color:#080808}.secondary{background:#171717;color:white;border:1px solid #383838}
     .linkbtn{background:none;border:0;color:var(--gold2);padding:12px;font-size:14px}
     .tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;border:1px solid #333;background:#111;color:#bbb;padding:11px;border-radius:14px}.tabs .active{color:#111;background:var(--gold2);border-color:var(--gold2);font-weight:800}
-    .hide{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.pill{padding:7px 11px;border-radius:999px;border:1px solid #41454b;color:var(--gold2);font-size:12px}
-    .progress{height:11px;background:#262626;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#d65b19,var(--gold2))}
+    .hide{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.pill{padding:7px 11px;border-radius:999px;border:1px solid #3c3420;color:var(--gold2);font-size:12px}
+    .progress{height:11px;background:#262626;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#b88628,var(--gold2))}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:#0c0c0c;border:1px solid #292929;border-radius:18px;padding:16px}.metric strong{font-size:28px;display:block;color:var(--gold2)}
     .day{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #242424}.check{width:34px;height:34px;border-radius:50%;border:1px solid #555;background:#111;color:#999}.check.done{background:var(--gold2);color:#111;border-color:var(--gold2);font-weight:900}
     .nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;background:#050505eF;border-top:1px solid #272727;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(16px)}
     .navin{width:min(520px,100%);display:flex;justify-content:space-around}.nav button{background:none;border:0;color:#888;font-size:12px;min-width:60px;min-height:56px;padding:8px 6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}.nav button.active{color:var(--gold2);font-weight:800}.nav button:active{transform:scale(.96)}
     button,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#1c1c1c;border:1px solid #444;color:var(--gold2);font-weight:800}
-    .client{padding:14px 0;border-bottom:1px solid #242424}.tiny{font-size:12px}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#171719;border-radius:8px;color:#d6d9de;font-size:13px}
+    .client{padding:14px 0;border-bottom:1px solid #242424}.tiny{font-size:12px}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#17130a;border-radius:8px;color:#e8d58f;font-size:13px}
   
     .trend-chart{min-height:150px;margin-top:12px}
     .spark-wrap{position:relative;height:150px;border:1px solid #2b2b2b;border-radius:18px;padding:14px;background:linear-gradient(180deg,#111,#0c0c0c)}
@@ -57,7 +57,7 @@
     .day-modal-backdrop.show{display:flex}
     .day-modal{
       width:min(720px,100%);max-height:calc(100dvh - 54px);overflow:auto;
-      background:#0d0d0d;border:1px solid rgba(255,121,39,.28);
+      background:#0d0d0d;border:1px solid rgba(230,198,77,.28);
       border-radius:28px;padding:26px;padding-bottom:calc(34px + env(safe-area-inset-bottom));box-shadow:0 28px 80px rgba(0,0,0,.55)
     }
     .day-modal-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
@@ -66,8 +66,8 @@
       background:#181818;color:#fff;font-size:24px;line-height:1
     }
     .day-chip{
-      display:inline-flex;border:1px solid rgba(255,121,39,.32);border-radius:999px;
-      padding:8px 14px;color:#ff7927;font-size:14px;letter-spacing:.04em
+      display:inline-flex;border:1px solid rgba(230,198,77,.32);border-radius:999px;
+      padding:8px 14px;color:#f0d968;font-size:14px;letter-spacing:.04em
     }
     .day-modal h2{font-size:32px;margin:14px 0 8px}
     .day-sub{color:#aaa;font-size:18px;margin-bottom:22px}
@@ -109,7 +109,7 @@
     .mana-current-day strong{color:#f5f5f5}
     .mana-current-day [data-day-status]{
       font-weight:800;
-      color:#ff7927;
+      color:#f0d968;
       letter-spacing:.01em;
     }
     .mana-complete-day{opacity:.94}
@@ -142,7 +142,7 @@
       font-size:17px !important;
     }
     .strength-load-unit{
-      color:#ff7927;
+      color:#f0d968;
       font-weight:700;
       font-size:15px;
     }
@@ -153,7 +153,7 @@
       border-radius:16px;
       border:1px solid rgba(240,217,104,.35);
       background:#171717;
-      color:#ff7927;
+      color:#f0d968;
       font-weight:800;
       font-size:17px;
     }
@@ -223,7 +223,7 @@
       margin-bottom:4px;
     }
     .strength-progress-chip strong{
-      color:#ff7927;
+      color:#f0d968;
       font-size:15px;
     }
 
@@ -247,13 +247,13 @@
     }
     .spark-line{
       fill:none;
-      stroke:#ff7927;
+      stroke:#f0d968;
       stroke-width:3;
       stroke-linecap:round;
       stroke-linejoin:round;
     }
     .spark-dot{
-      fill:#ff7927;
+      fill:#f0d968;
       stroke:#0b0b0b;
       stroke-width:2;
     }
@@ -306,7 +306,7 @@
     }
     .coach-summary-note strong{
       display:block;
-      color:#ff7927;
+      color:#f0d968;
       font-size:13px;
       margin-bottom:4px;
     }
@@ -349,7 +349,7 @@
       display:flex; justify-content:space-between; gap:20px; align-items:flex-start;
       padding:10px 0 24px; border-bottom:1px solid #292929;
     }
-    .report-kicker{color:#ff7927;font-size:12px;letter-spacing:.14em;margin-bottom:8px}
+    .report-kicker{color:#f0d968;font-size:12px;letter-spacing:.14em;margin-bottom:8px}
     .report-brand h1{font-size:34px;margin:0 0 6px}
     .report-grid{display:grid;gap:12px}
     .report-grid.four{grid-template-columns:repeat(4,1fr);margin-top:20px}
@@ -358,7 +358,7 @@
       background:#0d0d0d;border:1px solid #2b2b2b;border-radius:18px;padding:16px;
     }
     .report-stat span{display:block;color:#919191;font-size:12px;margin-bottom:8px}
-    .report-stat strong{font-size:24px;color:#ff7927}
+    .report-stat strong{font-size:24px;color:#f0d968}
     .report-highlight strong{display:block;font-size:17px;margin:6px 0}
     .report-wide{grid-column:1/-1}
     .return-bar{
@@ -816,7 +816,7 @@
     .session-restore-card{
       width:min(420px,100%);padding:26px;border-radius:24px;
       background:linear-gradient(145deg,#121212,#090909);
-      border:1px solid #303034;text-align:center;
+      border:1px solid #292310;text-align:center;
       box-shadow:0 16px 40px #0008;
     }
     .session-restore-mark{
@@ -843,7 +843,7 @@
       color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.03em
     }
     .focus-chip{
-      flex:0 0 auto;padding:6px 9px;border-radius:999px;border:1px solid #41454b;
+      flex:0 0 auto;padding:6px 9px;border-radius:999px;border:1px solid #3c3420;
       color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.04em
     }
     .focus-chip.good{border-color:#28442f;color:#79d98b}
@@ -905,7 +905,7 @@
     .session-history-item:last-child:before{display:none}
     .session-history-dot{
       position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:50%;
-      background:var(--gold2);box-shadow:0 0 0 4px #171719
+      background:var(--gold2);box-shadow:0 0 0 4px #16130a
     }
     .session-history-date{
       color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:5px
@@ -1104,7 +1104,7 @@
 
 .mana-home-arrow{
   align-self:center;
-  color:#ff7927;
+  color:#f3d875;
   font-size:34px;
   line-height:1;
   padding-left:10px;
@@ -4672,7 +4672,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v8_0_home.js?v=105126"></script>
   <script src="v8_1_introduction.js?v=105122"></script>
   <script src="v8_2_intro_access.js?v=8203"></script>
-  <script src="v8_3_program_shells.js?v=105210"></script>
+  <script src="v8_3_program_shells.js?v=105209"></script>
   <script src="v8_4_strength_integration.js?v=8404"></script>
   <script src="v8_5_strength_program_cards.js?v=8504"></script>
   <script src="v8_6_strength_overview.js?v=8611"></script>
@@ -4746,7 +4746,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v10_08_client_linked_compact_program_builder_100800.js?v=105059"></script>
   <!-- <script src="v10_09_1_safe_coach_client_navigation_100910.js?v=100910"></script> -->
   <script src="v10_10_clean_client_hub_101000.js?v=101000"></script>
-  <script src="v10_11_universal_exercise_visuals_101100.js?v=105210"></script>
+  <script src="v10_11_universal_exercise_visuals_101100.js?v=105136"></script>
   <script src="v10_12_demo_ui_polish_101210.js?v=101240"></script>
   <script src="v10_13_demo_page_polish_101300.js?v=101300"></script>
   <script src="v10_14_visual_tabs_fuel_101400.js?v=102210"></script>
@@ -4760,7 +4760,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v10_26_desktop_plan_polish_102600.js?v=102600"></script>
   <script src="v10_27_home_coach_polish_102700.js?v=102721"></script>
   <script src="v10_28_final_colour_interaction_polish_102800.js?v=105170"></script>
-  <script src="v10_29_semantic_colour_system_102900.js?v=105210"></script>
+  <script src="v10_29_semantic_colour_system_102900.js?v=102980"></script>
   <script src="mana_strength_desktop_fix_102990.js?v=102990"></script>
   <script src="mana_mobile_colour_fix_103010.js?v=105059"></script>
   <script src="mana_premium_refinement_103030.js?v=105186"></script>
@@ -4781,7 +4781,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="mana_strength_integrated_finishers_103380.js?v=105192"></script>
   <script src="mana_strength_completion_polish_103410.js?v=105185"></script>
   <script src="mana_strength_kettlebells_103490.js?v=103490"></script>
-  <script src="mana_strength_workout_ticks_103520.js?v=105210"></script>
+  <script src="mana_strength_workout_ticks_103520.js?v=103600"></script>
   <script src="mana_strength_always_show_exercises_103560.js?v=105059"></script>
   <script src="mana_mobile_performance_103660.js?v=103660"></script>
   <script src="mana_screen_stability_105095.js?v=105095"></script>
@@ -4841,6 +4841,6 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="mana_home_mobile_finish_105031.js?v=105083"></script>
   <script src="mana_coach_progress_cards_100221.js?v=105185"></script>
   <script src="mana_exercise_library_bundle_105094.js?v=105094"></script>
-  <script src="mana_exercise_demo_layer_fix_100228.js?v=105210"></script>
+  <script src="mana_exercise_demo_layer_fix_100228.js?v=105149"></script>
 </body>
 </html>
