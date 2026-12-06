@@ -88,7 +88,7 @@
       id: row.id,
       name,
       category: row.category || "",
-      primaryMuscle: row.primary_muscle || "",
+      primaryMuscle: defaultVisual.match ? defaultVisual.target : (row.primary_muscle || ""),
       equipment: row.equipment || "",
       difficulty: row.difficulty || "",
       demoImage: image || null,
