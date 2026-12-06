@@ -2440,7 +2440,8 @@ $("saveCheckin").onclick=async()=>{if(currentUser){try{await saveCheckinCloud();
 
 $("loginForm").onsubmit=async e=>{
   e.preventDefault();
-  if ($("loginForm").classList.contains("mana-register-mode")) { setManaRegistrationMode(false); return; }
+  if ($("manaCreateAccount").disabled) return;
+  if ($("loginForm").classList.contains("mana-register-mode")) setManaRegistrationMode(false, true);
   if(window.isManaSigningOut?.()) return;
   if (!$("loginEmail").reportValidity() || !$("loginPassword").reportValidity()) return;
   const c=await supabaseClient();
@@ -2466,8 +2467,8 @@ $("loginForm").onsubmit=async e=>{
 
 
 
-// Choose registration before entering credentials; do not submit on mode switch.
-function setManaRegistrationMode(create) {
+// Preserve manually entered credentials and submit registration on first tap.
+function setManaRegistrationMode(create, preserveCredentials = false) {
   const form=$("loginForm"), email=$("loginEmail"), pass=$("loginPassword"), btn=$("manaCreateAccount");
   const changed=form.classList.contains("mana-register-mode")!==create;
   form.classList.toggle("mana-register-mode",create);
@@ -2476,17 +2477,14 @@ function setManaRegistrationMode(create) {
   email.setAttribute("autocomplete",create?"off":"username");
   pass.setAttribute("autocomplete",create?"new-password":"current-password");
   if(changed){
-    email.value=""; pass.value="";
+    if (!preserveCredentials) { email.value=""; pass.value=""; }
     $("authMsg").textContent="";
     document.activeElement?.blur();
   }
 }
 $("manaCreateAccount").onclick=async function(){
   const form=$("loginForm");
-  if(!form.classList.contains("mana-register-mode")){
-    setManaRegistrationMode(true);
-    return;
-  }
+  if(!form.classList.contains("mana-register-mode")) setManaRegistrationMode(true, true);
   const email=$("loginEmail").value.trim(), input=$("loginPassword"), btn=this;
   if(btn.disabled || !$("loginEmail").reportValidity() || !input.reportValidity()) return;
   btn.disabled=true;
@@ -2494,10 +2492,11 @@ $("manaCreateAccount").onclick=async function(){
   try {
     const c=await supabaseClient();
     const redirect=new URL(location.pathname,location.origin);
-    redirect.searchParams.set("v","105198");
+    redirect.searchParams.set("v","105200");
     const {data,error}=await c.auth.signUp({email,password:input.value,options:{emailRedirectTo:redirect.href}});
     if(error) throw error;
-    $("authMsg").textContent="Check your email to confirm your account, then return to Mana Movement.";
+    $("authMsg").textContent="Check your email (" + email + ") for the confirmation link. Tap it to activate your account.";
+    $("authMsg").setAttribute("role","status");
     input.value="";
     if(data.session) location.replace(redirect.href);
   }catch(e){$("authMsg").textContent=e.message||"Could not create account. Please try again.";}
