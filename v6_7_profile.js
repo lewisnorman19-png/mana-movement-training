@@ -957,6 +957,8 @@
       "Maintenance";
 
 
+    const activity = document.getElementById("manaPremiumActivity104981");
+    if (activity) activity.value = window.normalizeManaDailyActivity?.(profile.dailyActivity) ?? profile.dailyActivity ?? "";
     updateFuelPreview();
   }
 
