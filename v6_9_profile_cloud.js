@@ -314,7 +314,14 @@
 
       const extended = await Promise.resolve(session.db.from("client_extended_profiles").select("details").eq("user_id",id).maybeSingle()).catch(error => ({error}));
       if (ticket !== generation || currentUser !== id) return;
-      const remoteActivity = extended.error ? undefined : extended.data?.details?.daily_activity;
+      const details = extended.error ? {} : (extended.data?.details || {});
+      const savedActivity = read("mana-activity-committed:"+id);
+      const remotePreference = details.daily_activity_preference;
+      const validActivity = value => ["","sedentary","light","moderate","active","very_active"].includes(value);
+      const remoteActivity = validActivity(remotePreference?.value) && Number(remotePreference.savedAt) >= Number(savedActivity.savedAt || 0)
+        ? remotePreference.value
+        : validActivity(savedActivity.value) ? savedActivity.value
+        : (details.daily_activity || prefs.dailyActivity || local.dailyActivity || "");
       const normalizeActivity = value => window.normalizeManaDailyActivity?.(value) ?? value ?? "";
       const cloud = result.data;
       const initial = hydratedUser !== id;
