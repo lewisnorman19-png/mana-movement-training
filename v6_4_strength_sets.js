@@ -2337,7 +2337,9 @@
     saveLogs(
       logs
     );
-
+    const pendingKey = LOG_KEY + "-pending:" + workoutOwner;
+    const pending = safeJson(localStorage.getItem(pendingKey) || "[]", []);
+    localStorage.setItem(pendingKey, JSON.stringify([...(Array.isArray(pending) ? pending : []).filter(row => row?.ownerId === workoutOwner), logs[logs.length - 1]]));
 
     window.dispatchEvent(
       new CustomEvent(
