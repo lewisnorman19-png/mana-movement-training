@@ -47,7 +47,7 @@
 
   const STYLE_ID = "mana-strength-ticks-103600";
   const LOG_KEY = "mana-strength-v64-logs";
-  const GOLD = "#FF7927";
+  const GOLD = "#F3D875";
 
   const $ = id => document.getElementById(id);
 
@@ -241,7 +241,7 @@
         background:
           linear-gradient(
             145deg,
-            #151517,
+            #15130d,
             #090909
           ) !important;
 
@@ -385,7 +385,7 @@
         border-radius: 10px !important;
 
         background:
-          rgba(255,121,39,.06) !important;
+          rgba(243,216,117,.06) !important;
       }
 
       /* MOBILE */
