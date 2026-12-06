@@ -2925,7 +2925,7 @@
       first &&
       second
     ) {
-      title.classList.add(FIXED_CLASS);
+      if (!title.classList.contains(FIXED_CLASS)) title.classList.add(FIXED_CLASS);
       return false;
     }
 
@@ -2944,7 +2944,7 @@
 
     title.replaceChildren(mana, number);
 
-    title.classList.add(FIXED_CLASS);
+    if (!title.classList.contains(FIXED_CLASS)) title.classList.add(FIXED_CLASS);
 
     // Keep compatibility with the previous header modules.
     title.dataset.titleStyled104430 = "true";
@@ -3888,7 +3888,7 @@
 
       // Make the image immune to the older
       // 104430 rule that hid all other images.
-      image.classList.add("mana28-keep");
+      if (!image.classList.contains("mana28-keep")) image.classList.add("mana28-keep");
 
       if (image.getAttribute("src") !== file) {
         image.setAttribute("src", file);
@@ -3932,7 +3932,7 @@
       kicker &&
       kicker.textContent.trim() !== "MANA 28 • FUEL"
     ) {
-      kicker.textContent = "MANA 28 • FUEL";
+      if (kicker.textContent !== "MANA 28 • FUEL") kicker.textContent = "MANA 28 • FUEL";
     }
   }
 
@@ -4520,7 +4520,7 @@
         art.appendChild(image);
       }
 
-      image.classList.add("mana28-keep");
+      if (!image.classList.contains("mana28-keep")) image.classList.add("mana28-keep");
 
       if (image.getAttribute("src") !== file) {
         image.setAttribute("src", file);
@@ -4569,7 +4569,7 @@
 
     if (kicker) {
       if (kicker.textContent.trim() !== "MANA 28 • FUEL") {
-        kicker.textContent = "MANA 28 • FUEL";
+        if (kicker.textContent !== "MANA 28 • FUEL") kicker.textContent = "MANA 28 • FUEL";
       }
     }
   }
@@ -5687,15 +5687,15 @@
     const paragraph = hero.querySelector("p");
 
     if (kicker) {
-      kicker.textContent = "MANA 28 • FUEL";
+      if (kicker.textContent !== "MANA 28 • FUEL") kicker.textContent = "MANA 28 • FUEL";
     }
 
     if (heading) {
-      heading.textContent = "Fuel with purpose";
+      if (heading.textContent !== "Fuel with purpose") heading.textContent = "Fuel with purpose";
     }
 
     if (paragraph) {
-      paragraph.textContent =
+      if (paragraph.textContent !== "Choose your meals, see what you've logged, then check where you sit for the day.") paragraph.textContent =
         "Choose your meals, see what you've logged, then check where you sit for the day.";
     }
   }
@@ -6274,9 +6274,9 @@
       hero.appendChild(paragraph);
     }
 
-    kicker.textContent = "MANA 28 • FUEL";
-    heading.textContent = "Fuel with purpose";
-    paragraph.textContent =
+    if (kicker.textContent !== "MANA 28 • FUEL") kicker.textContent = "MANA 28 • FUEL";
+    if (heading.textContent !== "Fuel with purpose") heading.textContent = "Fuel with purpose";
+    if (paragraph.textContent !== "Choose your meals, see what you've logged, then check where you sit for the day.") paragraph.textContent =
       "Choose your meals, see what you've logged, then check where you sit for the day.";
   }
 
