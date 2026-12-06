@@ -524,7 +524,6 @@
     path,
     retry = 0
   ) {
-    if (!retry && Object.values(MUSCLE_ASSETS).includes(path)) return path;
     return (
       path +
       "?v=" +
@@ -1444,8 +1443,6 @@
     fallback.appendChild(
       ring
     );
-    img.style.display = "none";
-    fallback.style.display = "grid";
 
     img.onload =
       () => {
@@ -2513,29 +2510,8 @@
       BUILD;
   }
 
-  const warmedMuscles = new Map();
-  function warmMuscles() {
-    if (document.visibilityState === "hidden" || navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || "")) return;
-    const route = window.manaCurrentProgramRoute?.();
-    if (!route || route.program !== "strength" || !["overview","program"].includes(route.tab)) return;
-    const assets = Object.values(MUSCLE_ASSETS);
-    let index = 0;
-    const next = () => {
-      if (document.visibilityState === "hidden" || window.manaCurrentProgramRoute?.()?.program !== "strength") return;
-      while (index < assets.length && warmedMuscles.has(assets[index])) index++;
-      if (index >= assets.length) return;
-      const path = assets[index++];
-      const image = new Image();
-      image.decoding = "async"; image.fetchPriority = "low";
-      warmedMuscles.set(path,image);
-      image.onload = image.onerror = () => { if (!image.naturalWidth) warmedMuscles.delete(path); setTimeout(next,150); };
-      image.src = path;
-    };
-    if (window.requestIdleCallback) requestIdleCallback(next,{timeout:2000}); else setTimeout(next,600);
-  }
   function init() {
     installStyles();
-    window.addEventListener("mana:program-tab-change",warmMuscles);
 
     exposeAPI();
 
