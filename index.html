@@ -1453,11 +1453,12 @@ html body #manaV83Content #manaPepeha105174 button:disabled {opacity:.45;}
       <p class="muted">Programs, coaching, nutrition, habits and progress — all inside Mana Movement Training.</p>
     </div>
     <div class="card" id="manaLoginCard">
-      <p class="tiny muted" id="manaInviteOnlyNotice">Invite-only access. Contact Mana Movement for an invitation.</p>
+      
       <form id="loginForm" autocomplete="on">
         <label>Email</label><input id="loginEmail" name="email" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required placeholder="you@example.com">
         <label>Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
         <button class="btn primary">Log in to Mana Movement</button>
+        <button id="manaCreateAccount" type="button" class="btn secondary" style="width:100%;min-height:52px;border:1px solid #FF7927;background:#08090B;color:#FF7927;font-weight:800;border-radius:13px">Create a new account</button>
         <p class="tiny muted" style="margin-top:10px">This device can keep you signed in securely. Passwords stay with your browser/password manager.</p>
       </form>
       <p id="authMsg" class="tiny muted"></p>
@@ -2436,6 +2437,29 @@ $("loginForm").onsubmit=async e=>{
 };
 
 
+
+
+// Public pilot registration: existing login remains the default.
+$("manaCreateAccount").onclick=async function(){
+  const email=$("loginEmail").value.trim();
+  const input=$("loginPassword");
+  if (!$("loginEmail").reportValidity() || !input.reportValidity()) return;
+  const btn=this;
+  if(btn.disabled)return;
+  btn.disabled=true;
+  $("authMsg").textContent="Creating account…";
+  try {
+    const c=await supabaseClient();
+    const redirect=new URL(location.pathname,location.origin);
+    redirect.searchParams.set("v","105194");
+    const {data,error}=await c.auth.signUp({email,password:input.value,options:{emailRedirectTo:redirect.href}});
+    if(error) throw error;
+    $("authMsg").textContent="Check your email to confirm your account, then return to Mana Movement.";
+    input.value="";
+    if(data.session){location.replace(redirect.href);}
+  }catch(e){$("authMsg").textContent=e.message||"Could not create account. Please try again.";}
+  finally{btn.disabled=false;}
+};
 
 let selectedCoachClient = null;
 
