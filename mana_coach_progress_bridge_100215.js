@@ -481,9 +481,7 @@
             : []
         ).filter(
           set =>
-            set.done ||
-            num(set.weight) > 0 ||
-            num(set.reps) > 0
+            set?.done === true && num(set.reps) > 0
         );
 
         if (!sets.length) return;
@@ -678,7 +676,7 @@
       entries.forEach(entry => {
         if (
           !best ||
-          entry.best1RM > best.best1RM
+          entry.maxWeight > best.maxWeight || (entry.maxWeight === best.maxWeight && entry.repsAtMax > best.repsAtMax)
         ) {
           best = { name, ...entry };
         }
@@ -688,7 +686,7 @@
     });
 
     bests.sort(
-      (a, b) => b.best1RM - a.best1RM
+      (a, b) => b.maxWeight - a.maxWeight || b.repsAtMax - a.repsAtMax
     );
 
     const content = bests
@@ -709,12 +707,12 @@
           </div>
 
           <div class="mana-v993-row-value">
-            ${decimal(item.best1RM)} kg
+            ${decimal(item.maxWeight)} kg
 
             <br>
 
-            <span style="color:#666;font-size:8px">
-              EST. 1RM
+            <span style="color:#A0A6AE;font-size:10px">
+              BEST LOAD
             </span>
           </div>
         </div>
