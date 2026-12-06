@@ -2089,6 +2089,21 @@ function renderClient(){
  });
 }
 
+// Capture the signup callback before Supabase consumes its URL parameters.
+const manaInitialAuthURL = new URL(location.href);
+const manaInitialAuthHash = new URLSearchParams(manaInitialAuthURL.hash.slice(1));
+const manaCallbackType = manaInitialAuthHash.get("type") || manaInitialAuthURL.searchParams.get("type");
+let manaConfirmationPending = manaCallbackType === "signup" ||
+  (manaInitialAuthURL.searchParams.get("entry") === "confirmed" &&
+   !["recovery","invite","magiclink","email_change"].includes(manaCallbackType));
+function manaInboxURL(email) {
+  const domain = email.split("@").pop().toLowerCase();
+  if (["gmail.com","googlemail.com"].includes(domain)) return "https://mail.google.com/mail/";
+  if (["outlook.com","hotmail.com","live.com","msn.com"].includes(domain)) return "https://outlook.live.com/mail/";
+  if (["icloud.com","me.com","mac.com"].includes(domain)) return "https://www.icloud.com/mail/";
+  if (["yahoo.com","yahoo.com.au","ymail.com","rocketmail.com"].includes(domain)) return "https://mail.yahoo.com/";
+  return null;
+}
 async function supabaseClient(){
   if(sb) return sb;
   sb = window.supabase.createClient(
@@ -2492,13 +2507,26 @@ $("manaCreateAccount").onclick=async function(){
   try {
     const c=await supabaseClient();
     const redirect=new URL(location.pathname,location.origin);
-    redirect.searchParams.set("v","105200");
+    redirect.searchParams.set("v","105201");
+    redirect.searchParams.set("entry","confirmed");
     const {data,error}=await c.auth.signUp({email,password:input.value,options:{emailRedirectTo:redirect.href}});
     if(error) throw error;
     $("authMsg").textContent="Check your email (" + email + ") for the confirmation link. Tap it to activate your account.";
     $("authMsg").setAttribute("role","status");
     input.value="";
-    if(data.session) location.replace(redirect.href);
+    if(data.session) {
+      location.replace(redirect.href);
+    } else {
+      const inbox = manaInboxURL(email);
+      if (inbox) {
+        const link = document.createElement("a");
+        link.href = inbox;
+        link.textContent = "Open your inbox";
+        link.style.cssText = "display:block;margin-top:12px;color:#FF7927;font-weight:700";
+        $("authMsg").appendChild(link);
+        location.assign(inbox);
+      }
+    }
   }catch(e){$("authMsg").textContent=e.message||"Could not create account. Please try again.";}
   finally{btn.disabled=false;}
 };
@@ -3941,7 +3969,7 @@ if(saveNewPasswordBtn){
   try{
     const c=await supabaseClient();
     c.auth.onAuthStateChange((event, session)=>{
-      if(session?.user) currentUser=session.user;
+      if(session?.user && !manaConfirmationPending) currentUser=session.user;
       if(event==="SIGNED_OUT") currentUser=null;
       if(event==="PASSWORD_RECOVERY"){
         document.getElementById("resetPasswordPanel")?.classList.remove("hide");
@@ -4049,6 +4077,39 @@ if(reqGo){
     }catch(e){}
 
     const c = await supabaseClient();
+
+    // A signup confirmation verifies the address but must not enter the client app.
+    if (manaConfirmationPending) {
+      const callbackError = manaInitialAuthHash.get("error_description") ||
+        manaInitialAuthURL.searchParams.get("error_description");
+      const result = await c.auth.getSession();
+      if (result.error) throw result.error;
+      const verified = !callbackError && !!result.data?.session?.user?.email_confirmed_at;
+      if (result.data?.session) {
+        const signedOut = await c.auth.signOut({scope:"local"});
+        if (signedOut.error) throw signedOut.error;
+      }
+      currentUser = null;
+      mode = null;
+      coach.classList.add("hide");
+      client.classList.add("hide");
+      hideClientSuiteViews();
+      nav.classList.add("hide");
+      window.dispatchEvent(new Event("mana:logout"));
+      setManaRegistrationMode(false);
+      $("loginEmail").value = verified ? (result.data.session.user.email || "") : "";
+      $("loginPassword").value = "";
+      auth.classList.remove("hide");
+      $("authMsg").textContent = verified
+        ? "Email confirmed. Log in to begin your Mana Movement experience."
+        : "Please log in if you have confirmed your email, or request a new confirmation if your link has expired.";
+      const clean = new URL(location.pathname,location.origin);
+      clean.searchParams.set("v","105201");
+      history.replaceState(history.state,"",clean.href);
+      manaConfirmationPending = false;
+      finishBoot();
+      return;
+    }
 
     // Explicit invitation entry: sign out this browser only, never other devices.
     // Do not intercept Supabase confirmation or recovery callbacks.
@@ -4475,7 +4536,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
         return;
       }
 
-      if(!session?.user || window.isManaSigningOut?.()) return;
+      if(manaConfirmationPending || !session?.user || window.isManaSigningOut?.()) return;
       if(!["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","USER_UPDATED"].includes(event)) return;
 
       try{
