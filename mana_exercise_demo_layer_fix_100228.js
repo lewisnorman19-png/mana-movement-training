@@ -371,7 +371,7 @@
 
       if (picture && image) {
         if (picture.decoding !== "async") picture.decoding = "async";
-        if (picture.getAttribute("src") !== image) picture.src = image;
+        if (picture.getAttribute("src") !== image && !picture.getAttribute("src")?.startsWith(image + "?")) picture.src = image;
         if (picture.alt !== label) picture.alt = label;
       }
 
@@ -403,7 +403,7 @@
 
       if (picture && image) {
         if (picture.decoding !== "async") picture.decoding = "async";
-        if (picture.getAttribute("src") !== image) picture.src = image;
+        if (picture.getAttribute("src") !== image && !picture.getAttribute("src")?.startsWith(image + "?")) picture.src = image;
         if (picture.alt !== label) picture.alt = label;
       }
 
