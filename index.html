@@ -2451,7 +2451,7 @@ $("manaCreateAccount").onclick=async function(){
   try {
     const c=await supabaseClient();
     const redirect=new URL(location.pathname,location.origin);
-    redirect.searchParams.set("v","105194");
+    redirect.searchParams.set("v","105195");
     const {data,error}=await c.auth.signUp({email,password:input.value,options:{emailRedirectTo:redirect.href}});
     if(error) throw error;
     $("authMsg").textContent="Check your email to confirm your account, then return to Mana Movement.";
@@ -4007,6 +4007,35 @@ if(reqGo){
     }catch(e){}
 
     const c = await supabaseClient();
+
+    // Explicit invitation entry: sign out this browser only, never other devices.
+    // Do not intercept Supabase confirmation or recovery callbacks.
+    const entryUrl = new URL(window.location.href);
+    const callbackParams = new URLSearchParams(entryUrl.hash.slice(1));
+    const isAuthCallback = ["code","token_hash","error","error_code","access_token","refresh_token","type"].some(key => entryUrl.searchParams.has(key) || callbackParams.has(key));
+    if (entryUrl.searchParams.get("entry") === "login" && !isAuthCallback) {
+      const existing = await c.auth.getSession();
+      if (existing.error) throw existing.error;
+      if (existing.data?.session) {
+        const result = await c.auth.signOut({scope:"local"});
+        if (result.error) throw result.error;
+        window.dispatchEvent(new Event("mana:logout"));
+      }
+      currentUser = null;
+      mode = null;
+      coach.classList.add("hide");
+      client.classList.add("hide");
+      hideClientSuiteViews();
+      nav.classList.add("hide");
+      $("loginEmail").value = "";
+      $("loginPassword").value = "";
+      $("authMsg").textContent = "";
+      auth.classList.remove("hide");
+      entryUrl.searchParams.delete("entry");
+      history.replaceState(history.state, "", entryUrl.href);
+      finishBoot();
+      return;
+    }
 
     async function openSessionUser(session){
       if(!session?.user) return false;
