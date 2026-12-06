@@ -388,6 +388,7 @@
   async function saveProfileCloud() {
     if (saving || !window.manaProfileMaySave()) return;
     saving = true;
+    const sectionSave = window.manaProfileSectionSaveTicket?.();
     generation++;
     const profile = read(LEGACY);
 
@@ -445,6 +446,7 @@
 
       status("Profile saved to cloud ✓");
       announce();
+      window.manaProfileSectionSaveResult?.(sectionSave,"core",true);
 
     } catch (error) {
       console.warn(
@@ -457,6 +459,7 @@
       );
 
     } finally {
+      window.manaProfileSectionSaveResult?.(sectionSave,"core",false);
       saving = false;
       if(pending){pending=false;setTimeout(reconcileProfile,0);}
     }
