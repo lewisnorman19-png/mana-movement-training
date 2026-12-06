@@ -1073,6 +1073,7 @@
 
   async function saveExtra() {
     if (saving || !$(ROOT)) return;
+    const sectionSave = window.manaProfileSectionSaveTicket?.();
 
     saving = true;
 
@@ -1229,6 +1230,7 @@
           "mana:extended-profile-saved"
         )
       );
+      window.manaProfileSectionSaveResult?.(sectionSave,"extra",true);
 
     } catch (error) {
       console.warn(
@@ -1242,6 +1244,7 @@
         true
       );
     } finally {
+      window.manaProfileSectionSaveResult?.(sectionSave,"extra",false);
       saving = false;
     }
   }
