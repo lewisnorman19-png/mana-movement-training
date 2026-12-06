@@ -1074,6 +1074,8 @@
   async function saveExtra() {
     if (saving || !$(ROOT)) return;
     const sectionSave = window.manaProfileSectionSaveTicket?.();
+    const activityField = $("manaPremiumActivity104981");
+    const activityAtSave = activityField?.value;
 
     saving = true;
 
@@ -1153,6 +1155,9 @@
         details.gender = genderInput.value;
       }
 
+      if (activityAtSave !== undefined && ["","sedentary","light","moderate","active","very_active"].includes(activityAtSave)) {
+        details.daily_activity = activityAtSave;
+      }
       details.contact_email =
         user.email || "";
 
