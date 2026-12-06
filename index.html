@@ -1432,6 +1432,15 @@ html body #manaV83Content #manaPepeha105174 .mana-pepeha-clear {display:block;ma
 html body #manaV83Content #manaPepeha105174 button:disabled {opacity:.45;}
 #manaPepeha105174 {scroll-margin-top:24px;}
 </style>
+<style id="mana-auth-navigation-105196">
+html body:has(#authView:not(.hide)) #manaV80Home,
+html body:has(#authView:not(.hide)) #manaV83ProgramShell,
+html body:has(#authView:not(.hide)) #manaProfileScreen,
+html body:has(#authView:not(.hide)) #manaV81Intro,
+html body:has(#authView:not(.hide)) #bottomNav {
+ display:none!important;
+}
+</style>
 </head>
 <body>
 
@@ -2451,7 +2460,7 @@ $("manaCreateAccount").onclick=async function(){
   try {
     const c=await supabaseClient();
     const redirect=new URL(location.pathname,location.origin);
-    redirect.searchParams.set("v","105195");
+    redirect.searchParams.set("v","105196");
     const {data,error}=await c.auth.signUp({email,password:input.value,options:{emailRedirectTo:redirect.href}});
     if(error) throw error;
     $("authMsg").textContent="Check your email to confirm your account, then return to Mana Movement.";
@@ -4513,7 +4522,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v8_4_strength_integration.js?v=8404"></script>
   <script src="v8_5_strength_program_cards.js?v=8504"></script>
   <script src="v8_6_strength_overview.js?v=8611"></script>
-  <script src="v9_1_app_shell_guard.js?v=105123"></script>
+  <script src="v9_1_app_shell_guard.js?v=105196"></script>
   <script src="v9_4_strength_checkins.js?v=9401"></script>
   <script src="mana_strength_chat_104090.js?v=104095"></script>
   <script src="mana_strength_chat_mobile_103620.js?v=103620"></script>
