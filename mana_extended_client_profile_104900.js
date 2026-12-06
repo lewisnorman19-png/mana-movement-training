@@ -1076,6 +1076,8 @@
     const sectionSave = window.manaProfileSectionSaveTicket?.();
     const activityField = $("manaPremiumActivity104981");
     const activityAtSave = activityField?.value;
+    const activitySavedAt = Date.now();
+    window.manaExtendedProfileSaving = true;
 
     saving = true;
 
@@ -1089,6 +1091,7 @@
         throw Error("Wait for your profile to load before saving");
       }
 
+      await window.manaWaitForFuelProfileSync?.();
       const existing = await client
         .from(TABLE)
         .select("details,share_with_coach")
@@ -1157,6 +1160,7 @@
 
       if (activityAtSave !== undefined && ["","sedentary","light","moderate","active","very_active"].includes(activityAtSave)) {
         details.daily_activity = activityAtSave;
+        details.daily_activity_preference = {value:activityAtSave,savedAt:activitySavedAt};
       }
       details.contact_email =
         user.email || "";
@@ -1181,6 +1185,9 @@
 
       if (save.error) {
         throw save.error;
+      }
+      if (profileOwner === user.id && details.daily_activity_preference?.savedAt === activitySavedAt) {
+        localStorage.setItem("mana-activity-committed:"+user.id,JSON.stringify(details.daily_activity_preference));
       }
 
       for (
@@ -1250,6 +1257,7 @@
       );
     } finally {
       window.manaProfileSectionSaveResult?.(sectionSave,"extra",false);
+      window.manaExtendedProfileSaving = false;
       saving = false;
     }
   }
