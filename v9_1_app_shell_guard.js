@@ -174,6 +174,8 @@
 
 
   function currentProgram() {
+    const actual = window.manaCurrentProgramRoute?.();
+    if (actual?.program) return actual.program;
     const title =
       document
         .getElementById(
@@ -213,6 +215,8 @@
 
 
   function currentTab() {
+    const actual = window.manaCurrentProgramRoute?.();
+    if (actual?.tab) return actual.tab;
     return (
       document
         .querySelector(
@@ -225,13 +229,16 @@
   }
 
 
+  function routeKey() { return typeof currentUser !== "undefined" && currentUser?.id ? ROUTE_KEY + ":" + currentUser.id : null; }
   function saveRoute(
     route
   ) {
+    const key = routeKey();
+    if (!key || !clientNavigationAllowed()) return;
     try {
 
       localStorage.setItem(
-        ROUTE_KEY,
+        key,
         JSON.stringify(
           route
         )
@@ -242,9 +249,11 @@
 
 
   function loadRoute() {
+    const key = routeKey();
+    if (!key) return null;
     return safeJson(
       localStorage.getItem(
-        ROUTE_KEY
+        key
       ) || "null",
       null
     );
@@ -253,7 +262,7 @@
 
   function captureRoute() {
     if (
-      coachIsOpen() ||
+      !clientNavigationAllowed() || restoring || coachIsOpen() ||
       introIsOpen()
     ) {
       return;
@@ -485,6 +494,7 @@
     force = false
   ) {
     if (!clientNavigationAllowed()) return;
+    if (sessionStorage.getItem("mana-v987-explicit-login-pending") === "1" || sessionStorage.getItem("mana-v987-profile-gate-open") === "1") return;
     if (window.isManaSigningOut?.() ||
         document.getElementById(PROFILE_ID)?.classList.contains("open")) return;
     /*
@@ -721,6 +731,9 @@
 
 
   function wireRouteTracking() {
+    document.addEventListener("submit", event => {
+      if (event.target?.id === "loginForm") { clearTimeout(restoreTimer); }
+    }, true);
     window.addEventListener("mana:profile-home", () => {
       if (window.isManaSigningOut?.()) return;
       clearTimeout(restoreTimer);
@@ -741,10 +754,7 @@
         }
 
 
-        setTimeout(
-          captureRoute,
-          60
-        );
+        captureRoute();
 
       }
     );
