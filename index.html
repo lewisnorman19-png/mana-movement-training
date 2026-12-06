@@ -2060,6 +2060,57 @@ const DAYS=[
 const habits=["Workout / movement","Steps","Hydration","Protein / nutrition","Mindset / Mana","Sleep"];
 
 let mode=null, currentUser=null, sb=null;
+
+/* 105202: isolate client progress caches; never adopt unowned legacy history. */
+(() => {
+  const keys = new Set([
+    "mana-strength-v64-logs","mana-strength-v63-logs","mana-strength-v947-body-weight",
+    "mana-strength-v926-time-ledger","mana-strength-v926-session","mana-strength-v926-pending-entry",
+    "mana-v9150-session","mana-v9150-pb-weight","mana-fuel-v571","mana-strength-v866-daily",
+    "mana-strength-v62-program"
+  ]);
+  const proto = Storage.prototype, get = proto.getItem, set = proto.setItem, remove = proto.removeItem;
+  const owner = () => currentUser?.id || "";
+  const keyFor = key => "mana-account-progress-105202:" + (owner() || "guest") + ":" + key;
+  proto.getItem = function(key) {
+    if(this !== window.localStorage || !keys.has(key)) return get.call(this,key);
+    const scoped = keyFor(key);
+    let value = get.call(this,scoped);
+    if(value === null && owner() && key === "mana-strength-v64-logs") {
+      try {
+        const old = JSON.parse(get.call(this,key) || "[]");
+        value = JSON.stringify(Array.isArray(old) ? old.filter(row => row?.ownerId === owner()) : []);
+        set.call(this,scoped,value);
+      } catch (_) { value = "[]"; }
+    }
+    return value;
+  };
+  proto.setItem = function(key,value) {
+    return set.call(this,this === window.localStorage && keys.has(key) ? keyFor(key) : key,value);
+  };
+  proto.removeItem = function(key) {
+    return remove.call(this,this === window.localStorage && keys.has(key) ? keyFor(key) : key);
+  };
+  window.manaProgressGoalWeight = () => {
+    if(!owner()) return 0;
+    const value = Number(get.call(localStorage,"mana-progress-goal-105202:"+owner()));
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  };
+  window.manaRefreshProgressGoal = async () => {
+    const id = owner();
+    if(!id) return;
+    try {
+      const db = await supabaseClient();
+      const {data,error} = await db.from("client_extended_profiles").select("details").eq("user_id",id).maybeSingle();
+      if(error || owner() !== id) return;
+      set.call(localStorage,"mana-progress-goal-105202:"+id,String(Number(data?.details?.target_weight)||0));
+      window.dispatchEvent(new Event("mana:body-weight-updated"));
+      window.refreshManaCoachProgressBridge?.();
+    } catch (error) { console.warn("Mana goal weight:",error); }
+  };
+  window.addEventListener("mana:extended-profile-saved",window.manaRefreshProgressGoal);
+})();
+
 let state={name:"Client",day:1,completed:[],habits:{},checkins:[]};
 const $=id=>document.getElementById(id);
 const auth=$("authView"), client=$("clientView"), coach=$("coachView"), nav=$("bottomNav");
@@ -2173,7 +2224,7 @@ async function completeClientCheckinRequests(){
   }
 }
 
-async function openConnectedClient(profile){mode='client';state.name=profile.full_name||currentUser.email.split('@')[0];hideClientSuiteViews();auth.classList.add('hide');coach.classList.add('hide');client.classList.remove('hide');nav.classList.remove('hide');setActiveNav('home');await loadClientCloud()}
+async function openConnectedClient(profile){void window.manaRefreshProgressGoal?.();mode='client';state.name=profile.full_name||currentUser.email.split('@')[0];hideClientSuiteViews();auth.classList.add('hide');coach.classList.add('hide');client.classList.remove('hide');nav.classList.remove('hide');setActiveNav('home');await loadClientCloud()}
 async function openConnectedCoach(){mode='coach';auth.classList.add('hide');client.classList.add('hide');coach.classList.remove('hide');nav.classList.remove('hide');showCoachPage('home');await loadCoachDashboard()}
 
 async function loadCoachDashboard(){
@@ -4608,7 +4659,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v7_0_strength_profile_mode.js?v=7002"></script>
   <script src="v7_1_strength_dashboard.js?v=7102"></script>
 <script src="mana_pilot_reset.js?v=105134"></script>
-<script src="v7_2_strength_cloud.js?v=105192"></script>
+<script src="v7_2_strength_cloud.js?v=105202"></script>
   <script src="v8_0_home.js?v=105126"></script>
   <script src="v8_1_introduction.js?v=105122"></script>
   <script src="v8_2_intro_access.js?v=8203"></script>
@@ -4671,8 +4722,8 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v9_89_profile_recovery_consistency.js?v=98900"></script>
   <script src="v9_90_program_tidy_up.js?v=105176"></script>
   <script src="v9_92_strength_final_polish.js?v=99200"></script>
-  <script src="v9_93_strength_progress_simple.js?v=105185"></script>
-  <script src="v9_94_profile_weight_sync.js?v=105070"></script>
+  <script src="v9_93_strength_progress_simple.js?v=105202"></script>
+  <script src="v9_94_profile_weight_sync.js?v=105202"></script>
   <script src="v9_96_login_message_99600.js?v=99600"></script>
   <script src="v9_96_login_message_99610.js?v=99610"></script>
   <script src="v9_97_coach_dashboard_99710.js?v=99710"></script>
@@ -4680,7 +4731,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v9_99_coach_programs_99900.js?v=99900"></script>
   <script src="v10_01_coach_program_builder_100110.js?v=105059"></script>
 <script src="v10_02_client_custom_programs_100200.js?v=105165"></script>
-  <script src="mana_coach_progress_bridge_100215.js?v=105185"></script>
+  <script src="mana_coach_progress_bridge_100215.js?v=105202"></script>
   <script src="mana_progress_colour_fix_100217.js?v=100219"></script>
   <!--script src="v10_03_coach_client_assignment_100300.js?v=100300"></script-->
   <script src="v10_08_client_linked_compact_program_builder_100800.js?v=105059"></script>
