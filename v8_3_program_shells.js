@@ -147,14 +147,14 @@
         flex: 0 0 54px;
         display: grid;
         place-items: center;
-        border: 2px solid #ff7927;
-        color: #ff7927;
+        border: 2px solid #d4af37;
+        color: #f3d875;
         background: #070707;
         font: 700 36px Georgia,serif;
       }
 
       .mana-v83-kicker {
-        color: #ff7927;
+        color: #f3d875;
         font-size: 10px;
         font-weight: 900;
         letter-spacing: .16em;
@@ -181,7 +181,7 @@
         border-radius: 14px;
         border: 1px solid #333;
         background: #111;
-        color: #ff7927;
+        color: #f3d875;
         font-weight: 900;
       }
 
@@ -209,7 +209,7 @@
         min-height: 54px;
         border: 0;
         border-radius: 16px;
-        background: #ff7927;
+        background: #f3d875;
         color: #111;
         font-weight: 900;
         font-size: 15px;
@@ -238,7 +238,7 @@
       .mana-v83-stat strong {
         display: block;
         margin-top: 5px;
-        color: #ff7927;
+        color: #f3d875;
         font-size: 22px;
       }
 
@@ -287,11 +287,11 @@
       }
 
       .mana-v83-tab.active {
-        color: #ff7927;
+        color: #f3d875;
       }
 
       .mana-v83-tab.active::before {
-        background: #ff7927;
+        background: #f3d875;
       }
 
       @media(max-width:390px) {
