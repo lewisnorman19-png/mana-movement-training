@@ -315,6 +315,10 @@
         read(accountKey(id));
       const prefs=read("mana-profile-preferences-"+id);
 
+      const extended = await session.db.from("client_extended_profiles").select("details").eq("user_id",id).maybeSingle();
+      if (ticket !== generation || currentUser !== id) return;
+      const remoteActivity = extended.error ? undefined : extended.data?.details?.daily_activity;
+      const normalizeActivity = value => window.normalizeManaDailyActivity?.(value) ?? value ?? "";
       const cloud = result.data;
       const initial = hydratedUser !== id;
 
@@ -347,10 +351,11 @@
                 fuelGoal:
                   remote.fuelGoal || local.fuelGoal || "Maintenance",
                 dailyActivity:
-                  prefs.dailyActivity ?? local.dailyActivity ?? ""
+                  normalizeActivity(remoteActivity ?? prefs.dailyActivity ?? local.dailyActivity ?? "")
               };
 
         write(accountKey(id), next);
+        write("mana-profile-preferences-"+id,{...prefs,dailyActivity:next.dailyActivity});
 
         if (initial || !editing()) {
           write(LEGACY, next);
