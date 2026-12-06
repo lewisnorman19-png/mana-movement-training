@@ -181,10 +181,9 @@
     options = {}
   ) {
 
-    const value =
-      Number(
-        weight
-      );
+    if (typeof currentUser === "undefined" || !currentUser?.id ||
+        localStorage.getItem("mana-profile-v67-owner-105015") !== currentUser.id) return false;
+    const value = Number(weight);
 
 
     if (
