@@ -46,7 +46,7 @@
 
     :root {
       --mana-clean-gold:
-        rgba(200,166,75,.52);
+        rgba(145,151,160,.38);
 
       --mana-clean-green:
         #55d98b;
@@ -197,7 +197,7 @@
     #manaV83Content .mana-v85-num,
     #manaV83Content .mana-v980-number,
     #manaV83Content .mana-v985-kicker {
-      color: #f3d875 !important;
+      color: #ff7927 !important;
     }
 
     /* =====================================
