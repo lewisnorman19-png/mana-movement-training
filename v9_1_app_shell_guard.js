@@ -146,7 +146,15 @@
   }
 
 
+  function clientNavigationAllowed() {
+    const auth = document.getElementById("authView");
+    return !!auth && auth.classList.contains("hide") &&
+      typeof currentUser !== "undefined" && !!currentUser &&
+      !window.isManaSigningOut?.();
+  }
+
   function showHome() {
+    if (!clientNavigationAllowed()) return;
     const home = document.getElementById(HOME_ID) || window.ensureManaHome?.();
 
 
@@ -476,6 +484,7 @@
   function restoreRoute(
     force = false
   ) {
+    if (!clientNavigationAllowed()) return;
     if (window.isManaSigningOut?.() ||
         document.getElementById(PROFILE_ID)?.classList.contains("open")) return;
     /*
