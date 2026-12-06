@@ -2484,15 +2484,9 @@
 
     logs.slice().reverse().forEach(r => {
       (r.exercises || []).forEach(e => {
-        if (!exerciseMap.has(e.name)) {
-          exerciseMap.set(e.name, []);
-        }
-
-        const done = (e.sets || []).filter(
-          set => set.done
-        );
-
+        const done = (e.sets || []).filter(set => set?.done === true && Number(set.reps) > 0);
         if (!done.length) return;
+        if (!exerciseMap.has(e.name)) exerciseMap.set(e.name, []);
 
         const best = Math.max(
           ...done.map(set => Number(set.weight) || 0)
