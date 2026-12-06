@@ -1572,10 +1572,7 @@
         profile.gender ||
         "";
 
-      const activity =
-        savedActivity ?? window.normalizeManaDailyActivity(
-          profile.dailyActivity ?? backup.dailyActivity
-        );
+      const activity = window.normalizeManaDailyActivity(profile.dailyActivity ?? backup.dailyActivity ?? savedActivity);
 
       const genderSelect =
         $("manaProfileGender");
