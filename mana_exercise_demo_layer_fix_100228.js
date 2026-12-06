@@ -347,8 +347,8 @@
 
     const api = visuals();
 
-    const info = muscleInfo(record) ||
-      api?.resolve?.(record.name);
+    const resolved = api?.resolve?.(record.name);
+    const info = resolved?.match ? resolved : (muscleInfo(record) || resolved);
 
     if (!info) return;
 
