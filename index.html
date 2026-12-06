@@ -1441,6 +1441,19 @@ html body:has(#authView:not(.hide)) #bottomNav {
  display:none!important;
 }
 </style>
+<style id="mana-create-account-feedback-105197">
+html body #authView #manaLoginCard #manaCreateAccount:is(:active,.mana-create-selected) {
+  background:#FF7927!important;
+  background-image:none!important;
+  border-color:#FF7927!important;
+  color:#08090B!important;
+  -webkit-text-fill-color:#08090B!important;
+}
+html body #authView #manaLoginCard #manaCreateAccount:focus-visible {
+  outline:2px solid #FF7927!important;
+  outline-offset:3px!important;
+}
+</style>
 </head>
 <body>
 
@@ -1467,7 +1480,7 @@ html body:has(#authView:not(.hide)) #bottomNav {
         <label>Email</label><input id="loginEmail" name="email" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required placeholder="you@example.com">
         <label>Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
         <button class="btn primary">Log in to Mana Movement</button>
-        <button id="manaCreateAccount" type="button" class="btn secondary" style="width:100%;min-height:52px;border:1px solid #FF7927;background:#08090B;color:#FF7927;font-weight:800;border-radius:13px">Create a new account</button>
+        <button id="manaCreateAccount" aria-pressed="false" type="button" class="btn secondary" style="width:100%;min-height:52px;border:1px solid #FF7927;background:#08090B;color:#FF7927;font-weight:800;border-radius:13px">Create a new account</button>
         <p class="tiny muted" style="margin-top:10px">This device can keep you signed in securely. Passwords stay with your browser/password manager.</p>
       </form>
       <p id="authMsg" class="tiny muted"></p>
@@ -2424,6 +2437,8 @@ $("saveCheckin").onclick=async()=>{if(currentUser){try{await saveCheckinCloud();
 
 $("loginForm").onsubmit=async e=>{
   e.preventDefault();
+  $("manaCreateAccount").classList.remove("mana-create-selected");
+  $("manaCreateAccount").setAttribute("aria-pressed","false");
   if(window.isManaSigningOut?.()) return;
   const c=await supabaseClient();
   const email=$("loginEmail").value.trim();
@@ -2450,6 +2465,8 @@ $("loginForm").onsubmit=async e=>{
 
 // Public pilot registration: existing login remains the default.
 $("manaCreateAccount").onclick=async function(){
+  this.classList.add("mana-create-selected");
+  this.setAttribute("aria-pressed","true");
   const email=$("loginEmail").value.trim();
   const input=$("loginPassword");
   if (!$("loginEmail").reportValidity() || !input.reportValidity()) return;
