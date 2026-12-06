@@ -953,7 +953,9 @@
         if (
           !signError &&
           signed?.signedUrl &&
-          ticket === loadTicket
+          ticket === loadTicket &&
+          profileOwner === user.id &&
+          !saving && !$("me-file-" + key)?.files?.length
         ) {
           previewURL(
             key,
@@ -1052,6 +1054,7 @@
 
       throw saved.error;
     }
+    return path;
   }
 
   /* ============================================================
@@ -1184,7 +1187,7 @@
 
         if (!file) continue;
 
-        await uploadPhoto(
+        const path = await uploadPhoto(
           client,
           user,
           file,
@@ -1192,7 +1195,22 @@
           angle
         );
 
-        if (input.files?.[0] === file) input.value = "";
+        // Keep the local preview until the newly saved private image is ready.
+        if (profileOwner === user.id && input.files?.[0] === file) {
+          previewFile(key, file);
+          input.value = "";
+          const ticket = loadTicket;
+          try {
+            const { data: signed, error } = await client.storage
+              .from(BUCKET).createSignedUrl(path, 600);
+            if (!error && signed?.signedUrl && profileOwner === user.id &&
+                ticket === loadTicket && !input.files?.length) {
+              previewURL(key, signed.signedUrl);
+            }
+          } catch (error) {
+            console.warn("[Mana Photo] Preview refresh:", error);
+          }
+        }
       }
 
       if (profileOwner !== user.id) return;
