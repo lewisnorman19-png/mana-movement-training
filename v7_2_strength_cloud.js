@@ -714,7 +714,7 @@
         .onAuthStateChange(
           (event,session) => {
             const id=session?.user?.id||'';
-            if(event==='SIGNED_OUT'||(activeOwner&&id!==activeOwner)){syncGeneration++;const old=loadLocal();if(old.length){localStorage.setItem(LOCAL_KEY+'-switch-backup-'+Date.now(),JSON.stringify(old));if(activeOwner){const owned=old.filter(l=>l.ownerId===activeOwner);const prior=safeJson(localStorage.getItem(LOCAL_KEY+'-pending:'+activeOwner)||'[]',[]);localStorage.setItem(LOCAL_KEY+'-pending:'+activeOwner,JSON.stringify(mergeLogs(prior,owned)));}}saveLocal([]);activeOwner=id;}
+            if(event==='SIGNED_OUT'||id!==activeOwner){syncGeneration++;activeOwner=id;}
 
             setTimeout(
               () => {
