@@ -605,9 +605,8 @@
       ? num(entries[0].weight)
       : num(profile.weight);
 
-    const current = entries.length
-      ? num(entries[entries.length - 1].weight)
-      : num(profile.weight);
+    const current = num(profile.weight) || (entries.length ? num(entries[entries.length - 1].weight) : 0);
+    const goal = window.manaProgressGoalWeight?.() || 0;
 
     const change = current - starting;
 
@@ -655,11 +654,8 @@
           )}
 
           ${summaryCard(
-            "CHANGE",
-            starting && current
-              ? (change > 0 ? "+" : "") +
-                change.toFixed(1) + " kg"
-              : "—"
+            "GOAL",
+            goal ? goal.toFixed(1) + " kg" : "—"
           )}
         </div>
 
@@ -1327,7 +1323,7 @@
         .limit(500);
 
       if (response.error) throw response.error;
-      if (token !== request) return;
+      if (token !== request || (typeof currentUser !== "undefined" && currentUser?.id !== id)) return;
 
       userId = id;
       logs = response.data || [];
