@@ -468,12 +468,49 @@
     return slug ? ROOT + slug + "-demo.png" : null;
   }
 
+  const TARGET_RULES = [
+    {match:/rear[\s-]+delt|reverse.*(?:fly|pec deck)|reverse snow angel|band pull apart/i,muscle:"shoulders",target:"Rear Delts",cue:"Keep the shoulders controlled and move through the rear delts."},
+    {match:/face pull/i,muscle:"shoulders",target:"Rear Delts + Upper Back",cue:"Pull toward the face with controlled shoulders."},
+    {match:/upright row|high pull/i,muscle:"shoulders",target:"Shoulders + Traps",cue:"Lift with control and use a comfortable range."},
+    {match:/calf(?:\s+raise|\s+stretch)|calves/i,muscle:"calves",target:"Calves"},
+    {match:/hamstring.*curl|leg curl|glute ham raise|hamstring walkout|hamstring stretch/i,muscle:"posterior",target:"Hamstrings"},
+    {match:/pallof|wood chop|ab wheel|leg raise|windmill|wall lateral press|suitcase carry/i,muscle:"core",target:"Core"},
+    {match:/triceps?|pushdown|pressdown|skull crusher|overhead extension|bench dip|close grip (?:bench press|push.up)/i,muscle:"triceps",target:"Triceps"},
+    {match:/hip abduction/i,muscle:"posterior",target:"Glutes (Hip Abductors)"},
+    {match:/hip adduction/i,muscle:"quads",target:"Hip Adductors"},
+    {match:/hip thrust|glute bridge|pull through|(?:cable|glute|hip) kickback|reverse hyperextension/i,muscle:"posterior",target:"Glutes + Hamstrings"},
+    {match:/romanian deadlift|\brdl\b|stiff.leg deadlift|good morning|hip hinge/i,muscle:"posterior",target:"Hamstrings + Glutes"},
+    {match:/deadlift|back extension|kettlebell swing/i,muscle:"posterior",target:"Glutes + Hamstrings + Back"},
+    {match:/squat|lunge|step.up|leg press|box jump/i,muscle:"quads",target:"Quadriceps + Glutes"},
+    {match:/leg extension/i,muscle:"quads",target:"Quadriceps"},
+    {match:/shoulder press|overhead press|military press|arnold press|landmine press|pike push.up|single arm kettlebell press/i,muscle:"shoulders",target:"Shoulders + Triceps"},
+    {match:/lateral raise|side raise|side lateral|y raise/i,muscle:"shoulders",target:"Lateral Deltoids"},
+    {match:/front raise/i,muscle:"shoulders",target:"Front Deltoids"},
+    {match:/shrug/i,muscle:"back",target:"Upper Traps"},
+    {match:/pulldown|lat pull|pullover|pull.up|chin.up/i,muscle:"back",target:"Lats + Upper Back"},
+    {match:/\brow\b/i,muscle:"back",target:"Back + Lats"},
+    {match:/reverse curl/i,muscle:"biceps",target:"Brachioradialis + Forearms"},
+    {match:/hammer curl/i,muscle:"biceps",target:"Biceps + Forearms"},
+    {match:/wrist curl/i,muscle:"biceps",target:"Forearms"},
+    {match:/curl/i,muscle:"biceps",target:"Biceps"},
+    {match:/incline.*(?:press|fly)/i,muscle:"chest",target:"Upper Chest"},
+    {match:/fly|pec deck/i,muscle:"chest",target:"Chest"},
+    {match:/bench press|chest press|floor press|squeeze press|decline.*press|push.up|\bdip\b/i,muscle:"chest",target:"Chest + Triceps"},
+    {match:/front rack carry|waiter carry/i,muscle:"shoulders",target:"Shoulders + Core"},
+    {match:/farmer.*(?:carry|walk)|turkish get up|clean|snatch|thruster|burpee|sled|medicine ball slam|battle ropes/i,muscle:"fullbody",target:"Full Body"},
+    {match:/plank|dead bug|bird dog|crunch|sit.up|russian twist/i,muscle:"core",target:"Core"},
+    {match:/hip flexor stretch|hip rotation/i,muscle:"posterior",target:"Hip Mobility"},
+    {match:/child pose|open book|thoracic rotation/i,muscle:"back",target:"Back Mobility"},
+    {match:/breathing reset/i,muscle:"fullbody",target:"Breathing + Recovery"},
+    {match:/bike|treadmill|rower/i,muscle:"fullbody",target:"Cardiovascular Conditioning"},
+    {match:/halo/i,muscle:"shoulders",target:"Shoulders + Core"}
+  ];
   function resolveExercise(name) {
     const clean = normalise(name);
 
-    const match = EXERCISES.find(
-      item => item.match.test(clean)
-    );
+    const specific = TARGET_RULES.find(item => item.match.test(clean));
+    const legacy = EXERCISES.find(item => item.match.test(clean));
+    const match = specific ? {...(legacy?.muscle === specific.muscle ? legacy : {}), ...specific} : legacy;
 
     const exercise = {
       ...DEFAULT_EXERCISE,
@@ -2181,7 +2218,7 @@
     const record = window.MANA_EXERCISE_REGISTRY?.resolve?.(name);
     const exercise = resolveExercise(record?.name || name);
     if (record?.coachingCue) exercise.cue = record.coachingCue;
-    if (record?.primaryMuscle) exercise.target = record.primaryMuscle;
+    if (!exercise.match && record?.muscleLabel) exercise.target = record.muscleLabel;
     const escapeText = value => String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]);
 
     const info =
