@@ -4605,6 +4605,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
         // If an app view is already open, a token refresh should not kick the user
         // back to another page. Only restore when auth/login is currently visible.
         const appAlreadyOpen =
+          ["manaV83ProgramShell","manaV80Home","manaProfileScreen","manaV81Intro","manaStrengthV64Workout"].some(id => document.getElementById(id)?.classList.contains("open")) ||
           !coach.classList.contains("hide") ||
           !client.classList.contains("hide") ||
           !document.getElementById("coachClientDetailView")?.classList.contains("hide") ||
@@ -4658,7 +4659,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v6_1_quick_meals.js?v=6120"></script>
   <script src="v6_2_mana_strength.js?v=6203"></script>
   <script src="v6_3_strength_logger.js?v=6301"></script>
-  <script src="v6_4_strength_sets.js?v=105192"></script>
+  <script src="v6_4_strength_sets.js?v=105209"></script>
   <script src="v6_5_strength_nav.js?v=6504"></script>
   <script src="v6_6_strength_progress.js?v=6602"></script>
   <script src="v6_7_profile.js?v=105191"></script>
@@ -4667,15 +4668,15 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v7_0_strength_profile_mode.js?v=7002"></script>
   <script src="v7_1_strength_dashboard.js?v=7102"></script>
 <script src="mana_pilot_reset.js?v=105134"></script>
-<script src="v7_2_strength_cloud.js?v=105202"></script>
+<script src="v7_2_strength_cloud.js?v=105209"></script>
   <script src="v8_0_home.js?v=105126"></script>
   <script src="v8_1_introduction.js?v=105122"></script>
   <script src="v8_2_intro_access.js?v=8203"></script>
-  <script src="v8_3_program_shells.js?v=105205"></script>
+  <script src="v8_3_program_shells.js?v=105209"></script>
   <script src="v8_4_strength_integration.js?v=8404"></script>
   <script src="v8_5_strength_program_cards.js?v=8504"></script>
   <script src="v8_6_strength_overview.js?v=8611"></script>
-  <script src="v9_1_app_shell_guard.js?v=105196"></script>
+  <script src="v9_1_app_shell_guard.js?v=105209"></script>
   <script src="v9_4_strength_checkins.js?v=9401"></script>
   <script src="mana_strength_chat_104090.js?v=104095"></script>
   <script src="mana_strength_chat_mobile_103620.js?v=103620"></script>
@@ -4725,7 +4726,7 @@ window.MANA28_PROGRAM = {"1": {"category": "Strength", "title": "Full Body Stren
   <script src="v9_84_mana_lyfe_content.js?v=105162"></script>
   <script src="v9_85_learn_whakatauki.js?v=105164"></script>
   <script src="v9_86_visual_identity.js?v=98640"></script>
-  <script src="v9_87_login_profile_flow.js?v=105189"></script>
+  <script src="v9_87_login_profile_flow.js?v=105209"></script>
   <script src="mana_intro_premium_103890.js?v=105139"></script>
   <script src="v9_89_profile_recovery_consistency.js?v=98900"></script>
   <script src="v9_90_program_tidy_up.js?v=105176"></script>
