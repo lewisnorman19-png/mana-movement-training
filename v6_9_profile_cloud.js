@@ -242,10 +242,7 @@
     const scoped =
       read(accountKey(id));
 
-    write(
-      LEGACY,
-      {}
-    );
+    write(LEGACY, scoped);
     localStorage.removeItem("mana-fuel-v58-targets");
 
     localStorage.setItem(
@@ -315,7 +312,7 @@
         read(accountKey(id));
       const prefs=read("mana-profile-preferences-"+id);
 
-      const extended = await session.db.from("client_extended_profiles").select("details").eq("user_id",id).maybeSingle();
+      const extended = await Promise.resolve(session.db.from("client_extended_profiles").select("details").eq("user_id",id).maybeSingle()).catch(error => ({error}));
       if (ticket !== generation || currentUser !== id) return;
       const remoteActivity = extended.error ? undefined : extended.data?.details?.daily_activity;
       const normalizeActivity = value => window.normalizeManaDailyActivity?.(value) ?? value ?? "";
@@ -347,7 +344,7 @@
             : {
                 ...local,
                 ...remote,
-                gender: prefs.gender || local.gender || "",
+                gender: extended.data?.details?.gender || prefs.gender || local.gender || "",
                 fuelGoal:
                   remote.fuelGoal || local.fuelGoal || "Maintenance",
                 dailyActivity:
@@ -361,18 +358,19 @@
           write(LEGACY, next);
           window.manaRefreshProfileFuelTargets?.(next);
           dirty=false;
+          unlockProfile(id);
           if(screenOpen()) window.populateManaProfile?.();
           announce();
           window.renderManaStrengthFuel?.();
-        }
-        unlockProfile(id);
+        } else { unlockProfile(id); }
 
       } else if (changed || initial) {
         write(LEGACY, {});
         localStorage.removeItem("mana-fuel-v58-targets");
         dirty=false;
-        if(screenOpen()) window.populateManaProfile?.();
         unlockProfile(id);
+        if(screenOpen()) window.populateManaProfile?.();
+        announce();
       }
 
     } catch (error) {
