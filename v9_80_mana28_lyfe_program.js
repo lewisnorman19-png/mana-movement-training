@@ -2191,7 +2191,15 @@
       content.firstElementChild,
       kind === "mana28" ? "Mana28" : "ManaLyfe",
       "Program sessions will go back to Day 1 on this device.",
-      () => {
+      async () => {
+        if(kind === "mana28" && currentUser?.id) {
+          const owner = currentUser.id;
+          const db = await window.supabaseClient();
+          if(currentUser?.id !== owner) throw new Error("Account changed.");
+          const {error} = await db.from("day_progress").delete().eq("user_id",owner);
+          if(error) throw error;
+          if(currentUser?.id !== owner) throw new Error("Account changed.");
+        }
         const progress = loadState(kind);
         progress.completed = [];
         for (const key of Object.keys(progress)) {
@@ -2675,8 +2683,7 @@
       ),
 
       completedAt:
-        new Date()
-          .toISOString()
+        state[`day${day}`]?.completedAt || new Date().toISOString()
 
     };
 
@@ -2686,6 +2693,23 @@
       state
     );
 
+    if (kind === "mana28" && typeof currentUser !== "undefined" && currentUser?.id) {
+      const owner = currentUser.id;
+      const completedAt = state["day"+day].completedAt;
+      void (async () => {
+        try {
+          const db = await window.supabaseClient();
+          if (currentUser?.id !== owner) return;
+          const {error} = await db.from("day_progress").upsert(
+            {user_id:owner,day_number:day,completed:true,completed_at:completedAt},
+            {onConflict:"user_id,day_number",ignoreDuplicates:true}
+          );
+          if(error) throw error;
+        } catch(error) {
+          console.warn("Mana28 completion retained locally; cloud retry on next login",error);
+        }
+      })();
+    }
 
     uiState[kind].day =
       null;
