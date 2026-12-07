@@ -26,7 +26,7 @@
 (() => {
   "use strict";
 
-  const BUILD = "105108";
+  const BUILD = "105217";
   const FLAG = "MANA_WORKSPACE_SWITCH_104872";
 
   if (window[FLAG]) return;
@@ -228,7 +228,9 @@
         top: 176px !important;
         right: 16px !important;
 
-        z-index: 2147482000 !important;
+        z-index: 2147483647 !important;
+        pointer-events: auto !important;
+        touch-action: manipulation !important;
 
         display: inline-flex !important;
         align-items: center !important;
@@ -255,6 +257,8 @@
         box-shadow: none !important;
         white-space: nowrap !important;
       }
+
+      #${BUTTON} > * { pointer-events: none !important; }
 
       #${BUTTON}[hidden] {
         display: none !important;
@@ -328,7 +332,11 @@
 
     button.addEventListener(
       "click",
-      switchWorkspace
+      event => {
+        event.preventDefault();
+        event.stopPropagation();
+        void switchWorkspace();
+      }
     );
 
     document.body.appendChild(button);
@@ -445,11 +453,14 @@
   function closeClientScreens() {
     [
       "manaV83ProgramShell",
-      "manaProfileScreen"
+      "manaProfileScreen",
+      "manaV81Intro",
+      "manaV95ChatModal"
     ].forEach(id => {
       $(id)?.classList.remove("open");
     });
 
+    ["clientProgramsView", "clientFuelView", "clientProgressView", "clientProfileView"].forEach(id => $(id)?.classList.add("hide"));
     document.body.style.overflow = "";
   }
 
@@ -534,6 +545,8 @@
            Reopen the actual Coach Hub
            nav after the app changes mode. */
 
+        const home = $("manaV80Home");
+        if (home) home.style.display = "none";
         restoreCoachNav();
 
         /* Let existing Coach Hub scripts
