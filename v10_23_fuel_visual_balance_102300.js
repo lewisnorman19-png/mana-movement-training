@@ -321,30 +321,19 @@
       .m1022-option
       > .m1022-add::before{
 
-        content:
-          "+" !important;
-
-        position:
-          absolute !important;
-
-        inset:
-          0 !important;
-
-        display:
-          grid !important;
-
-        place-items:
-          center !important;
-
-        color:
-          #f3d875 !important;
-
-        font-size:
-          20px !important;
-
-        line-height:
-          1 !important;
-
+        content: "" !important;
+        position: absolute !important;
+        inset: 0 !important;
+        margin: auto !important;
+        width: 14px !important;
+        height: 14px !important;
+        padding: 0 !important;
+        display: block !important;
+        transform: none !important;
+        background:
+          linear-gradient(#f3d875,#f3d875) center / 14px 2px no-repeat,
+          linear-gradient(#f3d875,#f3d875) center / 2px 14px no-repeat !important;
+        pointer-events: none !important;
       }
 
 
