@@ -2244,8 +2244,37 @@ async function getProfile(uid){const c=await supabaseClient();const {data,error}
 async function loadClientCloud(){
  const c=await supabaseClient(), profile=await getProfile(currentUser.id);
  state.name=profile.full_name||currentUser.email.split('@')[0];
- const {data:days,error:dErr}=await c.from('day_progress').select('day_number,completed').eq('user_id',currentUser.id).eq('completed',true).order('day_number');if(dErr)throw dErr;
- state.completed=(days||[]).map(x=>x.day_number);state.day=Math.min(28,state.completed.length?Math.max(...state.completed)+1:1);
+ const progressOwner = currentUser.id;
+ const {data:days,error:dErr}=await c.from('day_progress').select('day_number,completed,completed_at').eq('user_id',progressOwner).eq('completed',true).order('day_number');if(dErr)throw dErr;
+ if(currentUser?.id !== progressOwner) return;
+ try {
+   const key = "mana-v973-mana28-state";
+   const existing = JSON.parse(localStorage.getItem(key)||"{}");
+   const local = existing && typeof existing === "object" && !Array.isArray(existing) ? existing : {};
+   const remote = new Map((days||[]).map(row=>[Number(row.day_number),row]));
+   const completed = new Set((Array.isArray(local.completed)?local.completed:[]).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=28));
+   const pending = [];
+   for(const day of completed){
+     const record = local["day"+day]||{};
+     const date = record.completedAt||record.date;
+     if(!remote.has(day)&&date&&Number.isFinite(Date.parse(date))) pending.push({user_id:progressOwner,day_number:day,completed:true,completed_at:new Date(date).toISOString()});
+   }
+   for(const [day,row] of remote){
+     completed.add(day);
+     local["day"+day]={...(local["day"+day]||{}),completedAt:row.completed_at||local["day"+day]?.completedAt};
+   }
+   local.completed=[...completed].sort((a,b)=>a-b);
+   if(!local.startedAt && !local.completed.length && profile.program_start_date && Number.isFinite(Date.parse(profile.program_start_date+"T00:00:00"))) local.startedAt=profile.program_start_date+"T00:00:00";
+   localStorage.setItem(key,JSON.stringify(local));
+   if(pending.length){
+     const {error}=await c.from("day_progress").upsert(pending,{onConflict:"user_id,day_number",ignoreDuplicates:true});
+     if(error) console.warn("Mana28 local history upload will retry on next login",error);
+   }
+   if(currentUser?.id !== progressOwner) return;
+   for(const day of completed) if(!remote.has(day)) days.push({day_number:day,completed:true});
+ }catch(error){console.warn("Mana28 history restoration:",error);}
+ if(currentUser?.id !== progressOwner) return;
+ state.completed=[...new Set((days||[]).map(x=>x.day_number))].sort((a,b)=>a-b);state.day=Math.min(28,state.completed.length?Math.max(...state.completed)+1:1);
  const {data:hrs,error:hErr}=await c.from('habit_logs').select('habit_key,completed').eq('user_id',currentUser.id).eq('log_date',todayISO());if(hErr)throw hErr;
  state.habits={};(hrs||[]).forEach(r=>state.habits[r.habit_key]=!!r.completed);
  renderClient();
