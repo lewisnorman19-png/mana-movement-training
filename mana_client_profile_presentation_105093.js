@@ -686,6 +686,10 @@
       #manaProfileScreen .mana-health-preview button {min-height:44px;border-radius:10px;border:1px solid #ff7927;background:#15171b;color:#ff9b58;font-weight:700;}
       #manaProfileScreen .mana-health-preview [role=status] {color:#ff9b58;font-weight:700;}
       #manaProfileScreen #manaProfileMenuStatus105075 {font-size:13px;text-align:center;color:#ddd;overflow-wrap:anywhere;}
+      #manaProfileScreen .mana-profile-coach-consent:not([data-mana-menu-hidden="true"]) {display:flex!important;align-items:flex-start;gap:12px;margin:18px 0 0;padding:14px;border:1px solid #41454b;border-radius:12px;background:#15171b;color:#fff;cursor:pointer;}
+      #manaProfileScreen .mana-profile-coach-consent input[type="checkbox"] {width:20px!important;height:20px!important;flex:0 0 20px;margin:2px 0 0;accent-color:#ff7927;cursor:pointer;}
+      #manaProfileScreen .mana-profile-coach-consent strong {display:block;color:#fff;font-size:14px;margin-bottom:5px;}
+      #manaProfileScreen .mana-profile-coach-consent span span {display:block;color:#c1c6ce;font-size:12px;line-height:1.5;}
     `;
     document.head.appendChild(style);
     const menu = document.createElement("nav");
@@ -925,6 +929,7 @@
       !nutrition ||
       !photos ||
       !avatar ||
+      !$("me-share-coach") ||
       !originalGrid ||
       !required.every(id => field(id))
     ) {
@@ -1156,6 +1161,22 @@
       field("me-dietary_preferences"),
       nutritionExtra
     );
+
+    /* Keep the persisted consent control in the Personal Details menu. */
+    const coachConsent = $("me-share-coach")?.closest("label");
+    if (coachConsent) {
+      coachConsent.classList.add("mana-profile-coach-consent");
+      const copy = coachConsent.querySelector("span");
+      if (copy) {
+        copy.replaceChildren();
+        const heading = document.createElement("strong");
+        heading.textContent = "Share my profile with my coach";
+        const description = document.createElement("span");
+        description.textContent = "Optional: I agree to share my profile information and progress photographs with my coach. I can withdraw permission by unchecking this box and saving.";
+        copy.append(heading, description);
+      }
+      move(coachConsent, personal);
+    }
 
     /* Progression Photos */
 
