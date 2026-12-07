@@ -1465,6 +1465,64 @@ html body #manaV83ProgramShell.open[data-mana-active-program="mana28"] #manaV83T
 html body #manaV83ProgramShell.open:has(#manaV83Tabs[data-mana-stable-program="mana28"]) #manaV83Tabs {pointer-events:auto!important;touch-action:manipulation!important;}
 html body #manaV83Tabs[data-mana-stable-program="mana28"] button[data-v83-tab] {pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;}
 html body #manaV83Tabs[data-mana-stable-program="mana28"] button[data-v83-tab] * {pointer-events:none!important;}
+</style>
+<style id="mana-desktop-koru">
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  /* Reserve the existing centered layouts, with 20px of clearance for scrollbars and shadows. */
+  :is(#manaV80Home, #manaV83ProgramShell.open) {
+    --koru-reserve: 500px;
+    --koru-gutter: calc(50% - var(--koru-reserve));
+    --koru-crop: max(0px, calc(50vw - var(--koru-reserve) - 230px));
+  }
+
+  body:has(#authView.hide):not(:has(#manaV83ProgramShell.open)) #manaV80Home::before,
+  #manaV83ProgramShell.open:has(#manaV83Tabs[data-mana-stable-program])::before {
+    content: "";
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: var(--koru-start, 0);
+    inset-inline-end: var(--koru-end, auto);
+    width: var(--koru-gutter);
+    pointer-events: none;
+    opacity: .07;
+    background: var(--koru-art) var(--koru-position, right -12px center) / 310px 570px no-repeat;
+  }
+
+  #manaV83ProgramShell.open::before {
+    z-index: -1;
+  }
+
+  #manaV80Home {
+    --koru-start: auto;
+    --koru-end: 0;
+    --koru-position: left calc(var(--koru-crop) - 40px) top 105px;
+    --koru-art: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 590%22%3E%3Cg fill=%22%23b9babe%22 transform=%22translate%28320 0%29 scale%28-1 1%29%22%3E%3Cpath d=%22M34 592C28 455 91 409 183 351C241 315 275 269 274 204C273 151 239 112 193 111C153 110 123 137 121 173C119 208 145 233 176 230C201 228 218 208 216 187C214 170 201 160 186 162C210 170 199 208 174 207C153 206 142 190 145 172C149 148 167 136 191 137C224 138 245 166 244 204C242 257 215 289 163 325C86 379 25 445 34 592Z%22/%3E%3Cpath opacity=%22.64%22 d=%22M63 520C86 464 132 435 182 405C240 370 281 331 297 276C290 338 255 383 192 422C144 452 102 474 63 520Z%22/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  #manaV83ProgramShell:has(#manaV83Tabs[data-mana-stable-program="mana28"]) {
+    --koru-position: right calc(var(--koru-crop) - 20px) top 38px;
+    --koru-art: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 590%22%3E%3Cg fill=%22%23b9babe%22%3E%3Cpath d=%22M50 596C45 482 78 412 156 342C216 288 274 240 273 168C272 120 245 85 205 83C169 81 140 106 137 140C134 171 156 195 184 194C207 194 224 177 224 157C224 143 215 132 200 130C221 143 205 176 184 173C166 171 157 159 159 142C162 119 178 107 204 108C233 109 250 132 248 167C245 226 193 267 137 324C66 395 34 482 50 596Z%22/%3E%3Cpath opacity=%22.64%22 d=%22M90 508C122 454 158 424 210 377C255 337 286 293 297 248C296 308 270 348 223 392C171 441 132 466 90 508Z%22/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  #manaV83ProgramShell:has(#manaV83Tabs[data-mana-stable-program="strength"]) {
+    --koru-reserve: 620px;
+    --koru-start: auto;
+    --koru-end: 0;
+    --koru-position: left calc(var(--koru-crop) - 24px) bottom 30px;
+    --koru-art: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 590%22%3E%3Cg fill=%22%23b9babe%22 transform=%22translate%28320 0%29 scale%28-1 1%29%22%3E%3Cpath d=%22M14 591C22 492 59 439 144 386C216 341 269 276 269 210C269 155 236 119 190 119C145 119 110 149 110 190C110 231 139 258 176 255C209 252 231 230 230 201C229 181 217 166 197 165C222 179 205 225 177 225C155 225 143 210 145 190C147 165 165 153 190 154C220 155 235 178 233 211C230 269 191 312 126 357C46 413 14 486 14 591Z%22/%3E%3Cpath opacity=%22.64%22 d=%22M52 548C87 506 134 485 184 455C251 414 290 370 308 310C303 381 264 433 197 474C142 507 98 521 52 548Z%22/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  #manaV83ProgramShell:has(#manaV83Tabs[data-mana-stable-program="life"]) {
+    --koru-position: right calc(var(--koru-crop) - 12px) bottom 42px;
+    --koru-art: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 590%22%3E%3Cg fill=%22%23b9babe%22%3E%3Cpath d=%22M27 590C17 498 61 452 138 419C232 379 282 326 283 252C284 198 252 158 205 155C163 152 129 180 128 217C127 249 149 272 179 272C206 271 224 251 222 229C221 211 209 200 193 200C217 212 205 251 178 250C158 249 149 235 151 216C153 193 173 179 203 181C237 183 258 211 256 252C254 313 211 355 126 394C51 429 9 485 27 590Z%22/%3E%3Cpath opacity=%22.64%22 d=%22M62 549C96 506 155 504 219 469C270 441 305 399 319 338C317 405 280 454 228 485C160 525 102 517 62 549Z%22/%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* Strength Overview can expand to 1200px. Keep its decoration consistent across tabs. */
+  @media (width < 1400px) {
+    #manaV83ProgramShell.open:has(#manaV83Tabs[data-mana-stable-program="strength"])::before {
+      content: none;
+    }
+  }
+}
 </style></head>
 <body>
 
